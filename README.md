@@ -9,6 +9,8 @@
 
 81 mô phỏng tương tác cho chương trình Hóa – Lí – Sinh lớp 12. JavaScript thuần + Canvas, không cần cài đặt.
 
+Một công trình của Thanh's City: [Trường học](https://thanhcity.onrender.com/#truong-hoc).
+
 ## 🌐 Dùng thử
 
 | Link | Ghi chú |
@@ -46,7 +48,7 @@ Cần [Node.js](https://nodejs.org/) 18 trở lên.
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 34 kiểm tra tự động
+npm test           # 35 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
