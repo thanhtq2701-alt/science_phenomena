@@ -12,6 +12,21 @@ const apiReady = fetch('/api/health', { cache: 'no-store' })
   .catch(() => { state.api = false; });
 const app = document.getElementById('app');
 
+// Thanh's City: the one place that lists sibling products. Swap it for the city's shared list once that exists.
+const CITY = {
+  name: "Thanh's City",
+  url: 'https://thanhcity.onrender.com/',
+  building: { id: 'truong-hoc', name: 'Trường học' },
+  others: [
+    { name: 'Cờ Chill', url: 'https://cochill.vn/' },
+    { name: 'Quote Sim', url: 'https://quote-sim.onrender.com/' },
+    { name: 'Dual Face', url: 'https://dualface.onrender.com/' },
+    { name: 'The Oval', url: 'https://fleet-council.onrender.com/' }
+  ],
+  logo: '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><defs><linearGradient id="tc-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36CFC0"/><stop offset="1" stop-color="#2A66D9"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#tc-logo)"/><circle cx="31.5" cy="16.5" r="6" fill="#FFC65A"/><path d="M10 36V26h6v10M18 36V19.5h7V36M27 36V24h6v12M35 36v-7h4.5v7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 36h32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+document.querySelector('.footer').append(buildCitySign());
+
 async function boot() {
   const [cur, sims] = await Promise.all([
     fetch('data/curriculum.json').then((r) => r.json()),
@@ -64,6 +79,20 @@ function focusChapter(sub, chapId, smooth) {
 
 function setActiveChapter(chapId) {
   document.querySelectorAll('.side-link').forEach((n) => n.classList.toggle('active', (n.dataset.chap || '') === (chapId || '')));
+}
+
+/** Footer sign for Thanh's City and links to its other products: plain links, no network calls */
+function buildCitySign() {
+  const link = (item) => el('a', { href: item.url, target: '_blank', rel: 'noopener' }, item.name);
+  return el('div', { class: 'city' },
+    el('a', { class: 'city-sign', href: CITY.url + '#' + CITY.building.id, target: '_blank', rel: 'noopener' },
+      el('span', { class: 'city-logo', html: CITY.logo }),
+      `Một công trình của ${CITY.name} · ${CITY.building.name}`),
+    el('nav', { class: 'city-links', 'aria-label': CITY.name },
+      el('span', {}, `Trong ${CITY.name} còn có:`),
+      ...CITY.others.map(link),
+      link({ name: 'Xem cả thành phố', url: CITY.url }))
+  );
 }
 
 // ---------- Trang chủ ----------

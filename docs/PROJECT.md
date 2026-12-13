@@ -10,7 +10,7 @@ trình duyệt ── web/index.html ── js/app.js (hash router)
                                   ├─ core/draw.js     thư viện vẽ (cốc, ống nghiệm, đồ thị, phân tử…)
                                   ├─ core/ui.js       dựng panel điều khiển từ spec params
                                   ├─ core/registry.js danh sách SIM_PATHS
-                                  └─ sims/<môn>/*.js  48 module mô phỏng
+                                  └─ sims/<môn>/*.js  81 module mô phỏng
 server/index.js (Express) ── static web/, /data, /api/catalog, /api/health, /api/feedback (ghi var/feedback.jsonl)
 data/curriculum.json  môn → chương          data/catalog.json  sinh bởi tools/build-catalog.js
 tests/                node --test            render.yaml        deploy Render
@@ -80,11 +80,12 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 - Đang chạy: **https://science-phenomenons.onrender.com** (Render Static Site, cấu hình trong `render.yaml`, build `npm run build` → `dist/`). Mỗi lần push lên `main`, Render tự build lại.
 - Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README), thêm Upstash nếu cần lưu lâu dài.
 - Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định.
-- Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa và số liệu bị ẩn cho tới khi học sinh trả lời. Hiện có ở `physics-boyle`.
+- Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa và số liệu bị ẩn cho tới khi học sinh trả lời. Hiện có ở 30 bài, mỗi môn 10 bài.
+- Biển hiệu Thanh's City ở chân trang: trang này thuộc công trình Trường học (https://thanhcity.onrender.com/#truong-hoc). Danh sách các sản phẩm khác nằm ở hằng số `CITY` trong `web/js/app.js`, chỉ sửa ở đó.
 - Đã kiểm tra trên máy tính (Chrome) và điện thoại.
 
 ## Việc có thể làm tiếp
 
 - Mở rộng sang lớp 10–11: cân bằng hóa học, khúc xạ – giao thoa ánh sáng, quang hợp – hô hấp.
-- Thêm `quiz` "Dự đoán trước" cho các mô phỏng chủ chốt mỗi môn, kèm test kiểm tra cấu trúc `quiz`.
+- Thêm `quiz` "Dự đoán trước" cho 51 bài còn lại (Hóa 16, Lí 14, Sinh 21).
 - Thêm ảnh/GIF minh họa vào README cho mỗi môn.
