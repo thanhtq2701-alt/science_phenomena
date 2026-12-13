@@ -203,7 +203,32 @@ test('Lí: phân hạch – neutron đầu tiên gây được phản ứng ngay
   assert.ok(run('physics-fission-fusion', { density: 100, control: 0 }, { seconds: 3 }).m['Số phản ứng'] > 0);
 });
 
-test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái của tham số đó', () => {
+// Links promised to the weather board of Thanh's City. Renaming one of these ids or params breaks the city's links:
+// keep them, or tell the owner so both sides change together.
+const CITY_LINKS = {
+  'physics-temperature-scales?t=31': (m) => m.Kelvin === '304.15 K',
+  'physics-em-wave?logf=15': (m) => m['Vùng'] === 'Tử ngoại',
+  'physics-first-law?proc=expand': (m) => num(m['Nhiệt độ']) < 300,
+  'physics-latent-heat-lab': (m) => num(m['Năng lượng cấp']) > 0,
+  'chem-corrosion': (m) => num(m['Fe bị gỉ']) > 0,
+  'bio-miller-urey': (m) => num(m['Chất hữu cơ']) > 0,
+  'physics-ac-generator?omega=15': (m) => m['E0 = NBSω'] === '6.00 V',
+  'physics-charles': (m) => m['T (K)'] === 300,
+  'physics-kinetic-model?temp=510': (m) => m['Thể hiện tại'] === 'khí'
+};
+
+test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái, link thành phố đang dùng vẫn mở được', () => {
+  for (const [link, expected] of Object.entries(CITY_LINKS)) {
+    const [id, query] = link.split('?');
+    const preset = {};
+    for (const [key, raw] of new URLSearchParams(query)) {
+      const spec = sims[id]?.params.find((p) => p.key === key);
+      assert.ok(spec, `${link}: bài không còn tham số ${key}`);
+      preset[key] = spec.type === 'select' ? raw : Number(raw);
+      assert.ok(spec.type === 'select' ? spec.options.some((o) => String(o[0]) === raw) : preset[key] >= spec.min && preset[key] <= spec.max, `${link}: giá trị ${raw} không còn hợp lệ`);
+    }
+    assert.ok(expected(run(id, preset, { seconds: 3 }).m), `${link}: bài không còn hiện đúng nội dung đã hứa`);
+  }
   assert.equal(run('physics-latent-heat-lab', { mode: 'lambda' }).m['Đá đã tan'], '0.0 g');
   assert.equal(run('bio-succession', { type: 'secondary' }).m['Loại diễn thế'], 'thứ sinh');
 });
