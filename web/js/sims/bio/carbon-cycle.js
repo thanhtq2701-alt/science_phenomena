@@ -14,7 +14,7 @@ export default {
     'Đại dương hòa tan lượng lớn CO2 (tạo HCO3−, CaCO3 vỏ sinh vật). Con người **đốt nhiên liệu hóa thạch** và **phá rừng** làm CO2 khí quyển tăng nhanh hơn khả năng hấp thụ → tăng **hiệu ứng nhà kính**, Trái Đất nóng lên.',
     'Giải pháp: trồng và bảo vệ rừng, năng lượng tái tạo, tiết kiệm năng lượng, thu giữ carbon.'
   ],
-  observe: ['Tăng đốt nhiên liệu: CO2 khí quyển và nhiệt độ tăng dần.', 'Tăng diện tích rừng: quang hợp hấp thụ nhiều hơn, CO2 tăng chậm lại.', 'Đặt đốt nhiên liệu = 0: hệ dần cân bằng.'],
+  observe: ['Tăng đốt nhiên liệu: CO2 khí quyển và nhiệt độ tăng dần.', 'Tăng diện tích rừng: quang hợp hấp thụ nhiều hơn, CO2 tăng chậm lại rồi giảm.', 'Đặt đốt nhiên liệu = 0: hệ dần cân bằng.'],
   exam: ['Mô tả chu trình carbon; vai trò của sinh vật sản xuất và phân giải.', 'Nguyên nhân, hậu quả và giải pháp cho hiệu ứng nhà kính.'],
   params: [
     { key: 'fossil', label: 'Đốt nhiên liệu hóa thạch', min: 0, max: 10, step: 0.5, value: 4, unit: 'Gt C/năm', decimals: 1 },
@@ -52,11 +52,11 @@ export default {
         // đồ thị
         const px = w * 0.76, pw = w - px - 20, ph = h - 160;
         if (pw > 120) {
-          const y0 = st.hist.length ? st.hist[0][0] : 2000;
-          const P = plot(g, px, 60, pw, ph, { xmin: y0, xmax: Math.max(y0 + 50, st.year), ymin: 250, ymax: 1000, xlabel: 'năm', ylabel: 'ppm', title: 'CO₂ khí quyển' });
+          const y0 = Math.floor(st.hist.length ? st.hist[0][0] : 2000), top = Math.max(1000, Math.ceil(ppm / 200) * 200);
+          const P = plot(g, px, 60, pw, ph, { xmin: y0, xmax: Math.max(y0 + 50, Math.ceil(st.year)), ymin: 200, ymax: top, xlabel: 'năm', ylabel: 'ppm', title: 'CO₂ khí quyển' });
           polyline(g, st.hist.map(([y, c]) => [P.X(y), P.Y(c / 2.13)]), '#f87171', 2.5);
           text(g, `${ppm.toFixed(0)} ppm`, px, h - 70, { size: 13, weight: '700', color: ppm > 450 ? '#f87171' : COLORS.text });
-          bar(g, px, h - 50, pw, 9, clamp(dT / 5, 0, 1), '#f97316', `Nóng lên ≈ +${dT.toFixed(1)} °C so với tiền công nghiệp`);
+          bar(g, px, h - 50, pw, 9, clamp(dT / 5, 0, 1), '#f97316', `${dT >= 0 ? 'Ấm lên ≈ +' : 'Lạnh đi ≈ '}${dT.toFixed(1)} °C so với trước 1850`);
         }
       },
       metrics() { const ppm = st.atm / 2.13; return [['Năm', Math.floor(st.year)], ['CO₂ khí quyển', `${ppm.toFixed(0)} ppm`], ['Nhiệt độ tăng', `${(3 * Math.log2(ppm / 280)).toFixed(2)} °C`]]; }

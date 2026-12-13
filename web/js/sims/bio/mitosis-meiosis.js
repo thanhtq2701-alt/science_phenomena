@@ -66,7 +66,7 @@ export default {
           const hasNucleus = name === 'Kì trung gian' || name.startsWith('Kì cuối');
           if (hasNucleus) circle(g, x, y, R * 0.6, 'rgba(148,163,184,0.08)', 'rgba(148,163,184,0.4)', 1);
           // thoi phân bào
-          if (!hasNucleus) { for (let k = -2; k <= 2; k++) { line(g, x - R + 10, y, x + R - 10, y + k * 18, 'rgba(148,163,184,0.15)', 1); } circle(g, x - R + 10, y, 4, '#94a3b8'); circle(g, x + R - 10, y, 4, '#94a3b8'); }
+          if (!hasNucleus) { for (let k = -2; k <= 2; k++) { line(g, x - R + 10, y, x, y + k * R / 4, 'rgba(148,163,184,0.3)', 1); line(g, x + R - 10, y, x, y + k * R / 4, 'rgba(148,163,184,0.3)', 1); } circle(g, x - R + 10, y, 4, '#94a3b8'); circle(g, x + R - 10, y, 4, '#94a3b8'); }
           drawChromosomes(g, x, y, R, name, u, n, colors, p.mode, ci, cells);
         });
         label(g, `${ph.name} (${Math.round(u * 100)}%)`, cx, 36, { size: 13, color: '#4ade80' });

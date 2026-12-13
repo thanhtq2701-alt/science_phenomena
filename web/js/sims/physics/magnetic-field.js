@@ -37,7 +37,7 @@ export default {
             g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
             // mũi tên chỉ chiều (ngược chiều kim đồng hồ khi I ra khỏi màn hình)
             for (let k = 0; k < 2; k++) {
-              const a = (t * 0.4 * sgn + k * Math.PI) % TAU; const ax = cx + Math.cos(a) * r, ay = cy + Math.sin(a) * r;
+              const a = (-t * 0.4 * sgn + k * Math.PI) % TAU; const ax = cx + Math.cos(a) * r, ay = cy + Math.sin(a) * r;
               const dir = -sgn; arrow(g, ax, ay, ax - Math.sin(a) * 10 * dir, ay + Math.cos(a) * 10 * dir, '#38bdf8', 1.5, 7);
             }
           }
@@ -45,7 +45,7 @@ export default {
           if (sgn > 0) circle(g, cx, cy, 4, '#0b1020'); else { line(g, cx - 7, cy - 7, cx + 7, cy + 7, '#0b1020', 3); line(g, cx - 7, cy + 7, cx + 7, cy - 7, '#0b1020', 3); }
           label(g, sgn > 0 ? 'I hướng ra khỏi màn hình (•)' : 'I hướng vào màn hình (×)', cx, cy + 215, { size: 11 });
           // kim nam châm
-          for (let i = 0; i < 8; i++) { const a = i * TAU / 8; const r = 130; const nx = cx + Math.cos(a) * r, ny = cy + Math.sin(a) * r; const ang = a + (sgn > 0 ? -Math.PI / 2 : Math.PI / 2); compass(g, nx, ny, ang); }
+          for (let i = 0; i < 8; i++) { const a = i * TAU / 8; const r = 130; const nx = cx + Math.cos(a) * r, ny = cy + Math.sin(a) * r; const ang = a + (sgn > 0 ? 0 : Math.PI); compass(g, nx, ny, ang); }
           // điểm đo
           const rr = p.r * 10; circle(g, cx + rr, cy, 4, '#4ade80'); text(g, `B(r=${p.r} cm) = ${(2e-7 * mag / (p.r / 100) * 1e6).toFixed(1)} μT`, cx + rr + 8, cy - 8, { size: 11, color: '#4ade80' });
         } else if (p.src === 'loop') {
@@ -54,7 +54,7 @@ export default {
           drawFieldLines(g, [[cx, cy - R, sgn], [cx, cy + R, -sgn]], cx, cy, t, mag);
           circle(g, cx, cy - R, 10, '#fbbf24', '#0b1020'); circle(g, cx, cy + R, 10, '#fbbf24', '#0b1020');
           if (sgn > 0) { circle(g, cx, cy - R, 3, '#0b1020'); crossMark(g, cx, cy + R); } else { crossMark(g, cx, cy - R); circle(g, cx, cy + R, 3, '#0b1020'); }
-          arrow(g, cx + (sgn > 0 ? -40 : 40), cy, cx + (sgn > 0 ? -120 : 120), cy, '#f87171', 3); text(g, 'B tại tâm', cx + (sgn > 0 ? -80 : 80), cy - 14, { size: 11, align: 'center', color: '#f87171' });
+          arrow(g, cx + sgn * 40, cy, cx + sgn * 120, cy, '#f87171', 3); text(g, 'B tại tâm', cx + sgn * 80, cy - 14, { size: 11, align: 'center', color: '#f87171' });
           label(g, 'vòng dây nhìn từ cạnh (• ra, × vào)', cx, cy + 200, { size: 11 });
         } else {
           // ống dây: 2 hàng dòng điện
@@ -94,7 +94,7 @@ function compass(g, x, y, ang) {
 function crossMark(g, x, y, s = 5) { line(g, x - s, y - s, x + s, y + s, '#0b1020', 2.5); line(g, x - s, y + s, x + s, y - s, '#0b1020', 2.5); }
 /** Vẽ đường sức xấp xỉ bằng tích phân trường của các dòng điện điểm (2D) */
 function drawFieldLines(g, srcs, cx, cy, t, mag) {
-  const field = (x, y) => { let bx = 0, by = 0; for (const [sx, sy, s] of srcs) { const dx = x - sx, dy = y - sy, r2 = dx * dx + dy * dy + 40; bx += -dy / r2 * s; by += dx / r2 * s; } return [bx, by]; };
+  const field = (x, y) => { let bx = 0, by = 0; for (const [sx, sy, s] of srcs) { const dx = x - sx, dy = y - sy, r2 = dx * dx + dy * dy + 40; bx += dy / r2 * s; by += -dx / r2 * s; } return [bx, by]; };
   const starts = []; for (let k = -3; k <= 3; k++) starts.push([cx + 1, cy + k * 18]);
   for (const [x0, y0] of starts) {
     for (const dir of [1, -1]) {

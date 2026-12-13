@@ -62,8 +62,8 @@ export default {
           else {
             // mạch mới: trên liên tục (leading) tới f-1; dưới gián đoạn (Okazaki) theo từng khối 4
             const newTop = i < f - 1;
-            const block = Math.floor(i / 4); const blockDone = (f - 1) >= (block + 1) * 4 || st.done; const inBlockProgress = f - 1 - block * 4;
-            const newBot = blockDone || (i - block * 4) < inBlockProgress - 1.5;
+            const end = (Math.floor(i / 4) + 1) * 4; // a fragment starts once the fork has passed its end, then grows back
+            const newBot = st.done || end - i <= f - end;
             if (newTop) { nuc(g, x, yTop + 36, PAIR[b], 1, true); line(g, x - step / 2, yTop + 50, x + step / 2, yTop + 50, '#a3e635', 3); }
             if (newBot) { nuc(g, x, yBot - 36, PAIR[c], -1, true); line(g, x - step / 2, yBot - 50, x + step / 2, yBot - 50, '#a3e635', 3); }
           }
@@ -71,9 +71,9 @@ export default {
         // enzyme
         const fx = x0 + f * step;
         circle(g, fx + 10, cy, 22, 'rgba(251,191,36,0.9)'); text(g, 'helicase', fx + 10, cy + 4, { size: 8.5, align: 'center', color: '#0b1020', weight: '800' });
-        if (f > 1 && !st.done) { circle(g, fx - 24, cy - 60, 16, 'rgba(96,165,250,0.9)'); text(g, 'pol', fx - 24, cy - 56, { size: 9, align: 'center', color: '#0b1020', weight: '800' }); circle(g, x0 + (Math.floor((f - 1) / 4) * 4 + Math.min(4, f - 1 - Math.floor((f - 1) / 4) * 4)) * step, cy + 60, 16, 'rgba(96,165,250,0.9)'); text(g, 'pol', x0 + (Math.floor((f - 1) / 4) * 4 + Math.min(4, f - 1 - Math.floor((f - 1) / 4) * 4)) * step, cy + 64, { size: 9, align: 'center', color: '#0b1020', weight: '800' }); }
-        text(g, 'mạch dẫn đầu: tổng hợp liên tục →', x0, cy - 100, { size: 11, color: COLORS.muted });
-        text(g, 'mạch theo sau: tổng hợp gián đoạn (đoạn Okazaki) ←, ligase nối', x0, cy + 112, { size: 11, color: COLORS.muted });
+        if (f > 1 && !st.done) { circle(g, fx - 24, cy - 60, 16, 'rgba(96,165,250,0.9)'); text(g, 'pol', fx - 24, cy - 56, { size: 9, align: 'center', color: '#0b1020', weight: '800' }); if (f > 4) { const end = Math.floor(f / 4) * 4, px = x0 + (2 * end - f) * step; circle(g, px, cy + 60, 16, 'rgba(96,165,250,0.9)'); text(g, 'pol', px, cy + 64, { size: 9, align: 'center', color: '#0b1020', weight: '800' }); } }
+        text(g, 'mạch dẫn đầu: tổng hợp liên tục →', x0, cy - 114, { size: 11, color: COLORS.muted });
+        text(g, 'mạch theo sau: tổng hợp gián đoạn (đoạn Okazaki) ←, ligase nối', x0, cy + 124, { size: 11, color: COLORS.muted });
         // chú thích & thống kê
         const sy = h - 110;
         bar(g, x0, sy, Math.min(400, w - 80), 10, f / n, '#a3e635', `Tiến độ: ${Math.round(f / n * 100)}%${st.done ? ' – xong! Hai DNA con, mỗi cái 1 mạch cũ + 1 mạch mới' : ''}`);

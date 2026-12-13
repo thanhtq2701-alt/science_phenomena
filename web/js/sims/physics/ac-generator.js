@@ -56,7 +56,7 @@ export default {
         circle(g, bx, by, 16, `rgba(251,191,36,${0.15 + bright * 0.85})`, '#e2e8f0', 2);
         text(g, 'đèn (sáng theo |e|)', bx, by + 34, { size: 10.5, align: 'center', color: COLORS.muted });
         // đồ thị
-        const px = w * 0.52, py = 50, pw = w - px - 30, ph = (h - 110) / 2;
+        const px = w * 0.52, py = 50, pw = w - px - 30, ph = (h - 134) / 2;
         const T = TAU / p.omega, tmax = 2 * T;
         const tt = th / p.omega;
         const t0 = Math.max(0, tt - tmax);

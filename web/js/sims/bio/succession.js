@@ -24,8 +24,8 @@ export default {
     { key: 'speed', label: 'Năm / giây', min: 1, max: 30, step: 1, value: 10 }
   ],
   actions: [{ key: 'fire', label: '🔥 Cháy rừng' }],
-  create() {
-    const st = { year: 0, type: 'primary' };
+  create(ctx) {
+    const st = { year: 0, type: ctx.params.type };
     return {
       onParam(k, p) { if (k === 'type') { st.year = 0; st.type = p.type; } },
       action(key) { if (key === 'fire') { st.type = 'secondary'; st.year = 0; } },
@@ -54,7 +54,7 @@ export default {
         label(g, `Năm ${Math.floor(st.year)}: ${stages[idx][0]}`, w / 2, gy + 20, { size: 12.5 });
         // timeline giai đoạn
         const ty = h - 120, tw = w - 80;
-        stages.forEach(([nm, y], i) => { const x = 40 + i * tw / (stages.length - 1); circle(g, x, ty, i === idx ? 9 : 5, i <= idx ? '#4ade80' : '#475569'); text(g, nm, x, ty + 22, { size: 9.5, align: 'center', color: i === idx ? COLORS.text : COLORS.muted }); text(g, `~${y} năm`, x, ty + 36, { size: 9, align: 'center', color: COLORS.muted }); });
+        stages.forEach(([nm, y], i) => { const x = 40 + i * tw / (stages.length - 1); circle(g, x, ty, i === idx ? 9 : 5, i <= idx ? '#4ade80' : '#475569'); const align = i === 0 ? 'left' : i === stages.length - 1 ? 'right' : 'center', tx = x + (i === 0 ? -10 : i === stages.length - 1 ? 10 : 0); text(g, nm, tx, ty + 22, { size: 9.5, align, color: i === idx ? COLORS.text : COLORS.muted }); text(g, `~${y} năm`, tx, ty + 36, { size: 9, align, color: COLORS.muted }); });
         // chỉ số
         const by = h - 50, bw = (w - 100) / 3;
         bar(g, 40, by, bw - 20, 9, level, '#a3e635', `Số loài: ${Math.round(5 + level * 95)}`);

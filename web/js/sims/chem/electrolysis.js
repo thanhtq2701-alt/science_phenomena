@@ -19,7 +19,7 @@ export default {
   keywords: ['điện phân', 'Faraday', 'mạ điện', 'cathode', 'anode', 'CuSO4', 'NaCl'],
   theory: [
     'Điện phân là quá trình **oxi hóa – khử xảy ra trên bề mặt điện cực** dưới tác dụng của dòng điện một chiều. Khác với pin: **cathode nối cực âm** của nguồn (xảy ra sự khử), **anode nối cực dương** (xảy ra sự oxi hóa).',
-    'Thứ tự khử ở cathode: ion kim loại có tính oxi hóa mạnh (Ag+, Cu2+…) bị khử trước; ion kim loại kiềm, Al3+ không bị khử trong nước – nước bị khử tạo H2. Ở anode trơ: Cl−, Br−, I− bị oxi hóa trước; SO4 2−, NO3 − không bị oxi hóa – nước bị oxi hóa tạo O2.',
+    'Thứ tự khử ở cathode: ion kim loại có tính oxi hóa mạnh (Ag+, Cu2+…) bị khử trước; ion kim loại kiềm, Al3+ không bị khử trong nước – nước bị khử tạo H2. Ở anode trơ: Cl−, Br−, I− bị oxi hóa trước; SO4 2−, NO3− không bị oxi hóa – nước bị oxi hóa tạo O2.',
     '**Định luật Faraday**: khối lượng chất thoát ra tỉ lệ với điện lượng q = I·t. Mạ điện dùng **anode tan** bằng chính kim loại mạ nên nồng độ dung dịch không đổi.'
   ],
   observe: ['Tăng I: tốc độ Cu bám và khí thoát tăng tỉ lệ.', 'Với CuSO4 điện cực trơ: màu xanh dung dịch nhạt dần, pH giảm (H+ sinh ra).', 'So sánh thể tích khí H2 và O2 khi điện phân nước (2 : 1).'],
@@ -54,7 +54,7 @@ export default {
       },
       draw(g, w, h, p, t) {
         const m = MODES[p.mode];
-        const bw = Math.min(360, w * 0.5), bh = 230, bx = 40, by = 110;
+        const bw = Math.min(360, w * 0.5), bh = 230, bx = 40, by = 160;
         const molDep = st.q / (m.n * F);
         const liquid = m.fade ? mixColor(m.color, '#e2e8f0', clamp(molDep / 0.02, 0, 0.8)) : m.color;
         text(g, m.title, 20, 36, { size: 14, weight: '700' });

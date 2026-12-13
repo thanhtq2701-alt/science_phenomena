@@ -73,7 +73,7 @@ export default {
         if (Math.abs(st.emf) > emfMax * 0.03) { const dir = Math.sign(st.emf); const u = (t * 2) % 1; const px = cx - cw / 2 + ((dir > 0 ? u : 1 - u) * cw); circle(g, px, cy - ch / 2 - 8, 4, '#fbbf24'); label(g, dir > 0 ? 'dòng cảm ứng ↻' : 'dòng cảm ứng ↺', cx, cy - ch / 2 - 26, { size: 10.5, color: '#fbbf24' }); }
         else label(g, 'không có dòng cảm ứng (Φ không đổi)', cx, cy - ch / 2 - 26, { size: 10.5, color: COLORS.muted });
         // đồ thị
-        const px = w * 0.56, py = 50, pw = w - px - 30, ph = (h - 110) / 2;
+        const px = w * 0.56, py = 50, pw = w - px - 30, ph = (h - 134) / 2;
         const t0 = st.hist.length ? st.hist[0][0] : 0, t1 = Math.max(t0 + 4, st.time);
         const fmax = p.N * p.Bm * 1e-3 * 1.1;
         const P1 = plot(g, px, py, pw, ph, { xmin: t0, xmax: t1, ymin: 0, ymax: fmax, title: 'Từ thông Φ (Wb)' });

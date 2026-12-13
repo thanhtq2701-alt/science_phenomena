@@ -6,7 +6,7 @@ export default {
   subject: 'physics',
   chapter: 'magnetism',
   title: 'Thực hành đo cảm ứng từ bằng "cân dòng điện"',
-  summary: 'Khung dây treo dưới đòn cân, cạnh đáy nằm trong khe nam châm. Cho dòng điện qua, lực từ kéo đáy khung xuống; đọc số chỉ cân, vẽ đồ thị F theo I và tính B từ hệ số góc: B = k/(N·L).',
+  summary: 'Khung dây treo cố định, cạnh đáy nằm trong khe nam châm đặt trên cân điện tử. Cho dòng điện qua, cạnh đáy chịu lực từ còn nam châm chịu phản lực nên số chỉ cân thay đổi; vẽ đồ thị F theo I và tính B từ hệ số góc: B = k/(N·L).',
   equation: ['F = N·B·I·L  (cạnh đáy vuông góc với B)', 'F = Δm·g (độ thay đổi số chỉ cân)', 'Đồ thị F – I là đường thẳng qua gốc, hệ số góc k = N·B·L ⇒ B = k/(N·L)'],
   keywords: ['cân dòng điện', 'cảm ứng từ', 'lực từ', 'thực hành', 'đo B', 'khung dây', 'nam châm chữ U', 'đồ thị'],
   theory: [

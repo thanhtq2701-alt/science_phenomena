@@ -41,8 +41,8 @@ export default {
         const bx = 60, by = 100, bw = 200, bh = 230;
         const liquid = mixColor('#e2e8f0', '#312e81', st.color);
         beaker(g, bx, by, bw, bh, 0.7, liquid, { title: 'Hồ tinh bột + I2' });
-        if (p.temp > 40) flame(g, bx + bw / 2, by + bh + 40, 0.5 + (p.temp - 40) / 100, '#fbbf24', t);
-        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 56, { size: 11 });
+        if (p.temp > 40) flame(g, bx + bw / 2, by + bh + 56, 0.5 + (p.temp - 40) / 100, '#fbbf24', t);
+        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 72, { size: 11 });
         const colorName = st.color > 0.6 ? 'xanh tím đậm' : st.color > 0.25 ? 'xanh tím nhạt' : st.color > 0.08 ? 'gần như không màu' : 'không màu (trắng đục)';
         label(g, colorName, bx + bw / 2, by - 16, { size: 12, color: st.color > 0.25 ? '#c4b5fd' : COLORS.muted });
 

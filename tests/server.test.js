@@ -10,10 +10,10 @@ function startServer(port) {
   return new Promise((resolve, reject) => {
     const proc = spawn(process.execPath, [path.join(ROOT, 'server', 'index.js')], { env: { ...process.env, PORT: String(port) } });
     let out = '';
-    proc.stdout.on('data', (d) => { out += d; if (out.includes('đang chạy')) resolve(proc); });
+    const timer = setTimeout(() => { proc.kill(); reject(new Error('server không khởi động: ' + out)); }, 30000);
+    proc.stdout.on('data', (d) => { out += d; if (out.includes('đang chạy')) { clearTimeout(timer); resolve(proc); } });
     proc.stderr.on('data', (d) => { out += d; });
-    proc.on('exit', (code) => reject(new Error('server thoát sớm: ' + code + '\n' + out)));
-    setTimeout(() => reject(new Error('server không khởi động: ' + out)), 8000);
+    proc.on('exit', (code) => { clearTimeout(timer); reject(new Error('server thoát sớm: ' + code + '\n' + out)); });
   });
 }
 

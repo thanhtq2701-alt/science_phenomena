@@ -4,7 +4,7 @@ import { TAU, clamp } from '../../core/engine.js';
 const ELEMENTS = {
   Li: { name: 'Lithium', color: '#ef4444', vi: 'đỏ tía', wl: 671 },
   Na: { name: 'Sodium', color: '#facc15', vi: 'vàng', wl: 589 },
-  K: { name: 'Potassium', color: '#c084fc', vi: 'tím', wl: 766 },
+  K: { name: 'Potassium', color: '#c084fc', vi: 'tím', wl: 404 },
   Ca: { name: 'Calcium', color: '#fb923c', vi: 'đỏ cam', wl: 622 },
   Sr: { name: 'Strontium', color: '#dc2626', vi: 'đỏ son', wl: 650 },
   Ba: { name: 'Barium', color: '#a3e635', vi: 'lục vàng', wl: 524 },
@@ -17,7 +17,7 @@ export default {
   chapter: 'group-ia-iia',
   title: 'Màu ngọn lửa của kim loại nhóm IA, IIA',
   summary: 'Đưa muối kim loại vào ngọn lửa: electron bị kích thích lên mức cao rồi rơi xuống phát ra photon có màu đặc trưng. Ứng dụng trong pháo hoa và nhận biết ion.',
-  equation: ['Nhiệt → e⁻ (mức thấp) → e⁻ (mức cao)  →  e⁻ rơi xuống + phát photon (λ đặc trưng)', 'E_photon = hc/λ  ;  Na: λ = 589 nm (vàng)'],
+  equation: ['Nhiệt → e⁻ (mức thấp) → e⁻ (mức cao)  →  e⁻ rơi xuống + phát photon (λ đặc trưng)', 'E_{photon} = hc/λ  ;  Na: λ = 589 nm (vàng)'],
   keywords: ['màu ngọn lửa', 'thử màu lửa', 'pháo hoa', 'kim loại kiềm', 'kiềm thổ', 'quang phổ'],
   theory: [
     'Khi đốt hợp chất của kim loại IA, IIA, nhiệt của ngọn lửa làm **electron nhảy lên mức năng lượng cao hơn**. Khi **rơi về mức thấp**, electron phát ra **photon có năng lượng xác định** → ánh sáng màu đặc trưng cho từng nguyên tố.',
@@ -53,7 +53,7 @@ export default {
         g.fillStyle = withAlpha('#38bdf8', 0.5); g.beginPath(); g.ellipse(fx, fy - 20, 14, 26, 0, 0, TAU); g.fill();
         // dây platinum
         g.strokeStyle = '#cbd5e1'; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + 120, fy - 180); g.lineTo(fx + 10, fy - 100); g.stroke(); circle(g, fx + 8, fy - 100, 6, null, '#cbd5e1');
-        text(g, `dây Pt nhúng ${p.el}Cl`, fx + 125, fy - 186, { size: 10.5, color: COLORS.muted });
+        text(g, `dây Pt + ${p.el}Cl${['Ca', 'Sr', 'Ba', 'Cu'].includes(p.el) ? '2' : ''}`, fx + 125, fy - 186, { size: 10.5, color: COLORS.muted });
         // photon
         for (const ph of st.photons) { g.globalAlpha = ph.life; circle(g, fx + ph.x, fy - 90 + ph.y, 2.5, el.color); }
         g.globalAlpha = 1;
@@ -81,12 +81,12 @@ export default {
         const px = sx + ((clamp(el.wl, 380, 780) - 380) / 400) * sw;
         g.fillStyle = '#fff'; g.beginPath(); g.moveTo(px, sy + 20); g.lineTo(px - 6, sy + 30); g.lineTo(px + 6, sy + 30); g.closePath(); g.fill();
         text(g, `${el.wl} nm`, px, sy + 44, { size: 10.5, align: 'center' });
-        text(g, '380', sx, sy + 44, { size: 9, color: COLORS.muted }); text(g, '780', sx + sw, sy + 44, { size: 9, color: COLORS.muted, align: 'right' });
+        if (px - sx > 40) text(g, '380', sx, sy + 44, { size: 9, color: COLORS.muted }); text(g, '780', sx + sw, sy + 44, { size: 9, color: COLORS.muted, align: 'right' });
         // bảng màu
         const ty = sy + 70;
         Object.entries(ELEMENTS).forEach(([k, v], i) => { const x = sx + i * (sw / 7); circle(g, x + 10, ty, 8, v.color); text(g, k, x + 10, ty + 20, { size: 10, align: 'center', color: k === p.el ? COLORS.text : COLORS.muted, weight: k === p.el ? '800' : '500' }); });
       },
-      metrics(p) { const el = ELEMENTS[p.el]; return [['Màu ngọn lửa', el.vi], ['Bước sóng chính', `${el.wl} nm`], ['Năng lượng photon', `${(1240 / el.wl).toFixed(2)} eV`]]; }
+      metrics(p) { const el = ELEMENTS[p.el]; return [['Màu ngọn lửa', el.vi], ['Bước sóng của vạch màu', `${el.wl} nm`], ['Năng lượng photon', `${(1240 / el.wl).toFixed(2)} eV`]]; }
     };
   }
 };

@@ -3,6 +3,9 @@
  * Một "sim" là module export default { id, subject, chapter, title, ..., params, create(ctx) }
  * create() trả về instance có: update(dt, p, t), draw(g, w, h, p, t), metrics?(p), action?(key, p), onParam?(key, p)
  */
+// Simulations are laid out for a desktop stage. A smaller stage draws at this size and scales down instead of cropping.
+const MIN_W = 880, MIN_H = 520;
+
 export class Runner {
   constructor(canvas, sim, params) {
     this.canvas = canvas;
@@ -26,11 +29,13 @@ export class Runner {
   resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = this.canvas.getBoundingClientRect();
-    const w = Math.max(320, Math.floor(rect.width));
-    const h = Math.max(240, Math.floor(rect.height));
-    this.canvas.width = Math.floor(w * dpr);
-    this.canvas.height = Math.floor(h * dpr);
-    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cw = Math.max(320, Math.floor(rect.width));
+    const ch = Math.max(240, Math.floor(rect.height));
+    const scale = Math.min(1, cw / MIN_W, ch / MIN_H);
+    const w = Math.round(cw / scale), h = Math.round(ch / scale);
+    this.canvas.width = Math.floor(cw * dpr);
+    this.canvas.height = Math.floor(ch * dpr);
+    this.g.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     this.w = w;
     this.h = h;
     if (this.inst && this.inst.onResize) this.inst.onResize(w, h);

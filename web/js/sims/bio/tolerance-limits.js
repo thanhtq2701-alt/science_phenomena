@@ -1,5 +1,18 @@
-import { COLORS, text, label, circle, roundRect, plot, polyline } from '../../core/draw.js';
+import { COLORS, text, label, circle, roundRect, plot, polyline, mixColor } from '../../core/draw.js';
 import { clamp } from '../../core/engine.js';
+
+/** vigour: 0 = dead, 1 = thriving */
+function cactus(g, x, y, s, vigour) {
+  g.strokeStyle = mixColor('#a16207', '#22c55e', vigour); g.lineCap = 'round';
+  g.lineWidth = 16 * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 90 * s); g.stroke();
+  g.lineWidth = 9 * s; g.beginPath(); g.moveTo(x, y - 40 * s); g.lineTo(x + 18 * s, y - 40 * s); g.lineTo(x + 18 * s, y - 64 * s); g.stroke();
+  g.lineCap = 'butt';
+}
+function coral(g, x, y, s, vigour) {
+  g.strokeStyle = mixColor('#f1f5f9', '#fb7185', vigour); g.lineCap = 'round'; g.lineWidth = 7 * s; // turns white when bleached
+  for (const [dx, h] of [[0, 78], [-16, 58], [16, 62], [-28, 36], [28, 40]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + dx * 0.2 * s, y - h * 0.6 * s, x + dx * s, y - h * s); g.stroke(); }
+  g.lineCap = 'butt';
+}
 
 const SPECIES = {
   tilapia: { name: 'Cá rô phi', min: 5.6, opt: [20, 35], max: 42, unit: '°C' },
@@ -43,7 +56,8 @@ export default {
         const bx = 30, by = 50, bw = Math.min(320, w * 0.38), bh = 200;
         const warm = clamp(p.x / 45, 0, 1);
         g.fillStyle = `rgba(${Math.round(56 + warm * 180)},${Math.round(150 - warm * 60)},${Math.round(248 - warm * 180)},0.25)`; roundRect(g, bx, by, bw, bh, 10); g.fill();
-        for (const f of st.fish) { const x = bx + 20 + f.x * (bw - 40), y = by + 20 + (a <= 0 ? 0.02 : f.y) * (bh - 40); g.save(); g.translate(x, y); if (f.vx < 0) g.scale(-1, 1); if (a <= 0) g.rotate(Math.PI); g.fillStyle = a <= 0 ? '#94a3b8' : '#fbbf24'; g.beginPath(); g.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-10, 0); g.lineTo(-18, -6); g.lineTo(-18, 6); g.closePath(); g.fill(); g.restore(); }
+        if (p.sp === 'cactus' || p.sp === 'coral') for (let i = 0; i < 5; i++) (p.sp === 'cactus' ? cactus : coral)(g, bx + bw * (i + 0.7) / 5.4, by + bh - 12, 0.8 + (i * 37 % 10) / 25, a);
+        else for (const f of st.fish) { const x = bx + 20 + f.x * (bw - 40), y = by + 20 + (a <= 0 ? 0.02 : f.y) * (bh - 40); g.save(); g.translate(x, y); if (f.vx < 0) g.scale(-1, 1); if (a <= 0) g.rotate(Math.PI); g.fillStyle = a <= 0 ? '#94a3b8' : '#fbbf24'; g.beginPath(); g.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-10, 0); g.lineTo(-18, -6); g.lineTo(-18, 6); g.closePath(); g.fill(); g.restore(); }
         label(g, `${p.x} ${s.unit}: ${zone}`, bx + bw / 2, by + bh + 20, { size: 11.5, color: a <= 0 ? COLORS.danger : a < 1 ? COLORS.warn : '#4ade80' });
         // đồ thị giới hạn
         const px = bx + bw + 60, pw = w - px - 30, ph = h - 120;

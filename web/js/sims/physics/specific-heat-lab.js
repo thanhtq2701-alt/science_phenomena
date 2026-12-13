@@ -45,7 +45,7 @@ export default {
       },
       draw(g, w, h, p, t) {
         const P = p.U * p.U / R;
-        const bx = 40, by = 90, bw = 170, bh = 210;
+        const bx = 40, by = 102, bw = 170, bh = 210;
         g.fillStyle = p.insul ? 'rgba(148,163,184,0.25)' : 'rgba(148,163,184,0.06)'; roundRect(g, bx - 12, by - 6, bw + 24, bh + 18, 14); g.fill();
         beaker(g, bx, by, bw, bh, 0.75, p.liq === 'oil' ? 'rgba(250,204,21,0.45)' : p.liq === 'alcohol' ? 'rgba(226,232,240,0.3)' : 'rgba(96,165,250,0.35)', { title: `${LIQ[p.liq][0]} ${p.m} kg` });
         // dây đun
@@ -61,20 +61,22 @@ export default {
         // đồ thị + hồi quy
         const px = bx + bw + 70, py = 60, pw = w - px - 30, ph = h - py - 110;
         if (pw > 160) {
-          const P0 = plot(g, px, py, pw, ph, { xmin: 0, xmax: 900, ymin: 20, ymax: Math.max(60, st.T + 5), xlabel: 't (s)', ylabel: 'T (°C)', title: 'Đồ thị T – t và đường thẳng khớp số liệu' });
+          const Tmax = Math.max(60, st.T + 5);
+          const P0 = plot(g, px, py, pw, ph, { xmin: 0, xmax: 900, ymin: 20, ymax: Tmax, xlabel: 't (s)', ylabel: 'T (°C)', title: 'Đồ thị T – t và đường thẳng khớp số liệu' });
           polyline(g, st.trace.map(([a, b]) => [P0.X(a), P0.Y(b)]), 'rgba(148,163,184,0.5)', 1.5);
           for (const [a, b] of st.data) circle(g, P0.X(a), P0.Y(b), 4, '#fbbf24');
           let k = null;
           if (st.data.length >= 2) {
             const n = st.data.length, sx = st.data.reduce((s, d) => s + d[0], 0), sy = st.data.reduce((s, d) => s + d[1], 0), sxx = st.data.reduce((s, d) => s + d[0] * d[0], 0), sxy = st.data.reduce((s, d) => s + d[0] * d[1], 0);
             k = (n * sxy - sx * sy) / (n * sxx - sx * sx); const b0 = (sy - k * sx) / n;
-            polyline(g, [[P0.X(0), P0.Y(b0)], [P0.X(900), P0.Y(b0 + k * 900)]], '#4ade80', 2);
+            const tEnd = k > 0 ? Math.min(900, (Tmax - b0) / k) : 900;
+            polyline(g, [[P0.X(0), P0.Y(b0)], [P0.X(tEnd), P0.Y(b0 + k * tEnd)]], '#4ade80', 2);
           }
           const cTrue = LIQ[p.liq][1];
           const cEff = k && k > 0 ? (P / k - 80) / p.m : null;
           text(g, k ? `hệ số góc k = ${(k * 60).toFixed(2)} °C/phút` : 'cần ≥ 2 điểm số liệu', px, py + ph + 40, { size: 12 });
-          if (cEff) { const err = (cEff - cTrue) / cTrue * 100; text(g, `c đo = (P/k − C_nlk)/m = ${cEff.toFixed(0)} J/kg·K   (thật ${cTrue}, sai số ${err >= 0 ? '+' : ''}${err.toFixed(1)}%)`, px, py + ph + 62, { size: 12, color: Math.abs(err) < 5 ? '#4ade80' : '#fbbf24', weight: '700' }); }
-          text(g, 'C_nlk = 80 J/K: nhiệt dung của nhiệt lượng kế + dây đun (đã hiệu chỉnh)', px, py + ph + 84, { size: 10.5, color: COLORS.muted });
+          if (cEff) { const err = (cEff - cTrue) / cTrue * 100; text(g, `c đo = (P/k − C₀)/m = ${cEff.toFixed(0)} J/kg·K   (thật ${cTrue}, sai số ${err >= 0 ? '+' : ''}${err.toFixed(1)}%)`, px, py + ph + 62, { size: 12, color: Math.abs(err) < 5 ? '#4ade80' : '#fbbf24', weight: '700' }); }
+          text(g, 'C₀ = 80 J/K: nhiệt dung của nhiệt lượng kế + dây đun (đã hiệu chỉnh)', px, py + ph + 84, { size: 10.5, color: COLORS.muted });
         }
       },
       metrics(p) { return [['Nhiệt độ', `${st.T.toFixed(1)} °C`], ['Điện năng', `${(st.E / 1000).toFixed(2)} kJ`], ['Điểm số liệu', st.data.length], ['c thật', `${LIQ[p.liq][1]} J/kg·K`]]; }

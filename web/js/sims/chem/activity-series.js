@@ -3,6 +3,16 @@ import { clamp } from '../../core/engine.js';
 
 const SERIES = ['K', 'Na', 'Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Sn', 'Pb', 'H', 'Cu', 'Ag', 'Au'];
 const E0 = { K: -2.93, Na: -2.71, Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Ni: -0.26, Sn: -0.14, Pb: -0.13, H: 0, Cu: 0.34, Ag: 0.80, Au: 1.50 };
+const CHARGE = { Mg: 2, Al: 3, Zn: 2, Fe: 2, Ni: 2, Sn: 2, Pb: 2, H: 1, Cu: 2, Ag: 1 };
+const ionOf = (s) => `${s}${CHARGE[s] > 1 ? CHARGE[s] : ''}+`;
+/** Balanced ionic equation, e.g. 2Al + 3Cu2+ → 2Al3+ + 3Cu */
+function ionicEquation(metal, ion) {
+  let a = CHARGE[ion], b = CHARGE[metal]; // electrons lost = electrons gained
+  if (a % 2 === 0 && b % 2 === 0) { a /= 2; b /= 2; }
+  if (ion === 'H' && b % 2) { a *= 2; b *= 2; }
+  const n = (k) => (k > 1 ? k : '');
+  return `${n(a)}${metal} + ${n(b)}${ionOf(ion)} → ${n(a)}${ionOf(metal)} + ${ion === 'H' ? `${n(b / 2)}H2↑` : `${n(b)}${ion}`}`;
+}
 const METAL = { Mg: '#cbd5e1', Al: '#cbd5e1', Zn: '#94a3b8', Fe: '#78716c', Cu: '#d97706', Ag: '#e5e7eb', Ni: '#a8a29e', Pb: '#57534e', Sn: '#d6d3d1' };
 const SOL = { 'Mg2+': ['Mg', '#e2e8f0'], 'Zn2+': ['Zn', '#e2e8f0'], 'Fe2+': ['Fe', '#bbf7d0'], 'Cu2+': ['Cu', '#60a5fa'], 'Ag+': ['Ag', '#e2e8f0'], 'H+ (HCl)': ['H', '#e2e8f0'], 'Pb2+': ['Pb', '#e2e8f0'] };
 
@@ -19,7 +29,7 @@ export default {
     'Kim loại đứng **trước H** phản ứng với acid HCl/H2SO4 loãng giải phóng H2. Kim loại kiềm (K, Na) phản ứng với **nước** trong dung dịch trước nên không đẩy được kim loại khỏi muối.',
     'Hiện tượng quan sát: thanh kim loại mòn, **lớp kim loại mới bám** (Cu đỏ, Ag trắng xám), **màu dung dịch đổi** (Cu2+ xanh nhạt dần; Fe2+ xanh lục nhạt xuất hiện).'
   ],
-  observe: ['Thử Cu vào FeSO4: không hiện tượng – vì Cu đứng sau Fe.', 'Zn vào HCl: bọt khí H2; Cu vào HCl: không.', 'Ag+ với mọi kim loại trong danh sách đều phản ứng.'],
+  observe: ['Thử Cu vào FeSO4: không hiện tượng – vì Cu đứng sau Fe.', 'Zn vào HCl: bọt khí H2; Cu vào HCl: không.', 'Ag+ phản ứng với mọi kim loại khác trong danh sách.'],
   exam: ['Dự đoán phản ứng theo dãy điện hóa; bài toán tăng/giảm khối lượng thanh kim loại.', 'Sắp xếp tính khử/oxi hóa; viết PT ion thu gọn.'],
   quiz: {
     question: 'Nhúng đinh sắt (Fe) vào dung dịch CuSO4 màu xanh. Hiện tượng là gì?',
@@ -67,15 +77,13 @@ export default {
         st.bub.draw(g);
         label(g, reacts ? (ion === 'H' ? 'có bọt khí H2' : 'CÓ phản ứng') : 'KHÔNG phản ứng', mx, by - 50, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
         if (reacts) {
-          const n = ion === 'Ag' ? 2 : ion === 'H' ? 2 : 1;
-          const eq = ion === 'H' ? `${p.metal} + 2H⁺ → ${p.metal}²⁺ + H₂↑` : `${p.metal} + ${n > 1 ? n : ''}${ion}${ion === 'Ag' ? '⁺' : '²⁺'} → ${p.metal}²⁺ + ${n > 1 ? n : ''}${ion}`;
-          text(g, eq, mx, by + bh + 46, { size: 13, align: 'center', weight: '700' });
-        } else text(g, `${p.metal} đứng sau ${ion} trong dãy điện hóa → không đẩy được`, mx, by + bh + 46, { size: 11.5, align: 'center', color: COLORS.muted });
+          text(g, ionicEquation(p.metal, ion), mx, by + bh + 46, { size: 13, align: 'center', weight: '700' });
+        } else text(g, p.metal === ion ? `${ionOf(ion)} và ${p.metal} thuộc cùng một cặp oxi hóa – khử` : `${p.metal} đứng sau ${ion} trong dãy điện hóa → không đẩy được`, mx, by + bh + 46, { size: 11.5, align: 'center', color: COLORS.muted });
 
         // Dãy điện hóa
         const sx = Math.max(360, bx + bw + 60), sy = 120, sw = w - sx - 30;
         if (sw > 220) {
-          text(g, 'Dãy điện hóa (tính khử giảm dần →)', sx, sy - 20, { size: 13, weight: '700' });
+          text(g, 'Dãy điện hóa (tính khử giảm dần →)', sx, sy - 38, { size: 13, weight: '700' });
           const step = sw / (SERIES.length - 1);
           g.strokeStyle = '#475569'; g.lineWidth = 3; g.beginPath(); g.moveTo(sx, sy + 20); g.lineTo(sx + sw, sy + 20); g.stroke();
           SERIES.forEach((s, i) => {
@@ -92,12 +100,12 @@ export default {
           // quy tắc alpha
           const qy = sy + 130;
           text(g, 'Quy tắc α', sx, qy, { size: 13, weight: '700' });
-          text(g, `${p.metal}²⁺ / ${p.metal}          ${ion}${ion === 'Ag' || ion === 'H' ? '⁺' : '²⁺'} / ${ion}`, sx, qy + 26, { size: 13 });
+          text(g, `${ionOf(p.metal)} / ${p.metal}          ${ionOf(ion)} / ${ion === 'H' ? 'H2' : ion}`, sx, qy + 26, { size: 13 });
           text(g, 'chất oxi hóa mạnh + chất khử mạnh → chất oxi hóa yếu + chất khử yếu', sx, qy + 50, { size: 11, color: COLORS.muted });
-          text(g, `ΔE° = E°(${ion}) − E°(${p.metal}) = ${dE.toFixed(2)} V ${reacts ? '> 0 ⇒ xảy ra' : '< 0 ⇒ không xảy ra'}`, sx, qy + 74, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
+          text(g, `ΔE° = E°(${ion}) − E°(${p.metal}) = ${dE.toFixed(2)} V ${reacts ? '> 0 ⇒ xảy ra' : '≤ 0 ⇒ không xảy ra'}`, sx, qy + 74, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
         }
       },
-      metrics(p) { const [ion] = SOL[p.sol]; const dE = E0[ion] - E0[p.metal]; return [['ΔE°', `${dE.toFixed(2)} V`], ['Phản ứng', dE > 0 ? 'có' : 'không'], ['Tiến độ', `${Math.round(st.prog * 100)} %`]]; }
+      metrics(p) { const [ion] = SOL[p.sol]; const dE = E0[ion] - E0[p.metal]; return [['ΔE°', `${dE.toFixed(2)} V`], ['Phản ứng', dE > 0 ? 'có' : 'không'], ['Phương trình', dE > 0 ? ionicEquation(p.metal, ion) : '—'], ['Tiến độ', `${Math.round(st.prog * 100)} %`]]; }
     };
   }
 };

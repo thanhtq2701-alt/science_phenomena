@@ -66,7 +66,7 @@ export default {
           const px = rx, py = 200, pw = rw, ph = h - py - 60;
           const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: Math.max(10, st.hist.length - 1), ymin: 0, ymax: 1, xlabel: 'thế hệ', ylabel: 'p(D)', title: 'Tần số allele qua các thế hệ' });
           polyline(g, st.hist.map((v, i) => [P.X(i), P.Y(v)]), '#4ade80', 2.5);
-          text(g, `Độ thích nghi: dạng tối w = ${(1 - p.pred * (1 - p.bg) * 2).toFixed(2)}, dạng sáng w = ${(1 - p.pred * p.bg * 2).toFixed(2)}`, rx, h - 20, { size: 10.5, color: COLORS.muted });
+          text(g, `Độ thích nghi: dạng tối w = ${Math.max(0, 1 - p.pred * (1 - p.bg) * 2).toFixed(2)}, dạng sáng w = ${Math.max(0, 1 - p.pred * p.bg * 2).toFixed(2)}`, rx, h - 20, { size: 10.5, color: COLORS.muted });
         }
       },
       metrics() { const pD = pDark(); return [['Thế hệ', st.gen], ['p (allele tối D)', pD, 3], ['q (allele sáng d)', 1 - pD, 3], ['Số bướm tối', st.pop.filter((b) => b.a[0] || b.a[1]).length]]; }

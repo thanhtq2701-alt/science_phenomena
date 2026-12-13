@@ -58,8 +58,8 @@ export default {
         if (st.phase === 'ice' || st.phase === 'melting') { const iceH = 0.7 * (bh - 10) * (st.phase === 'ice' ? 1 : 1 - st.melt); g.fillStyle = 'rgba(224,242,254,0.85)'; roundRect(g, bx + 10, by + bh - 2 - iceH, bw - 20, iceH, 8); g.fill(); }
         if (st.phase === 'boiling') for (let i = 0; i < 8; i++) { const u = ((t * 0.8) + i / 8) % 1; circle(g, bx + 20 + (i * 37) % (bw - 40), by + bh - 10 - u * 0.7 * (bh - 10) * (1 - st.vap), 3 + u * 2, null, 'rgba(255,255,255,0.7)'); }
         if (st.phase === 'boiling' || st.phase === 'steam') for (let i = 0; i < 6; i++) { const u = ((t * 0.5) + i / 6) % 1; circle(g, bx + 30 + i * 20 + Math.sin(u * 6 + i) * 8, by - 10 - u * 60, 6 + u * 10, `rgba(226,232,240,${0.35 * (1 - u)})`); }
-        flame(g, bx + bw / 2, by + bh + 40, 0.5 + p.power / 2500, '#fbbf24', t);
-        label(g, `${p.power} W`, bx + bw / 2, by + bh + 56, { size: 11 });
+        flame(g, bx + bw / 2, by + bh + 58, 0.5 + p.power / 2500, '#fbbf24', t);
+        label(g, `${p.power} W`, bx + bw / 2, by + bh + 74, { size: 11 });
         // đồ thị
         const px = 290, py = 60, pw = w - px - 30, ph = h - py - 70;
         const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: Qmax / 1000, ymin: -20, ymax: 150, xlabel: 'Nhiệt lượng Q (kJ)', ylabel: 'Nhiệt độ (°C)', title: 'Đồ thị nhiệt độ – nhiệt lượng' });

@@ -21,9 +21,10 @@ export default {
     { key: 'P', label: 'Công suất dây đun', min: 50, max: 300, step: 10, value: 150, unit: 'W' },
     { key: 'correct', label: 'Trừ phần thất thoát / phễu đối chứng', type: 'toggle', value: true }
   ],
-  create() {
+  create(ctx) {
     const st = { T: 80, m: 300, mCtrl: 0, E: 0, time: 0, data: [] };
     const reset = (p) => { st.T = p.mode === 'L' ? 80 : 0; st.m = p.mode === 'L' ? 300 : 0; st.mCtrl = 0; st.E = 0; st.time = 0; st.data = []; };
+    reset(ctx.params);
     return {
       onParam(k, p) { if (k === 'mode') reset(p); },
       update(dt, p) {

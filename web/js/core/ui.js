@@ -1,5 +1,5 @@
 /** Xây bảng điều khiển (slider / select / toggle / nút) từ spec của sim. */
-import { fmt } from './draw.js';
+import { fmt, formula, typeset } from './draw.js';
 
 export function el(tag, attrs = {}, ...children) {
   const n = document.createElement(tag);
@@ -26,23 +26,23 @@ export function buildControls(sim, params, onChange) {
         val.textContent = fmtVal(v, s);
         onChange(s.key, v);
       });
-      row.append(el('label', {}, el('span', {}, s.label), val), input);
-      if (s.help) row.append(el('div', { class: 'ctl-help' }, s.help));
+      row.append(el('label', {}, el('span', {}, formula(s.label)), val), input);
+      if (s.help) row.append(el('div', { class: 'ctl-help' }, formula(s.help)));
     } else if (type === 'select') {
       const sel = el('select', {});
-      for (const [v, lbl] of s.options) sel.append(el('option', { value: v, selected: String(v) === String(params[s.key]) ? '' : undefined }, lbl));
+      for (const [v, lbl] of s.options) sel.append(el('option', { value: v, selected: String(v) === String(params[s.key]) ? '' : undefined }, formula(lbl)));
       sel.addEventListener('change', () => {
         const opt = s.options.find((o) => String(o[0]) === sel.value);
         onChange(s.key, opt ? opt[0] : sel.value);
       });
-      row.append(el('label', {}, el('span', {}, s.label)), sel);
-      if (s.help) row.append(el('div', { class: 'ctl-help' }, s.help));
+      row.append(el('label', {}, el('span', {}, formula(s.label))), sel);
+      if (s.help) row.append(el('div', { class: 'ctl-help' }, formula(s.help)));
     } else if (type === 'toggle') {
       const input = el('input', { type: 'checkbox' });
       input.checked = !!params[s.key];
       input.addEventListener('change', () => onChange(s.key, input.checked));
-      row.append(el('label', { class: 'toggle' }, input, el('span', {}, s.label)));
-      if (s.help) row.append(el('div', { class: 'ctl-help' }, s.help));
+      row.append(el('label', { class: 'toggle' }, input, el('span', {}, formula(s.label))));
+      if (s.help) row.append(el('div', { class: 'ctl-help' }, formula(s.help)));
     }
     box.append(row);
   }
@@ -60,7 +60,7 @@ export function buildActions(sim, runner, onAny) {
   const reset = el('button', { class: 'btn', onclick: () => { runner.action('reset'); pause.textContent = '⏸ Tạm dừng'; onAny && onAny(); } }, '↺ Làm lại');
   box.append(pause, reset);
   for (const a of sim.actions || []) {
-    box.append(el('button', { class: 'btn btn-accent', onclick: () => { runner.action(a.key); if (!runner.running) { runner.running = true; pause.textContent = '⏸ Tạm dừng'; } onAny && onAny(); } }, a.label));
+    box.append(el('button', { class: 'btn btn-accent', onclick: () => { runner.action(a.key); if (!runner.running) { runner.running = true; pause.textContent = '⏸ Tạm dừng'; } onAny && onAny(); } }, formula(a.label)));
   }
   const speed = el('select', { class: 'speed', title: 'Tốc độ mô phỏng' });
   for (const v of [0.25, 0.5, 1, 2, 4]) speed.append(el('option', { value: v, selected: v === 1 ? '' : undefined }, `×${v}`));
@@ -78,18 +78,26 @@ export function renderMetrics(container, rows) {
   }
   rows.forEach((r, i) => {
     const node = container.children[i];
-    if (node.firstChild.textContent !== r[0]) node.firstChild.textContent = r[0];
-    const v = typeof r[1] === 'number' ? fmt(r[1], r[2] ?? 2) : String(r[1]);
+    const name = formula(r[0]);
+    if (node.firstChild.textContent !== name) node.firstChild.textContent = name;
+    const v = formula(typeof r[1] === 'number' ? fmt(r[1], r[2] ?? 2) : r[1]);
     if (node.lastChild.textContent !== v) node.lastChild.textContent = v;
     if (r[3]) node.lastChild.style.color = r[3]; else node.lastChild.style.color = '';
   });
 }
 
-/** Markdown siêu nhẹ: **đậm**, *nghiêng*, `mã`, xuống dòng, chỉ số ^ và _ cho công thức */
+const escapeHtml = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const tag = (name) => (s) => `<${name}>${s}</${name}>`;
+/** Formula marks on escaped text: E_{lk}, e^(−λt), then the shared rules for H2SO4, Cu2+, V1 */
+const formulaHtml = (html) => typeset(
+  html.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/\^\(([^)]+)\)|\^([−-]?\w+)/g, (m, group, plain) => `<sup>${group ?? plain}</sup>`),
+  tag('sub'), tag('sup')
+);
+
+/** Markdown siêu nhẹ: **đậm**, *nghiêng*, `mã`, xuống dòng, chỉ số ^ và _{} cho công thức */
 export function md(str) {
   if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  return formulaHtml(escapeHtml(str))
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/\*(.+?)\*/g, '<i>$1</i>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
@@ -98,10 +106,5 @@ export function md(str) {
 
 /** Chuyển công thức hóa học kiểu "H2SO4" / "Cu2+" sang HTML với chỉ số */
 export function chem(str) {
-  return String(str)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/([A-Za-z\)\]])(\d+)([+-]?)/g, (m, a, d, s) => `${a}<sub>${d}</sub>${s ? `<sup>${s}</sup>` : ''}`)
-    .replace(/(\d)([+-])(?![\w(])/g, '<sup>$1$2</sup>')
-    .replace(/\^(\{[^}]+\}|\S)/g, (m, s) => `<sup>${s.replace(/[{}]/g, '')}</sup>`)
-    .replace(/->|→/g, '→').replace(/<=>|⇌/g, '⇌');
+  return formulaHtml(escapeHtml(str).replace(/->/g, '→'));
 }

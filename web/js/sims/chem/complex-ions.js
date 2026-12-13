@@ -7,7 +7,7 @@ const EXPS = {
   fe_oh: { title: 'Fe3+ + dung dịch NaOH', start: '#fde68a', stages: [{ at: 2, color: '#fef3c7', precip: '#b45309', msg: 'Kết tủa nâu đỏ Fe(OH)3, không tan trong NaOH dư' }], eq: ['Fe3+ + 3OH− → Fe(OH)3↓ (nâu đỏ)'], complex: null },
   fe2_oh: { title: 'Fe2+ + NaOH, để ngoài không khí', start: '#d9f99d', stages: [{ at: 2, color: '#ecfccb', precip: '#86efac', msg: 'Kết tủa trắng xanh Fe(OH)2' }, { at: 6, color: '#fef3c7', precip: '#b45309', msg: 'Hóa nâu đỏ ngoài không khí: Fe(OH)2 → Fe(OH)3' }], eq: ['Fe2+ + 2OH− → Fe(OH)2↓ (trắng xanh)', '4Fe(OH)2 + O2 + 2H2O → 4Fe(OH)3 (nâu đỏ)'], complex: null },
   cu_h2o: { title: 'CuSO4 khan + nước', start: '#f1f5f9', stages: [{ at: 1, color: '#60a5fa', precip: null, msg: 'Màu xanh của [Cu(H2O)6]2+ – nhận biết nước' }], eq: ['CuSO4 (trắng) + 6H2O → [Cu(H2O)6]SO4 (xanh)'], complex: { center: 'Cu', ligands: ['H2O', 'H2O', 'H2O', 'H2O', 'H2O', 'H2O'], shape: 'bát diện', color: '#2563eb' } },
-  ni_dmg: { title: 'Ni2+ + dimethylglyoxime (DMG)', start: '#a7f3d0', stages: [{ at: 2, color: '#d1fae5', precip: '#f43f5e', msg: 'Kết tủa đỏ hồng Ni(DMG)2 – nhận biết Ni2+' }], eq: ['Ni2+ + 2DMG → [Ni(DMG)2]↓ (đỏ) + 2H+'], complex: { center: 'Ni', ligands: ['DMG', 'DMG'], shape: 'vuông phẳng', color: '#be123c' } }
+  ni_dmg: { title: 'Ni2+ + dimethylglyoxime (DMG)', start: '#a7f3d0', stages: [{ at: 2, color: '#d1fae5', precip: '#f43f5e', msg: 'Kết tủa đỏ hồng Ni(DMG)2 – nhận biết Ni2+' }], eq: ['Ni2+ + 2DMG → [Ni(DMG)2]↓ (đỏ) + 2H+'], complex: { center: 'Ni', ligands: ['DMG', 'DMG'], cn: 4, shape: 'vuông phẳng', color: '#be123c' } }
 };
 
 export default {
@@ -59,29 +59,29 @@ export default {
         label(g, msg, tx + tw / 2, ty + th + 44, { size: 11 });
         // Phức chất
         const cx = Math.max(500, w * 0.68), cy = 200;
-        if (e.complex && stage) {
+        if (e.complex && stage === e.stages[e.stages.length - 1]) {
           text(g, `Cấu trúc phức: ${e.complex.shape}`, cx, 60, { size: 13, weight: '700', align: 'center' });
-          const n = e.complex.ligands.length;
+          const n = e.complex.ligands.length, cn = e.complex.cn ?? n; // DMG binds through two N atoms
           const R = 70;
           for (let i = 0; i < n; i++) {
             let x, y;
             if (n === 6) { const a = i * TAU / 4 + t * 0.3; if (i < 4) { x = cx + Math.cos(a) * R; y = cy + Math.sin(a) * R * 0.45; } else { x = cx; y = cy + (i === 4 ? -R : R); } }
             else { const a = i * TAU / n + t * 0.3; x = cx + Math.cos(a) * R; y = cy + Math.sin(a) * R * (e.complex.shape === 'vuông phẳng' ? 0.5 : 0.8); }
-            line(g, cx, cy, x, y, '#94a3b8', 2);
+            if (cn > n) { const L = Math.hypot(x - cx, y - cy), ox = -(y - cy) / L * 5, oy = (x - cx) / L * 5; line(g, cx + ox, cy + oy, x + ox, y + oy, '#94a3b8', 2); line(g, cx - ox, cy - oy, x - ox, y - oy, '#94a3b8', 2); } else line(g, cx, cy, x, y, '#94a3b8', 2);
             circle(g, x, y, 16, '#334155', '#94a3b8'); text(g, e.complex.ligands[i], x, y + 1, { size: 8.5, align: 'center', baseline: 'middle', color: '#e2e8f0', weight: '700' });
           }
           atom(g, cx, cy, 20, ATOM[e.complex.center] || '#d97706', e.complex.center);
           text(g, 'phối tử cho cặp e → ion trung tâm (liên kết cho – nhận)', cx, cy + 120, { size: 11, align: 'center', color: COLORS.muted });
-          text(g, `Số phối trí: ${n}`, cx, cy + 140, { size: 12, align: 'center' });
+          text(g, `Số phối trí: ${cn}${cn > n ? ' (mỗi DMG tạo 2 liên kết qua N)' : ''}`, cx, cy + 140, { size: 12, align: 'center' });
         } else if (!e.complex) {
           text(g, 'Kết tủa hydroxide', cx, 60, { size: 13, weight: '700', align: 'center' });
-          const notes = p.exp === 'fe_oh' ? ['Fe(OH)3 nâu đỏ, không tan trong kiềm dư.', 'Fe3+ có tính oxi hóa; Fe(OH)3 bền trong không khí.'] : ['Fe(OH)2 trắng xanh, kém bền.', 'Bị O2 không khí oxi hóa dần thành Fe(OH)3 nâu đỏ.', 'Hiện tượng: kết tủa chuyển màu từ đáy lên trên.'];
+          const notes = p.exp === 'fe_oh' ? ['Fe(OH)3 nâu đỏ, không tan trong kiềm dư.', 'Fe3+ có tính oxi hóa; Fe(OH)3 bền trong không khí.'] : ['Fe(OH)2 trắng xanh, kém bền.', 'Bị O2 không khí oxi hóa dần thành Fe(OH)3 nâu đỏ.', 'Phần tiếp xúc với không khí hóa nâu trước.'];
           notes.forEach((n, i) => text(g, n, cx, 100 + i * 24, { size: 12, align: 'center', color: COLORS.muted }));
         } else text(g, 'Nhỏ thuốc thử để thấy phức chất hình thành', cx, 120, { size: 12, align: 'center', color: COLORS.muted });
         // phương trình
         e.eq.forEach((q, i) => text(g, q, cx, h - 70 + i * 22, { size: 12, align: 'center', color: i === e.eq.length - 1 && stage ? COLORS.chem : COLORS.muted }));
       },
-      metrics(p) { const e = EXPS[p.exp]; const s = currentStage(e, st.shown); return [['Giai đoạn', s ? e.stages.indexOf(s) + 1 : 0], ['Kết tủa', s && s.precip ? 'có' : 'không'], ['Số phối trí', e.complex ? e.complex.ligands.length : '—']]; }
+      metrics(p) { const e = EXPS[p.exp]; const s = currentStage(e, st.shown); return [['Giai đoạn', s ? e.stages.indexOf(s) + 1 : 0], ['Kết tủa', s && s.precip ? 'có' : 'không'], ['Số phối trí', e.complex && s === e.stages[e.stages.length - 1] ? e.complex.cn ?? e.complex.ligands.length : '—']]; }
     };
   }
 };

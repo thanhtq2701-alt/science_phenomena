@@ -86,5 +86,5 @@ export default {
     };
   }
 };
-// Quy ước: B>0 (vào màn hình), I>0 (chạy từ trên xuống) ⇒ F sang trái (bàn tay trái). Đổi dấu B hoặc I thì đảo.
-function force(p) { return -p.B * p.I * p.L * Math.sin(p.alpha * Math.PI / 180); }
+// Quy ước: B>0 (vào màn hình), I>0 (chạy từ trên xuống) ⇒ F sang phải (bàn tay trái). Đổi dấu B hoặc I thì đảo.
+function force(p) { return p.B * p.I * p.L * Math.sin(p.alpha * Math.PI / 180); }
