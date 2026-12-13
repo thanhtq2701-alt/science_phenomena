@@ -15,7 +15,7 @@ export default {
   chapter: 'nuclear',
   title: 'Các loại tia phóng xạ: khả năng đâm xuyên và lệch trong từ trường',
   summary: 'Bắn tia α, β⁻, β⁺, γ qua từ trường và vật cản: α lệch ít và bị tờ giấy chặn, β lệch mạnh theo hai chiều ngược nhau và bị nhôm chặn, γ không lệch và xuyên qua nhôm.',
-  equation: ['α: ᴬ_Z X → ᴬ⁻⁴_{Z−2} Y + ⁴₂He', 'β⁻: n → p + e⁻ + ν̄ ;  β⁺: p → n + e⁺ + ν', 'γ: hạt nhân ở trạng thái kích thích → trạng thái cơ bản + photon'],
+  equation: ['α: ᴬ_{Z}X → ᴬ⁻⁴_{Z−2}Y + ⁴₂He', 'β⁻: n → p + e⁻ + ν̄ ;  β⁺: p → n + e⁺ + ν', 'γ: hạt nhân ở trạng thái kích thích → trạng thái cơ bản + photon'],
   keywords: ['tia phóng xạ', 'alpha', 'beta', 'gamma', 'positron', 'đâm xuyên', 'ion hóa', 'lệch trong từ trường', 'an toàn phóng xạ'],
   theory: [
     '**Tia α** là dòng hạt nhân heli mang điện +2e, khối lượng lớn, tốc độ ~2·10⁷ m/s, **ion hóa mạnh** nhưng **đâm xuyên yếu**: bị một tờ giấy chặn lại.',

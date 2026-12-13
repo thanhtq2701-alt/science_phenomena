@@ -40,7 +40,7 @@ export default {
         st.hammer = Math.max(0, st.hammer - dt * 2);
       },
       draw(g, w, h, p, t) {
-        const bx = 40, by = 60, bw = Math.min(w * 0.58, 540);
+        const bx = 40, by = 60, bw = Math.min(w * 0.42, 390);
         const bh = 220 * (1 - st.flatten), bwEff = bw * (1 + st.flatten * 0.6);
         g.fillStyle = 'rgba(148,163,184,0.12)'; roundRect(g, bx, by + (220 - bh), Math.min(bwEff, w - 60), bh, 8); g.fill();
         const vib = 1 + p.temp / 150;
@@ -59,7 +59,7 @@ export default {
         // chỉ số
         const cond = clamp(1 / (1 + p.temp / 250 + p.alloy / 8), 0, 1);
         const hardness = clamp(0.25 + p.alloy / 25, 0, 1);
-        const rx = Math.min(bx + bw + 30, w - 230), rw = w - rx - 20;
+        const rx = Math.min(bx + bw * 1.36 + 24, w - 230), rw = w - rx - 20;
         if (rw > 160) {
           text(g, 'Tính chất', rx, 70, { size: 13, weight: '700' });
           bar(g, rx, 100, rw, 10, cond, '#fbbf24', `Độ dẫn điện: ${Math.round(cond * 100)}%`);

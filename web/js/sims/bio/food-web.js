@@ -24,7 +24,7 @@ export default {
     '**Bậc dinh dưỡng**: sinh vật sản xuất (bậc 1), tiêu thụ bậc 1 (ăn thực vật), tiêu thụ bậc 2, 3… Chỉ khoảng **10% năng lượng** được chuyển lên bậc kế tiếp, phần còn lại mất qua hô hấp, chất thải, nhiệt → **tháp năng lượng luôn có đáy rộng** và chuỗi thức ăn thường không quá 4–5 bậc.',
     'Loại bỏ một loài (đặc biệt loài chủ chốt) gây hiệu ứng dây chuyền: con mồi của nó tăng, vật ăn nó giảm hoặc chuyển sang mồi khác.'
   ],
-  observe: ['Chọn "Chuột": thấy chuột là mắt xích chung của 3 chuỗi.', 'Bật "Loại bỏ loài": xem các loài phụ thuộc hoàn toàn vào nó mất nguồn thức ăn.', 'Đổi năng lượng bậc 1 để thấy tháp năng lượng co giãn.'],
+  observe: ['Chọn "Chuột": thấy chuột là mắt xích chung của 4 chuỗi.', 'Bật "Loại bỏ loài": xem các loài phụ thuộc hoàn toàn vào nó mất nguồn thức ăn.', 'Đổi năng lượng bậc 1 để thấy tháp năng lượng co giãn.'],
   exam: ['Đếm số chuỗi thức ăn trong lưới; xác định bậc dinh dưỡng của một loài (có thể thuộc nhiều bậc).', 'Tính hiệu suất sinh thái, năng lượng ở mỗi bậc.'],
   quiz: {
     question: 'Sinh vật sản xuất tích lũy 10 000 kcal/m²/năm. Theo quy luật 10%, sinh vật tiêu thụ bậc 2 nhận được khoảng bao nhiêu?',

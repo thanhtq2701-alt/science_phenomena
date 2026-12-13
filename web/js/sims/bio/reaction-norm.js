@@ -29,9 +29,10 @@ export default {
         // thỏ
         const bx = 40, by = 60;
         text(g, 'Thỏ Himalaya (cùng kiểu gene)', bx, 40, { size: 12.5, weight: '700' });
-        const black = (localT) => localT < 30 - p.temp * 0.0 && localT < 33 ? clamp((33 - localT) / 10, 0, 1) : 0;
-        const body = p.temp + 8, extrem = p.temp - 2, back = p.shave ? 2 : body;
+        const black = (localT) => clamp((33 - localT) / 5, 0, 1);
+        const body = p.temp >= 10 ? 35 : 35 - (10 - p.temp) * 0.4, extrem = p.temp + 4, back = p.shave ? 2 : body;
         const fur = (lt) => mixColor('#f8fafc', '#111827', black(lt));
+        g.fillStyle = 'rgba(148,163,184,0.35)'; roundRect(g, bx, by - 6, 262, 200, 12); g.fill();
         g.fillStyle = fur(back); g.beginPath(); g.ellipse(bx + 120, by + 120, 80, 50, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = fur(body); g.beginPath(); g.ellipse(bx + 120, by + 140, 72, 30, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = fur(body + 2); g.beginPath(); g.ellipse(bx + 205, by + 90, 34, 28, 0, 0, Math.PI * 2); g.fill();
@@ -40,7 +41,7 @@ export default {
         g.beginPath(); g.ellipse(bx + 40, by + 115, 14, 12, 0, 0, Math.PI * 2); g.fill();
         g.fillRect(bx + 70, by + 160, 18, 24); g.fillRect(bx + 160, by + 160, 18, 24);
         if (p.shave) label(g, '❄ vùng lưng bị chườm lạnh → lông mọc lại màu đen', bx + 120, by + 205, { size: 10, color: '#93c5fd' });
-        text(g, `Mút cơ thể ≈ ${extrem} °C, thân ≈ ${body} °C; enzyme tạo melanin chỉ hoạt động dưới ~33 °C`, bx, by + 228, { size: 10, color: COLORS.muted });
+        text(g, `Mút cơ thể ≈ ${extrem} °C, thân ≈ ${body.toFixed(0)} °C; enzyme tạo melanin chỉ hoạt động dưới ~33 °C`, bx, by + 228, { size: 10, color: COLORS.muted });
         // cẩm tú cầu
         const fx = Math.min(w * 0.5, bx + 340), fy = 90;
         text(g, 'Cẩm tú cầu theo pH đất', fx, 40, { size: 12.5, weight: '700' });

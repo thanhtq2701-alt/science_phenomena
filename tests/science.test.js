@@ -5,6 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSims } from '../tools/build-catalog.js';
+import { chem, md } from '../web/js/core/ui.js';
+import { formula, mixColor, withAlpha } from '../web/js/core/draw.js';
 
 const sims = Object.fromEntries((await loadSims()).map((s) => [s.id, s]));
 
@@ -83,8 +85,8 @@ test('Lí: bán rã – sau 1 chu kì còn ≈ 1/2 (thống kê 2000 hạt)', ()
 });
 
 test('Lí: năng lượng liên kết riêng Fe-56 ≈ 8,8 MeV, U-238 ≈ 7,6 MeV', () => {
-  near(num(run('physics-nucleus', { Z: 26, N: 30 }).m['E_lk / A']), 8.79, 0.15, 'Fe-56');
-  near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['E_lk / A']), 7.57, 0.15, 'U-238');
+  near(num(run('physics-nucleus', { Z: 26, N: 30 }).m['Năng lượng liên kết riêng']), 8.79, 0.15, 'Fe-56');
+  near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['Năng lượng liên kết riêng']), 7.57, 0.15, 'U-238');
 });
 
 test('Lí: định luật I – ΔU = A + Q trong mọi quá trình', () => {
@@ -142,4 +144,66 @@ test('Sinh: chu trình carbon cân bằng khi không có tác động của con 
 
 test('Sinh: tăng trưởng logistic tiến về K', () => {
   near(num(run('bio-population-growth', { mode: 'logistic', r: 0.5, K: 500, N0: 20 }, { seconds: 25 }).m['N hiện tại']), 500, 5, 'N → K');
+});
+
+test('Công thức: điện tích ion viết lên trên, chỉ số viết xuống dưới', () => {
+  const cases = {
+    'Zn → Zn2+ + 2e': 'Zn → Zn²⁺ + 2e', 'MnO4− + 5Fe2+ + 8H+ → Mn2+ + 5Fe3+ + 4H2O': 'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O',
+    'NH4+, SO4 2−, OH−, [Ag(NH3)2]+': 'NH₄⁺, SO₄²⁻, OH⁻, [Ag(NH₃)₂]⁺', '[Cu(NH3)4]2+': '[Cu(NH₃)₄]²⁺', 'RCOO−Na+': 'RCOO⁻Na⁺',
+    '(C6H10O5)n': '(C₆H₁₀O₅)ₙ', 'p1·V1 = p2·V2': 'p₁·V₁ = p₂·V₂', 'λ = ln2 / T': 'λ = ln2 / T', 'A_B_ : A_bb': 'A_B_ : A_bb', '4.14e-7 eV': '4.14·10⁻⁷ eV'
+  };
+  for (const [raw, shown] of Object.entries(cases)) {
+    assert.equal(formula(raw), shown);
+    assert.equal(formula(shown), shown, 'định dạng hai lần không đổi kết quả');
+  }
+  assert.equal(chem('Cu2+ + 2e → Cu'), 'Cu<sup>2+</sup> + 2e → Cu');
+  assert.equal(chem('N = N0·e^(−λt)'), 'N = N<sub>0</sub>·e<sup>−λt</sup>');
+  assert.equal(md('**E_{lk}** của Ca2+'), '<b>E<sub>lk</sub></b> của Ca<sup>2+</sup>');
+});
+
+test('Màu: trộn tiếp từ kết quả rgb() không bị đen', () => {
+  const twice = mixColor(mixColor('#ffffff', '#ffffff', 0.5), '#ffffff', 0.5);
+  assert.equal(twice, 'rgb(255,255,255)');
+  assert.equal(withAlpha(twice, 0.5), 'rgba(255,255,255,0.5)');
+});
+
+test('Hóa: dãy điện hóa – phương trình ion cân bằng, đúng điện tích', () => {
+  const eq = (metal, sol) => run('chem-activity-series', { metal, sol }).m['Phương trình'];
+  assert.equal(eq('Fe', 'Cu2+'), 'Fe + Cu2+ → Fe2+ + Cu');
+  assert.equal(eq('Al', 'Cu2+'), '2Al + 3Cu2+ → 2Al3+ + 3Cu');
+  assert.equal(eq('Al', 'H+ (HCl)'), '2Al + 6H+ → 2Al3+ + 3H2↑');
+  assert.equal(eq('Cu', 'Ag+'), 'Cu + 2Ag+ → Cu2+ + 2Ag');
+  assert.equal(eq('Ag', 'Ag+'), '—');
+});
+
+test('Hóa: Ni(DMG)2 có số phối trí 4, chỉ hiện khi phức đã tạo thành', () => {
+  assert.equal(run('chem-complex-ions', { exp: 'ni_dmg', drops: 10 }, { seconds: 8 }).m['Số phối trí'], 4);
+  assert.equal(run('chem-complex-ions', { exp: 'cu_nh3', drops: 3 }, { seconds: 8 }).m['Số phối trí'], '—');
+});
+
+test('Lí: lực từ – B vào màn hình, I hướng xuống thì F sang phải; đổi dấu I thì đổi chiều', () => {
+  assert.equal(run('physics-lorentz-force', { B: 0.5, I: 2 }).m['Chiều F'], 'sang phải');
+  assert.equal(run('physics-lorentz-force', { B: 0.5, I: -2 }).m['Chiều F'], 'sang trái');
+});
+
+test('Lí: kim nam châm quanh dây thẳng nằm theo tiếp tuyến đường sức', () => {
+  // Kim đầu tiên nằm bên phải dây: I ra khỏi màn hình thì cực N chỉ lên (góc 0), I vào thì chỉ xuống (góc π)
+  const firstAngle = (I) => {
+    const angles = [];
+    const g = new Proxy({}, { get: (_, k) => (k === 'rotate' ? (a) => angles.push(a) : k === 'measureText' ? () => ({ width: 10 }) : () => {}), set: () => true });
+    const { inst, p } = run('physics-magnetic-field', { src: 'wire', I });
+    inst.draw(g, 900, 520, p, 0);
+    return angles[0];
+  };
+  assert.equal(firstAngle(5), 0);
+  near(firstAngle(-5), Math.PI, 1e-9, 'đổi chiều I');
+});
+
+test('Lí: phân hạch – neutron đầu tiên gây được phản ứng ngay khi mở bài', () => {
+  assert.ok(run('physics-fission-fusion', { density: 100, control: 0 }, { seconds: 3 }).m['Số phản ứng'] > 0);
+});
+
+test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái của tham số đó', () => {
+  assert.equal(run('physics-latent-heat-lab', { mode: 'lambda' }).m['Đá đã tan'], '0.0 g');
+  assert.equal(run('bio-succession', { type: 'secondary' }).m['Loại diễn thế'], 'thứ sinh');
 });

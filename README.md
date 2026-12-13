@@ -48,7 +48,7 @@ Cần [Node.js](https://nodejs.org/) 18 trở lên.
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 35 kiểm tra tự động
+npm test           # 43 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
@@ -56,7 +56,7 @@ npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 
 `npm test` chạy tự động trên GitHub Actions mỗi lần push:
 - chạy mọi bài ở giá trị mặc định, min, max của từng thanh trượt và mọi lựa chọn, bắt lỗi chạy và tọa độ vẽ NaN;
-- đối chiếu 21 đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
+- đối chiếu 29 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
 
 ## 🧩 Cấu trúc
 

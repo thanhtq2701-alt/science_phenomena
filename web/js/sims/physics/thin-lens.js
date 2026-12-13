@@ -74,7 +74,7 @@ export default {
           g.globalAlpha = real ? 1 : 0.55;
           g.fillStyle = real ? '#fdba74' : '#fde68a'; g.fillRect(ix - 4, Math.min(oy, oy - ihc), 8, Math.abs(ihc));
           g.globalAlpha = 1;
-          label(g, real ? `ảnh thật, ${k < 0 ? 'ngược chiều' : ''}, d′ = ${dp.toFixed(1)} cm` : `ảnh ảo, cùng chiều, d′ = ${dp.toFixed(1)} cm`, clamp(ix, 60, w - 60), oy + (ih > 0 ? 40 : -ihc - 20), { size: 11 });
+          label(g, real ? `ảnh thật, ${k < 0 ? 'ngược chiều' : ''}, d′ = ${dp.toFixed(1)} cm` : `ảnh ảo, cùng chiều, d′ = ${dp.toFixed(1)} cm`, clamp(ix, 108, w - 108), oy + (ih > 0 ? 40 : -ihc - 20), { size: 11 });
         } else label(g, 'd = f: ảnh ở vô cực', ox, oy - 140, { size: 11, color: COLORS.warn });
         text(g, `f = R/(2(n−1)) = ${f.toFixed(1)} cm`, 20, 30, { size: 12 });
         text(g, `1/d′ = 1/f − 1/d ⇒ d′ = ${Number.isFinite(dp) ? dp.toFixed(1) + ' cm' : '∞'}   k = −d′/d = ${Number.isFinite(k) ? k.toFixed(2) : '∞'}`, 20, 52, { size: 12, color: COLORS.muted });

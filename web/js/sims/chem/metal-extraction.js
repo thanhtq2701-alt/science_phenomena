@@ -6,6 +6,7 @@ const METHODS = {
   hydro: { name: 'Thủy luyện: Fe + CuSO4', eq: 'Fe + CuSO4 → FeSO4 + Cu  (hoặc Zn + 2AgNO3)', for: 'kim loại yếu (Cu, Ag, Au)', reducer: 'Fe, Zn (kim loại mạnh hơn)', note: 'Hòa tan quặng thành dung dịch muối rồi dùng kim loại mạnh hơn đẩy ra; tách vàng bằng NaCN rồi khử bằng Zn.' },
   electro: { name: 'Điện phân nóng chảy: Al2O3 / NaCl', eq: '2Al2O3 →(đpnc, cryolite) 4Al + 3O2 ;  2NaCl →(đpnc) 2Na + Cl2', for: 'kim loại mạnh (K, Na, Ca, Mg, Al)', reducer: 'dòng điện (cathode)', note: 'Oxide/muối nóng chảy, cathode khử ion kim loại. Al: 950 °C nhờ cryolite Na3AlF6 hạ nhiệt độ nóng chảy.' }
 };
+const CHLORIDE = { Na: 'NaCl', Mg: 'MgCl2', Zn: 'ZnCl2', Fe: 'FeCl2', Cu: 'CuCl2', Ag: 'AgCl' };
 const SERIES = ['K', 'Na', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Sn', 'Pb', 'H', 'Cu', 'Ag', 'Au'];
 
 export default {
@@ -58,10 +59,10 @@ export default {
           st.geo = null;
           g.fillStyle = '#78716c'; roundRect(g, bx + bw / 2 - 12, by - 20, 24, bh - 30, 3); g.fill(); text(g, 'Fe/Zn', bx + bw / 2, by + 20, { size: 9, align: 'center', color: '#0b1020', weight: '800' });
           if (ok) { g.fillStyle = p.metal === 'Cu' ? '#d97706' : '#e5e7eb'; for (let i = 0; i < 10; i++) { const y = by + 60 + i * 12; const ww = 8 * st.prog; g.fillRect(bx + bw / 2 - 12 - ww, y, 24 + 2 * ww, 9); } label(g, `${p.metal} bám lên thanh`, bx + bw / 2, by + bh - 20, { size: 10.5, color: COLORS.warn }); }
-          else label(g, `${p.metal} đứng trước Fe/Zn → không đẩy được; ${p.metal === 'Na' || p.metal === 'Mg' || p.metal === 'Al' ? 'muối của nó trong nước không bị khử' : ''}`, bx + bw / 2, by - 36, { size: 10, color: COLORS.danger });
+          else label(g, idx <= SERIES.indexOf('Al') ? `${p.metal} đứng trước Fe, Zn → không đẩy được` : `${p.metal}: dùng nhiệt luyện hoặc điện phân dung dịch`, bx + bw / 2, by - 36, { size: 10, color: COLORS.danger });
         } else {
           g.fillStyle = '#475569'; roundRect(g, bx, by, bw, bh, 12); g.fill();
-          const melt = p.metal === 'Al' ? 'Al₂O₃ + cryolite nóng chảy' : `${p.metal}Cl nóng chảy`;
+          const melt = p.metal === 'Al' ? 'Al₂O₃ + cryolite nóng chảy' : `${CHLORIDE[p.metal]} nóng chảy`;
           g.fillStyle = withAlpha('#f97316', 0.5); g.fillRect(bx + 10, by + 60, bw - 20, bh - 70);
           text(g, melt, bx + bw / 2, by + bh - 20, { size: 10, align: 'center', color: COLORS.text });
           const cx = bx + 60, ax = bx + bw - 60;
@@ -70,7 +71,7 @@ export default {
           st.geo = { x: ax, y: by + bh - 30, top: by + 60 };
           st.bub.draw(g);
           g.fillStyle = '#e5e7eb'; g.globalAlpha = st.prog; g.fillRect(cx - 10 - 8 * st.prog, by + 100, 20 + 16 * st.prog, bh - 140); g.globalAlpha = 1;
-          label(g, `${p.metal} lỏng bám/chìm ở cathode`, cx, by + bh + 20, { size: 10, color: COLORS.warn }); label(g, p.metal === 'Al' ? 'O₂ (→ CO, CO₂) ở anode' : 'Cl₂ ở anode', ax, by + bh + 20, { size: 10, color: '#60a5fa' });
+          label(g, `${p.metal} sinh ra ở cathode`, cx, by + bh + 20, { size: 10, color: COLORS.warn }); label(g, p.metal === 'Al' ? 'O₂ (→ CO, CO₂) ở anode' : 'Cl₂ ở anode', ax, by + bh + 20, { size: 10, color: '#60a5fa' });
           flame(g, bx + bw / 2, by + bh + 50, 0.9, '#f97316', t);
         }
         bar(g, bx, by + bh + 80, bw, 10, st.prog, '#4ade80', `Tiến độ: ${Math.round(st.prog * 100)}%`);

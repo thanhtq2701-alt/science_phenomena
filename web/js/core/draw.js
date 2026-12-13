@@ -7,16 +7,43 @@ export const COLORS = {
   glass: 'rgba(148,163,184,0.45)', glassFill: 'rgba(148,163,184,0.08)'
 };
 
+/**
+ * Marks subscripts and superscripts in plain formulas: H2SO4, Cu2+, NH4+, SO4 2−, [Cu(NH3)4]2+, (C6H10O5)n, V1.
+ * `sub` and `sup` wrap the pieces, so the same rules serve HTML (ui.js) and canvas text (formula below).
+ */
+export function typeset(str, sub, sup) {
+  return str
+    .replace(/(^|[^A-Za-z)\]\d])(\d*[A-Z][a-z]?)(\d[+−])(?=$|[^\dA-Za-z(])/g, (m, pre, el, charge) => pre + el + sup(charge))
+    .replace(/\](\d[+−])(?!\d)/g, (m, charge) => ']' + sup(charge))
+    .replace(/([A-Za-z)\]]\d*) (\d[+−])(?=$|[\s,.;:)→↓])/g, (m, a, charge) => a + sup(charge))
+    .replace(/([A-Za-zα-ω)\]]+)(\d+)([+−](?=$|[^\dA-Za-z(]|Na|K\+))?/g, (m, word, digits, charge) => (/^(ln|log|sin|cos|tan)$/.test(word) ? m : word + sub(digits) + (charge ? sup(charge) : '')))
+    .replace(/([A-Z][a-z]?|\])([+−])(?=$|[^\dA-Za-z(]|Na|K\+)/g, (m, a, charge) => a + sup(charge))
+    .replace(/([)\]])n(?![A-Za-zÀ-ỹ0-9])/g, (m, a) => a + sub('n'));
+}
+
+const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', n: 'ₙ' };
+const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '−': '⁻', '-': '⁻' };
+const toSub = (s) => s.replace(/./g, (c) => SUB[c] ?? c);
+const toSup = (s) => s.replace(/./g, (c) => SUP[c] ?? c);
+
+/** Plain formula to Unicode (H₂SO₄, Cu²⁺, 4.1·10⁻⁷) for canvas text and other places that cannot hold HTML */
+export function formula(str) {
+  return typeset(String(str), toSub, toSup)
+    .replace(/\^(\d+)/g, (m, d) => toSup(d))
+    .replace(/(\d)e([+-])(\d+)/g, (m, d, sign, exp) => d + '·10' + toSup((sign === '-' ? '−' : '') + exp));
+}
+
 export function text(g, str, x, y, { size = 13, color = COLORS.text, align = 'left', weight = '500', baseline = 'alphabetic', font = 'Inter, system-ui, sans-serif' } = {}) {
   g.font = `${weight} ${size}px ${font}`;
   g.fillStyle = color;
   g.textAlign = align;
   g.textBaseline = baseline;
-  g.fillText(str, x, y);
+  g.fillText(formula(str), x, y);
 }
 
 export function label(g, str, x, y, opt = {}) {
   const size = opt.size || 12;
+  str = formula(str);
   g.font = `600 ${size}px Inter, system-ui, sans-serif`;
   const w = g.measureText(str).width + 14;
   const h = size + 10;
@@ -201,24 +228,27 @@ export function molecule(g, cx, cy, atoms, bonds, scale = 1, rot = 0) {
   return P;
 }
 
+/** Reads '#rrggbb' or 'rgb(r,g,b)', so the result of one mix can go into the next */
+function rgbOf(color) {
+  if (!color.startsWith('#')) return color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  const n = parseInt(color.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
 export function lighten(hex, amt) {
-  if (!hex.startsWith('#')) return hex;
-  const n = parseInt(hex.slice(1), 16);
-  let r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255;
+  let [r, gg, b] = rgbOf(hex);
   r = Math.round(r + (255 - r) * amt); gg = Math.round(gg + (255 - gg) * amt); b = Math.round(b + (255 - b) * amt);
   return `rgb(${r},${gg},${b})`;
 }
 
 export function mixColor(c1, c2, t) {
   t = clamp(t, 0, 1);
-  const p = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-  const a = p(c1), b = p(c2);
+  const a = rgbOf(c1), b = rgbOf(c2);
   return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
 }
 
 export function withAlpha(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  return `rgba(${rgbOf(hex).join(',')},${a})`;
 }
 
 /** Bọt khí */

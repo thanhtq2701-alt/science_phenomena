@@ -22,7 +22,7 @@ export default {
   observe: ['Quan sát E (đỏ) và B (xanh) luôn vuông góc, cùng đạt cực đại.', 'Tăng tần số: bước sóng ngắn lại, chuyển sang vùng có năng lượng cao hơn.', 'Tần số 100 MHz là đài FM; 2,4 GHz là Wi-Fi và lò vi sóng.'],
   exam: ['Tính λ, f của sóng điện từ; xếp thứ tự các bức xạ trên thang sóng.', 'Đặc điểm và ứng dụng của từng loại sóng.'],
   params: [
-    { key: 'logf', label: 'Tần số (log₁₀ Hz)', min: 4, max: 21, step: 0.1, value: 8, decimals: 1, help: '8 = 100 MHz (FM), 14.7 ≈ ánh sáng xanh, 18 = tia X' },
+    { key: 'logf', label: 'Tần số (log₁₀ Hz)', min: 4, max: 21, step: 0.1, value: 8, decimals: 1, help: '8 = 100 MHz (FM), 14.8 ≈ ánh sáng xanh lam, 18 = tia X' },
     { key: 'speed', label: 'Tốc độ minh họa', min: 0.2, max: 2, step: 0.1, value: 1, decimals: 1 }
   ],
   create() {
@@ -47,7 +47,7 @@ export default {
         const sy = h - 110, sx = 60, sw = w - 120;
         text(g, 'Thang sóng điện từ (bước sóng giảm dần →)', sx, sy - 14, { size: 12, weight: '700' });
         const lmin = -14, lmax = 4;
-        for (const [nm, a, b, c] of BANDS) { const x1 = sx + (lmax - Math.log10(b)) / (lmax - lmin) * sw, x2 = sx + (lmax - Math.log10(a)) / (lmax - lmin) * sw; g.fillStyle = c; g.globalAlpha = nm === band[0] ? 0.95 : 0.4; roundRect(g, x1, sy, Math.max(4, x2 - x1), 28, 4); g.fill(); g.globalAlpha = 1; text(g, nm, (x1 + x2) / 2, sy + 46, { size: 9.5, align: 'center', color: nm === band[0] ? COLORS.text : COLORS.muted }); }
+        for (const [nm, a, b, c] of BANDS) { const x1 = sx + (lmax - Math.log10(b)) / (lmax - lmin) * sw, x2 = sx + (lmax - Math.log10(a)) / (lmax - lmin) * sw; g.fillStyle = c; g.globalAlpha = nm === band[0] ? 0.95 : 0.4; roundRect(g, x1, sy, Math.max(4, x2 - x1), 28, 4); g.fill(); g.globalAlpha = 1; text(g, nm, (x1 + x2) / 2, sy + (nm === 'Ánh sáng nhìn thấy' ? 60 : 46), { size: 9.5, align: 'center', color: nm === band[0] ? COLORS.text : COLORS.muted }); }
         const xl = sx + (lmax - clamp(Math.log10(lam), lmin, lmax)) / (lmax - lmin) * sw;
         g.fillStyle = '#fff'; g.beginPath(); g.moveTo(xl, sy - 2); g.lineTo(xl - 6, sy - 12); g.lineTo(xl + 6, sy - 12); g.closePath(); g.fill();
         label(g, `f = ${fmtF(f)} → ${band[0]}`, w / 2, 30, { size: 12, color: band[3] });

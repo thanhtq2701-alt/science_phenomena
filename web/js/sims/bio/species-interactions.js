@@ -58,7 +58,7 @@ export default {
         const px = bx + bw + 60, pw = w - px - 30, ph = h - 120;
         if (pw > 160) {
           const t0 = st.hist.length ? st.hist[0][0] : 0;
-          const P = plot(g, px, 50, pw, ph, { xmin: t0, xmax: Math.max(t0 + 30, st.t), ymin: 0, ymax: 200, xlabel: 'thời gian (ngày)', ylabel: 'số lượng', title: 'Biến động số lượng hai loài' });
+          const P = plot(g, px, 50, pw, ph, { xmin: t0, xmax: Math.max(t0 + 30, st.t), ymin: 0, ymax: p.rel === 'mutualism' && p.together ? 280 : 200, xlabel: 'thời gian (ngày)', ylabel: 'số lượng', title: 'Biến động số lượng hai loài' });
           polyline(g, [[P.X(t0), P.Y(100)], [P.X(Math.max(t0 + 30, st.t)), P.Y(100)]], 'rgba(148,163,184,0.35)', 1); text(g, 'K khi nuôi riêng', P.X(t0) + 6, P.Y(100) - 6, { size: 9.5, color: COLORS.muted });
           polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[1])]), '#f87171', 2.5); polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[2])]), '#4ade80', 2.5);
           if (p.rel === 'competition' && p.together && st.N2 === 0) label(g, `${R.b} bị loại trừ hoàn toàn`, px + pw / 2, 80, { size: 11.5, color: COLORS.danger });

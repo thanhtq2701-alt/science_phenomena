@@ -72,8 +72,8 @@ export default {
         // Cốc + lửa
         const bx = 50, by = 170, bw = 170, bh = 200;
         beaker(g, bx, by, bw, bh, 0.7, mixColor('#e2e8f0', '#fef3c7', st.prog), { title: (isSac ? 'Saccharose' : 'Hồ tinh bột') + (p.cat === 'acid' ? ' + H2SO4' : ' + enzyme') });
-        if (p.temp > 40) flame(g, bx + bw / 2, by + bh + 40, 0.5 + (p.temp - 40) / 100, '#fbbf24', t);
-        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 56, { size: 11 });
+        if (p.temp > 40) flame(g, bx + bw / 2, by + bh + 56, 0.5 + (p.temp - 40) / 100, '#fbbf24', t);
+        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 72, { size: 11 });
         if (p.cat === 'enz' && p.temp > 65) label(g, 'enzyme bị biến tính!', bx + bw / 2, by - 14, { size: 11, color: COLORS.danger });
 
         // Đồ thị

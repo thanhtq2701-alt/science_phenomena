@@ -31,7 +31,7 @@ export default {
     explanation: '16 ngày = 2 chu kì bán rã. Sau mỗi chu kì số hạt nhân còn lại giảm một nửa: 400 → 200 → 100. Vì phân rã là ngẫu nhiên nên số thực tế dao động quanh 100.'
   },
   params: [
-    { key: 'iso', label: 'Đồng vị', type: 'select', value: 'I-131', options: Object.keys(ISO).map((k) => [k, `${k} (T = ${ISO[k].T} ${ISO[k].unit})`]) },
+    { key: 'iso', label: 'Đồng vị', type: 'select', value: 'I-131', options: Object.keys(ISO).map((k) => [k, `${k} (T = ${ISO[k].T >= 1e9 ? `${ISO[k].T / 1e9} tỉ`.replace('.', ',') : String(ISO[k].T).replace('.', ',')} ${ISO[k].unit})`]) },
     { key: 'N0', label: 'Số hạt nhân ban đầu', min: 100, max: 2000, step: 100, value: 400 },
     { key: 'rate', label: 'Tốc độ (chu kì / 10 s)', min: 0.2, max: 3, step: 0.1, value: 1, decimals: 1 }
   ],

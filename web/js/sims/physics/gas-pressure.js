@@ -70,7 +70,7 @@ export default {
         bar(g, rx, gy + 240, rw, 10, clamp(pr / 600, 0, 1), '#f87171', `Áp suất theo pV = nRT: ${pr.toFixed(0)} kPa`);
         text(g, 'Ba thanh tăng/giảm cùng nhau: áp suất chính là va chạm!', rx, gy + 280, { size: 11, color: COLORS.muted });
       },
-      metrics(p) { const n = p.N / 60 * 0.08; const pr = n * R * p.T / (p.V / 1000) / 1000; return [['n (mol tương ứng)', n, 3], ['p = nRT/V', `${pr.toFixed(1)} kPa`], ['Va chạm/giây (mô hình)', st.rate, 0], ['v_rms tương đối', Math.sqrt(p.T / 300), 2]]; }
+      metrics(p) { const n = p.N / 60 * 0.08; const pr = n * R * p.T / (p.V / 1000) / 1000; return [['n (mol tương ứng)', n, 3], ['p = nRT/V', `${pr.toFixed(1)} kPa`], ['Va chạm/giây (mô hình)', st.rate, 0], ['Tốc độ phân tử tương đối', Math.sqrt(p.T / 300), 2]]; }
     };
   }
 };

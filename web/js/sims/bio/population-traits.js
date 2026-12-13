@@ -60,7 +60,7 @@ export default {
           [0, 1, 2].forEach((i) => { const r = A.ratio[i]; const y = 200 - i * 50; const wd = maxW * r / 0.5; g.fillStyle = ['#4ade80', '#fbbf24', '#94a3b8'][i]; g.fillRect(cxp - wd / 2, y, wd, 42); text(g, `${labels[i]} ${Math.round(r * 100)}%`, cxp, y + 26, { size: 11, align: 'center', color: '#0b1020', weight: '800' }); });
           wrap(g, A.note, rx, 270, rw, 11.5, COLORS.muted);
           bar(g, rx, 330, rw, 10, p.sex, '#60a5fa', `Tỉ lệ giới tính: đực ${Math.round(p.sex * 100)}% : cái ${Math.round((1 - p.sex) * 100)}%`);
-          const distNote = { clumped: 'Theo nhóm: nguồn sống tập trung, cá thể hỗ trợ nhau.', uniform: 'Đồng đều: cạnh tranh gay gắt, giảm cạnh tranh.', random: 'Ngẫu nhiên: tận dụng nguồn sống tiềm tàng.' }[p.dist];
+          const distNote = { clumped: 'Theo nhóm: nguồn sống tập trung, cá thể hỗ trợ nhau.', uniform: 'Đồng đều: làm giảm cạnh tranh gay gắt giữa các cá thể.', random: 'Ngẫu nhiên: tận dụng nguồn sống tiềm tàng.' }[p.dist];
           text(g, distNote, rx, 372, { size: 11.5, color: COLORS.warn });
         }
       },

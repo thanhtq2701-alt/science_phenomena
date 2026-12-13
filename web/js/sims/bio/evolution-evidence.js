@@ -6,7 +6,7 @@ const LIMBS = [
   { name: 'Cá voi (vây ngực)', fn: 'bơi', scale: [0.5, 0.45, 1.1, 1.6], color: '#38bdf8' },
   { name: 'Dơi (cánh)', fn: 'bay', scale: [0.7, 1.1, 1.4, 2.6], color: '#a78bfa' }
 ];
-const PROTEIN = [['Người', 0], ['Tinh tinh', 0], ['Khỉ Rhesus', 1], ['Chó', 11], ['Gà', 13], ['Ếch', 18], ['Cá mập', 23]]; // số aa khác nhau ở cytochrome c / hemoglobin (minh họa)
+const PROTEIN = [['Người', 0], ['Tinh tinh', 0], ['Khỉ Rhesus', 1], ['Chó', 11], ['Gà', 13], ['Ếch', 18], ['Cá mập', 23]]; // số aa khác nhau ở cytochrome c
 
 export default {
   id: 'bio-evolution-evidence',
@@ -48,7 +48,7 @@ export default {
           text(g, 'Cùng kế hoạch cấu tạo, khác hình dạng → cơ quan tương đồng (tiến hóa phân li từ tổ tiên chung)', 20, h - 12, { size: 11, color: COLORS.warn });
         } else {
           const px = 140, py = 60, pw = w - px - 60, ph = h - 120;
-          text(g, 'Số amino acid khác so với người (chuỗi β-hemoglobin / cytochrome c, minh họa)', 20, 36, { size: 12, weight: '700' });
+          text(g, 'Số amino acid khác so với người (protein cytochrome c)', 20, 36, { size: 12, weight: '700' });
           const rowH = ph / PROTEIN.length;
           PROTEIN.forEach(([nm, d], i) => {
             const y = py + i * rowH; const bw = (d / 25) * pw;

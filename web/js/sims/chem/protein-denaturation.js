@@ -12,7 +12,7 @@ export default {
   equation: ['Protein (cấu trúc bậc 2, 3, 4) →(t°, acid, base, Pb2+…) protein biến tính (mất cấu trúc không gian, đông tụ)', 'Protein + HNO3 đặc → kết tủa vàng (vòng benzene của Tyr, Phe)', 'Protein + Cu(OH)2 → phức màu tím (biuret)'],
   keywords: ['protein', 'đông tụ', 'biến tính', 'lòng trắng trứng', 'albumin', 'phản ứng màu', 'xanthoprotein', 'biuret', 'enzyme'],
   theory: [
-    'Protein là polypeptide có **cấu trúc không gian** (xoắn α, gấp β, cuộn gập) giữ bởi liên kết hydrogen, cầu disulfide, tương tác kị nước. **Biến tính** là sự phá vỡ cấu trúc không gian này (không đứt liên kết peptide) do **nhiệt, acid/base, muối kim loại nặng, ethanol, cồn**; protein mất tính tan và hoạt tính sinh học → **đông tụ**.',
+    'Protein là polypeptide có **cấu trúc không gian** (xoắn α, gấp β, cuộn gập) giữ bởi liên kết hydrogen, cầu disulfide, tương tác kị nước. **Biến tính** là sự phá vỡ cấu trúc không gian này (không đứt liên kết peptide) do **nhiệt, acid/base, muối kim loại nặng, ethanol (cồn)**; protein mất tính tan và hoạt tính sinh học → **đông tụ**.',
     'Ví dụ: luộc trứng, nấu riêu cua (đun), sữa chua (acid), ngộ độc kim loại nặng (Pb, Hg làm biến tính enzyme – vì thế uống sữa/lòng trắng trứng để giải độc tạm thời), sát trùng bằng cồn 70°.',
     'Nhận biết protein: **phản ứng biuret** với Cu(OH)2 cho màu **tím**; **phản ứng với HNO3 đặc** cho kết tủa **vàng** (protein chứa amino acid có vòng benzene).'
   ],

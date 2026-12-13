@@ -23,18 +23,19 @@ export default {
     { key: 'temp', label: 'Nhiệt độ plasma (nhiệt hạch)', min: 10, max: 300, step: 10, value: 150, unit: 'triệu K' }
   ],
   create(ctx) {
+    const rowY = (r) => (r + 0.5) / 8;
     const st = { nuc: [], n: [], frag: [], energy: 0, fissions: 0, gen: [1], acc: 0, lastCount: 0, pl: [] };
     const seed = (p) => {
       st.nuc = []; st.n = []; st.frag = []; st.energy = 0; st.fissions = 0; st.gen = [1];
       const cols = 12, rows = 8;
       for (let i = 0; i < cols * rows; i++) { if (Math.random() * 100 < p.density) st.nuc.push({ x: (i % cols + 0.5) / cols, y: (Math.floor(i / cols) + 0.5) / rows, alive: true }); }
-      st.n.push({ x: 0.02, y: 0.5, vx: 0.35, vy: 0, life: 6 });
+      st.n.push({ x: 0.02, y: rowY(3), vx: 0.35, vy: 0, life: 6 });
       st.pl = []; for (let i = 0; i < 24; i++) st.pl.push({ x: Math.random(), y: Math.random(), vx: rand(-1, 1), vy: rand(-1, 1), kind: i % 2 ? 'D' : 'T', fused: 0 });
     };
     seed(ctx.params);
     return {
       onParam(k, p) { if (k === 'mode' || k === 'density') seed(p); },
-      action(key, p) { if (key === 'fire') st.n.push({ x: 0.02, y: Math.random(), vx: 0.35, vy: 0, life: 6 }); },
+      action(key, p) { if (key === 'fire') st.n.push({ x: 0.02, y: rowY(Math.floor(Math.random() * 8)), vx: 0.35, vy: 0, life: 6 }); },
       update(dt, p) {
         if (p.mode === 'fission') {
           for (const n of st.n) {
@@ -97,8 +98,8 @@ export default {
             const alive = st.nuc.filter((u) => u.alive).length;
             bar(g, rx, 170, rw, 10, alive / Math.max(1, st.nuc.length), '#f87171', `U-235 còn lại: ${alive}/${st.nuc.length}`);
             text(g, `Neutron tự do: ${st.n.length}`, rx, 210, { size: 12 });
-            const kEst = st.gen.length > 2 ? (st.gen[st.gen.length - 1] + 0.5) / (st.gen[st.gen.length - 2] + 0.5) : 1;
-            text(g, `k ước lượng ≈ ${clamp(kEst, 0, 9).toFixed(2)}  ${kEst > 1.2 ? '(bùng nổ)' : kEst > 0.8 ? '(tới hạn)' : '(tắt dần)'}`, rx, 232, { size: 12, color: kEst > 1.2 ? '#f87171' : kEst > 0.8 ? '#4ade80' : COLORS.muted });
+            const kEst = !st.n.length ? 0 : st.gen.length > 2 ? (st.gen[st.gen.length - 1] + 0.5) / (st.gen[st.gen.length - 2] + 0.5) : 1;
+            text(g, `k ước lượng ≈ ${clamp(kEst, 0, 9).toFixed(2)}  ${kEst > 1.2 ? '(bùng nổ)' : kEst > 0.8 ? '(tới hạn)' : kEst > 0 ? '(tắt dần)' : '(đã tắt)'}`, rx, 232, { size: 12, color: kEst > 1.2 ? '#f87171' : kEst > 0.8 ? '#4ade80' : COLORS.muted });
             ['Giảm k: tăng thanh điều khiển,', 'giảm độ giàu U-235, khối lượng < tới hạn.', 'Bấm "Bắn neutron" để khởi động lại.'].forEach((s, i) => text(g, s, rx, 270 + i * 20, { size: 11, color: COLORS.muted }));
           } else {
             ['Mỗi phản ứng D + T: 17,6 MeV', '(≈ 3,5 MeV / nucleon, gấp 4 lần phân hạch).', 'Cần T ~ 10⁸ K và mật độ, thời gian giam giữ', 'đủ lớn (tiêu chuẩn Lawson).'].forEach((s, i) => text(g, s, rx, 170 + i * 20, { size: 11, color: COLORS.muted }));

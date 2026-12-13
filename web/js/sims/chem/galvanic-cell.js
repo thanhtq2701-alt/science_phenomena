@@ -2,6 +2,11 @@ import { COLORS, text, label, beaker, roundRect, circle, line, arrow, mixColor, 
 import { clamp, TAU } from '../../core/engine.js';
 
 export const E0 = { Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Ni: -0.26, Sn: -0.14, Pb: -0.13, H: 0, Cu: 0.34, Ag: 0.80, Au: 1.50 };
+const CHARGE = { Mg: 2, Al: 3, Zn: 2, Fe: 2, Ni: 2, Sn: 2, Pb: 2, Cu: 2, Ag: 1, Au: 3 };
+const MOLAR = { Mg: 24, Al: 27, Zn: 65, Fe: 56, Ni: 59, Sn: 119, Pb: 207, Cu: 64, Ag: 108, Au: 197 };
+const SALT = { Mg: 'MgSO4', Al: 'Al2(SO4)3', Zn: 'ZnSO4', Fe: 'FeSO4', Ni: 'NiSO4', Sn: 'SnSO4', Pb: 'Pb(NO3)2', Cu: 'CuSO4', Ag: 'AgNO3', Au: 'AuCl3' };
+const ionOf = (s) => `${s}${CHARGE[s] > 1 ? CHARGE[s] : ''}+`;
+const electrons = (s) => `${CHARGE[s] > 1 ? CHARGE[s] : ''}e`;
 const ION_COLOR = { Mg: '#e2e8f0', Al: '#e2e8f0', Zn: '#e2e8f0', Fe: '#bbf7d0', Ni: '#bbf7d0', Sn: '#e2e8f0', Pb: '#e2e8f0', Cu: '#60a5fa', Ag: '#e2e8f0', Au: '#fde68a' };
 const METAL_COLOR = { Mg: '#cbd5e1', Al: '#cbd5e1', Zn: '#94a3b8', Fe: '#78716c', Ni: '#a8a29e', Sn: '#d6d3d1', Pb: '#57534e', Cu: '#d97706', Ag: '#e5e7eb', Au: '#facc15' };
 
@@ -18,7 +23,7 @@ export default {
     'Electron đi theo **dây dẫn** từ anode sang cathode (dòng điện quy ước ngược lại). **Cầu muối** cho ion di chuyển: cation sang cốc cathode, anion sang cốc anode, giữ dung dịch trung hòa điện.',
     'Sức điện động chuẩn **E°pin = E°cathode − E°anode > 0**. Pin ngừng hoạt động khi anode tan hết hoặc ion cathode cạn kiệt.'
   ],
-  observe: ['Rút cầu muối (tắt công tắc cầu muối): vôn kế về 0 – mạch không khép kín.', 'Đổi cặp Mg–Ag để có E° lớn nhất; Cu–Ag chỉ 0,46 V.', 'Để lâu: thanh Zn mòn dần, Cu dày lên, dung dịch CuSO4 nhạt màu.'],
+  observe: ['Rút cầu muối (tắt công tắc cầu muối): vôn kế về 0 – mạch không khép kín.', 'Đổi cặp Mg–Au để có E° lớn nhất (3,87 V); Cu–Ag chỉ 0,46 V.', 'Để lâu: thanh Zn mòn dần, Cu dày lên, dung dịch CuSO4 nhạt màu.'],
   exam: ['Xác định anode/cathode, chiều dòng electron, viết quá trình tại mỗi điện cực.', 'Tính E°pin từ bảng thế điện cực chuẩn; so sánh tính khử/oxi hóa.'],
   quiz: {
     question: 'Pin Zn–Cu đang hoạt động, vôn kế chỉ khoảng 1,10 V. Nếu rút cầu muối ra, vôn kế chỉ bao nhiêu?',
@@ -59,8 +64,8 @@ export default {
         // Cốc
         const leftIon = ION_COLOR[p.A], rightIon = ION_COLOR[p.B];
         const lLevel = 0.72, rLevel = 0.72;
-        beaker(g, lx, baseY - bh, bw, bh, lLevel, withAlpha(toHex(anodeIsLeft ? mixColor(leftIon, leftIon, 0) : mixColor(leftIon, '#e2e8f0', consumed * 0.7)), 0.55), { title: `dd ${p.A}SO4` });
-        beaker(g, rx, baseY - bh, bw, bh, rLevel, withAlpha(toHex(anodeIsLeft ? mixColor(rightIon, '#e2e8f0', consumed * 0.7) : rightIon), 0.55), { title: `dd ${p.B}SO4` });
+        beaker(g, lx, baseY - bh, bw, bh, lLevel, withAlpha(toHex(anodeIsLeft ? mixColor(leftIon, leftIon, 0) : mixColor(leftIon, '#e2e8f0', consumed * 0.7)), 0.55), { title: `dd ${SALT[p.A]}` });
+        beaker(g, rx, baseY - bh, bw, bh, rLevel, withAlpha(toHex(anodeIsLeft ? mixColor(rightIon, '#e2e8f0', consumed * 0.7) : rightIon), 0.55), { title: `dd ${SALT[p.B]}` });
         // Điện cực
         const ew = 22;
         const lthin = anodeIsLeft ? consumed * 0.5 : -consumed * 0.3, rthin = anodeIsLeft ? -consumed * 0.3 : consumed * 0.5;
@@ -96,20 +101,20 @@ export default {
         if (p.bridge && E > 0 && !same) {
           const path = wirePath(anodeIsLeft ? lex : rex, anodeIsLeft ? rex : lex, baseY - bh - 30, wy, cx);
           for (const u of st.electrons) { const pt = path(u); circle(g, pt[0], pt[1], 4, '#fbbf24'); text(g, 'e⁻', pt[0], pt[1] - 8, { size: 8, align: 'center', color: '#fde68a' }); }
-          text(g, 'chiều electron →', anodeIsLeft ? cx - 120 : cx + 120, wy - 44, { size: 10.5, align: 'center', color: '#fde68a' });
+          text(g, anodeIsLeft ? 'chiều electron →' : '← chiều electron', anodeIsLeft ? cx - 110 : cx + 110, wy + 24, { size: 10.5, align: 'center', color: '#fde68a' });
         }
         // Quá trình tại điện cực
         const an = anodeIsLeft ? p.A : p.B, ca = anodeIsLeft ? p.B : p.A;
         const ax = anodeIsLeft ? lx : rx, cxx = anodeIsLeft ? rx : lx;
         if (!same) {
-          label(g, `${an} → ${an}²⁺ + 2e  (oxi hóa)`, ax + bw / 2, baseY + 36, { size: 10.5, color: '#f87171' });
-          label(g, `${ca}²⁺ + 2e → ${ca}  (khử)`, cxx + bw / 2, baseY + 36, { size: 10.5, color: '#60a5fa' });
+          label(g, `${an} → ${ionOf(an)} + ${electrons(an)}  (oxi hóa)`, ax + bw / 2, baseY + 36, { size: 10.5, color: '#f87171' });
+          label(g, `${ionOf(ca)} + ${electrons(ca)} → ${ca}  (khử)`, cxx + bw / 2, baseY + 36, { size: 10.5, color: '#60a5fa' });
         } else label(g, 'Hai điện cực giống nhau → E° = 0, không có dòng', cx, baseY + 36, { size: 11, color: COLORS.muted });
       },
       metrics(p) {
         const E = cellE(p), same = p.A === p.B;
         const an = E0[p.A] <= E0[p.B] ? p.A : p.B, ca = an === p.A ? p.B : p.A;
-        return [['E° pin', `${(same ? 0 : E).toFixed(2)} V`], ['Anode (−)', same ? '—' : an], ['Cathode (+)', same ? '—' : ca], ['Dòng điện', `${(p.bridge && !same ? E / p.load : 0).toFixed(2)} A`], ['Điện lượng đã qua', `${st.q.toFixed(1)} C`], ['Khối lượng anode tan', `${(st.q / (2 * 96485) * 65).toFixed(4)} g (nếu Zn)`]];
+        return [['E° pin', `${(same ? 0 : E).toFixed(2)} V`], ['Anode (−)', same ? '—' : an], ['Cathode (+)', same ? '—' : ca], ['Dòng điện', `${(p.bridge && !same ? E / p.load : 0).toFixed(2)} A`], ['Điện lượng đã qua', `${st.q.toFixed(1)} C`], ['Khối lượng anode tan', `${(st.q / (CHARGE[an] * 96485) * MOLAR[an]).toFixed(4)} g`]];
       }
     };
   }
@@ -130,4 +135,4 @@ function wirePath(x1, x2, y0, wy, cx) {
   return (u) => { let d = u * total; for (let i = 0; i < segs.length; i++) { if (d <= lens[i]) { const k = d / lens[i]; return [segs[i][0] + (segs[i][2] - segs[i][0]) * k, segs[i][1] + (segs[i][3] - segs[i][1]) * k]; } d -= lens[i]; } return [x2, y0]; };
 }
 function bridgePath(x1, x2, y0, by) { return wirePath(x1, x2, y0, by, 0); }
-function toHex(rgb) { const m = rgb.match(/\d+/g); if (!m) return rgb; return '#' + m.slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join(''); }
+function toHex(rgb) { if (rgb.startsWith('#')) return rgb; const m = rgb.match(/\d+/g); return '#' + m.slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join(''); }

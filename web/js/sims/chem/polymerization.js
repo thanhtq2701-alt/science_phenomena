@@ -66,22 +66,22 @@ export default {
         }
         // chuỗi polymer dưới đáy
         const baseY = h - 50, x0 = 40;
-        const unit = Math.min(30, (w - 80) / Math.max(1, p.count));
+        const unit = Math.min(46, (w - 80) / Math.max(1, p.count)), named = unit >= 44;
         st.chain.forEach((c, i) => {
           const tx = x0 + i * unit, ty = baseY + Math.sin(i * 0.8) * 6;
           const x = c.fx * sx + (tx - c.fx * sx) * ease(c.prog), y = c.fy * sy + (ty - c.fy * sy) * ease(c.prog);
           if (p.mode === 'add') {
             g.fillStyle = '#94a3b8'; roundRect(g, x - unit / 2 + 2, y - 8, unit - 4, 16, 4); g.fill();
-            text(g, 'CH₂CH₂', x, y + 1, { size: 8.5, align: 'center', baseline: 'middle', color: '#0b1020', weight: '700' });
+            if (named) text(g, 'CH₂CH₂', x, y + 1, { size: 8.5, align: 'center', baseline: 'middle', color: '#0b1020', weight: '700' });
           } else {
             g.fillStyle = c.kind === 'amine' ? '#60a5fa' : '#f87171'; roundRect(g, x - unit / 2 + 2, y - 8, unit - 4, 16, 4); g.fill();
-            text(g, c.kind === 'amine' ? 'NH(CH₂)₆NH' : 'CO(CH₂)₄CO', x, y + 1, { size: 7, align: 'center', baseline: 'middle', color: '#0b1020', weight: '700' });
+            if (named) text(g, c.kind === 'amine' ? 'NH(CH₂)₆NH' : 'CO(CH₂)₄CO', x, y + 1, { size: 6.5, align: 'center', baseline: 'middle', color: '#0b1020', weight: '700' });
           }
           if (i > 0 && c.prog > 0.95) line(g, tx - unit / 2 + 2, ty, tx - unit / 2 - 2, baseY + Math.sin((i - 1) * 0.8) * 6, p.mode === 'cond' ? '#f472b6' : '#e2e8f0', 3);
         });
         for (const wtr of st.water) { g.globalAlpha = wtr.life; circle(g, wtr.x * sx, wtr.y * sy, 6, '#38bdf8'); text(g, 'H₂O', wtr.x * sx, wtr.y * sy - 10, { size: 9, align: 'center', color: '#7dd3fc' }); }
         g.globalAlpha = 1;
-        label(g, `polymer: n = ${st.chain.length}${p.mode === 'cond' ? `, đã tách ${Math.max(0, st.chain.length - 1)} H2O` : ''}`, w / 2, baseY - 28, { size: 12 });
+        label(g, `polymer: n = ${p.mode === 'cond' ? Math.floor(st.chain.length / 2) : st.chain.length}${p.mode === 'cond' ? `, đã tách ${Math.max(0, st.chain.length - 1)} H2O` : ''}`, w / 2, baseY - 28, { size: 12 });
         text(g, p.mode === 'add' ? 'Liên kết đôi C=C mở ra → nối thành mạch, không tách phân tử nhỏ' : 'Nhóm –NH2 + –COOH → liên kết amide –CO–NH– và tách H2O', w / 2, h - 12, { size: 11, align: 'center', color: COLORS.muted });
       },
       metrics(p) {

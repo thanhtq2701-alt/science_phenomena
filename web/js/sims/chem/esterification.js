@@ -101,8 +101,8 @@ export default {
         });
         g.restore();
         st.bubbles.draw(g);
-        if (p.temp > 30) flame(g, bx + bw / 2, by + bh + 36, 0.6 + (p.temp - 30) / 100, p.temp > 80 ? '#f97316' : '#fbbf24', t);
-        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 52, { size: 11 });
+        if (p.temp > 30) flame(g, bx + bw / 2, by + bh + 56, 0.6 + (p.temp - 30) / 100, p.temp > 80 ? '#f97316' : '#fbbf24', t);
+        label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 72, { size: 11 });
 
         // Sơ đồ phản ứng ở giữa
         const cx = w * 0.62, cy = 70;
@@ -120,7 +120,7 @@ export default {
           text(g, 'nước', cx + 180, cy + 32, { size: 11, align: 'center', color: COLORS.muted });
         }
         // Đồ thị hiệu suất
-        const px = Math.max(330, w * 0.4), py = 150, pw = w - px - 30, ph = h - py - 60;
+        const px = Math.max(330, w * 0.4), py = 150, pw = w - px - 30, ph = h - py - 84;
         const xe = xEq(p.ratio);
         const tmax = Math.max(20, st.hist.length ? st.hist[st.hist.length - 1][0] : 20);
         const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: tmax, ymin: 0, ymax: 1, xlabel: 'thời gian (s)', ylabel: 'độ chuyển hóa acid', title: 'Hiệu suất theo thời gian' });

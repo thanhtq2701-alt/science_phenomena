@@ -28,7 +28,8 @@ export default {
 ```
 - `update` chỉ thay đổi trạng thái, `draw` chỉ vẽ; cả hai phải chạy được khi `g` là context giả (test).
 - Không dùng DOM trong module (để Node import được khi build catalog/test).
-- Văn bản trong canvas dùng `text()/label()` của draw.js; công thức hóa học trong `equation/theory` dùng dạng thô (`H2SO4`, `Cu2+`), UI tự chuyển chỉ số.
+- Văn bản trong canvas dùng `text()/label()` của draw.js. Ở mọi chỗ (tiêu đề, lí thuyết, câu hỏi, canvas, số liệu) công thức viết dạng thô: `H2SO4`, `Cu2+`, `SO4 2−`, `V1`; giao diện tự đưa chỉ số và điện tích về đúng vị trí. Riêng `equation`, `theory`, `observe`, `exam` viết được thêm `E_{lk}` và `e^(−λt)`.
+- Vẽ cho khung khoảng 880 × 520. Màn hình nhỏ hơn thì `Runner` tự thu nhỏ hình, điện thoại vuốt ngang để xem hết, nên module không cần bố cục riêng cho điện thoại.
 
 ## Danh sách bài (81) – đối chiếu chương trình GDPT 2018
 
@@ -72,7 +73,7 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 21 phép đối chiếu đáp số với SGK.
+- `tests/science.test.js`: 29 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai

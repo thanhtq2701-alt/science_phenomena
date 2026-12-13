@@ -51,7 +51,7 @@ export default {
         g.fillStyle = 'rgba(148,163,184,0.1)'; roundRect(g, bx, by, bw, bh, 20); g.fill(); g.strokeStyle = COLORS.glass; g.lineWidth = 2.5; g.stroke();
         const solidCol = mixColor('#f8fafc', p.salt === 'CaCO3' || p.salt === 'BaCO3' || p.salt === 'MgCO3' ? '#fef3c7' : '#f1f5f9', st.prog);
         g.fillStyle = solidCol; roundRect(g, bx + 20, by + 25, 90 * (1 - st.prog * 0.4), 28, 6); g.fill();
-        text(g, st.prog > 0.7 ? s.product : p.salt, bx + 60, by + 44, { size: 11, align: 'center', color: '#0b1020', weight: '800' });
+        text(g, st.prog > 0.7 ? s.product.split(' ')[0] : p.salt, bx + 20 + 45 * (1 - st.prog * 0.4), by + 44, { size: 11, align: 'center', color: '#0b1020', weight: '800' });
         flame(g, bx + 60, by + bh + 50, 0.5 + p.temp / 1500, p.temp > 900 ? '#ef4444' : '#fbbf24', t); label(g, `${p.temp} °C`, bx + 60, by + bh + 68, { size: 11 });
         // ống dẫn → nước vôi
         const lx = bx + bw + 60, ly = 90, lw = 110, lh = 170;

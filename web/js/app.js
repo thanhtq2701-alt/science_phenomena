@@ -2,6 +2,7 @@
 import { loadAllSims } from './core/registry.js';
 import { Runner, defaultParams } from './core/engine.js';
 import { el, buildControls, buildActions, renderMetrics, md, chem } from './core/ui.js';
+import { formula } from './core/draw.js';
 
 const state = { curriculum: null, sims: [], runner: null, ready: false, api: false, view: null, spy: null };
 
@@ -135,8 +136,8 @@ function simCard(sim) {
   const ch = chapterOf(sub, sim.chapter);
   return el('a', { class: 'sim-card', href: '#/sim/' + sim.id, style: `--c:${sub.color}` },
     el('div', { class: 'sim-card-top' }, el('span', { class: 'chip' }, sub.icon + ' ' + sub.short), el('span', { class: 'chip chip-muted' }, ch ? ch.title : sim.chapter)),
-    el('h4', {}, sim.title),
-    el('p', {}, sim.summary || ''),
+    el('h4', { html: md(sim.title) }),
+    el('p', { html: md(sim.summary) }),
     sim.equation ? el('div', { class: 'eq', html: chem(Array.isArray(sim.equation) ? sim.equation[0] : sim.equation) }) : null
   );
 }
@@ -226,9 +227,9 @@ function renderSim(id, query = new URLSearchParams()) {
   const eqs = sim.equation ? (Array.isArray(sim.equation) ? sim.equation : [sim.equation]) : [];
   const theory = el('section', { class: 'theory' },
     eqs.length ? el('div', { class: 'eq-block' }, el('h3', {}, 'Phương trình / Công thức'), ...eqs.map((e) => el('div', { class: 'eq', html: chem(e) }))) : null,
-    sim.theory ? el('div', {}, el('h3', {}, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { html: chemMd(t) }))) : null,
-    sim.observe ? el('div', { class: 'observe' }, el('h3', {}, 'Hãy thử & quan sát'), el('ul', {}, ...sim.observe.map((t) => el('li', { html: chemMd(t) })))) : null,
-    sim.exam ? el('div', { class: 'exam' }, el('h3', {}, 'Liên hệ bài thi'), el('ul', {}, ...sim.exam.map((t) => el('li', { html: chemMd(t) })))) : null
+    sim.theory ? el('div', {}, el('h3', {}, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { html: md(t) }))) : null,
+    sim.observe ? el('div', { class: 'observe' }, el('h3', {}, 'Hãy thử & quan sát'), el('ul', {}, ...sim.observe.map((t) => el('li', { html: md(t) })))) : null,
+    sim.exam ? el('div', { class: 'exam' }, el('h3', {}, 'Liên hệ bài thi'), el('ul', {}, ...sim.exam.map((t) => el('li', { html: md(t) })))) : null
   );
 
   const feedback = !state.api ? null : el('details', { class: 'feedback' },
@@ -243,14 +244,18 @@ function renderSim(id, query = new URLSearchParams()) {
 
   app.replaceChildren(
     el('div', { class: 'crumbs' }, el('a', { href: '#/' }, 'Trang chủ'), ' › ', el('a', { href: '#/' + sub.id }, sub.name), ' › ', el('a', { href: `#/${sub.id}/${sim.chapter}` }, ch ? ch.title : sim.chapter)),
-    el('h1', { style: `--c:${sub.color}` }, sim.title),
-    el('p', { class: 'lead' }, sim.summary || ''),
-    el('div', { class: 'sim-layout' }, el('div', { class: 'stage-wrap', style: `--c:${sub.color}` }, canvas, quizLock), panel),
+    el('h1', { style: `--c:${sub.color}`, html: md(sim.title) }),
+    el('p', { class: 'lead', html: md(sim.summary) }),
+    el('div', { class: 'sim-layout' },
+      el('div', { class: 'stage-col' },
+        el('div', { class: 'stage-wrap', style: `--c:${sub.color}` }, el('div', { class: 'stage-scroll' }, canvas), quizLock),
+        el('p', { class: 'stage-hint' }, '↔ Vuốt ngang trên hình để xem hết')),
+      panel),
     theory,
     ...(feedback ? [feedback] : []),
     el('nav', { class: 'pager' },
-      prev ? el('a', { href: '#/sim/' + prev.id }, '← ' + prev.title) : el('span'),
-      next ? el('a', { href: '#/sim/' + next.id }, next.title + ' →') : el('span'))
+      prev ? el('a', { href: '#/sim/' + prev.id }, '← ' + formula(prev.title)) : el('span'),
+      next ? el('a', { href: '#/sim/' + next.id }, formula(next.title) + ' →') : el('span'))
   );
 
   const runner = new Runner(canvas, sim, params);
@@ -291,17 +296,17 @@ function buildQuiz(quiz, onAnswer) {
         for (const button of choices.children) button.disabled = true;
         choices.children[quiz.answer].classList.add('quiz-correct');
         if (!correct) choices.children[index].classList.add('quiz-wrong');
-        feedback.textContent = correct
+        feedback.textContent = formula(correct
           ? `Chính xác. ${quiz.explanation}`
-          : `Chưa chính xác. Đáp án đúng: ${quiz.options[quiz.answer]}. ${quiz.explanation}`;
+          : `Chưa chính xác. Đáp án đúng: ${quiz.options[quiz.answer]}. ${quiz.explanation}`);
         feedback.hidden = false;
         onAnswer();
       }
-    }, option))
+    }, formula(option)))
   );
   return el('section', { class: 'prediction' },
     el('h3', {}, 'Dự đoán trước'),
-    el('p', {}, quiz.question),
+    el('p', {}, formula(quiz.question)),
     choices,
     feedback
   );
@@ -341,8 +346,6 @@ function simLink(sim, params) {
   const search = query.toString();
   return `${window.location.origin}${window.location.pathname}#/sim/${sim.id}${search ? `?${search}` : ''}`;
 }
-
-function chemMd(t) { return md(t).replace(/\{\{(.+?)\}\}/g, (m, f) => chem(f)); }
 
 function sendFeedback(simId) {
   return async (e) => {

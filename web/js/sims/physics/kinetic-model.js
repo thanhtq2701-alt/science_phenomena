@@ -83,7 +83,7 @@ export default {
           text(g, `Tốc độ căn quân phương (N2): ${Math.sqrt(3 * 8.314 * p.temp / 0.028).toFixed(0)} m/s`, rx, sy + 94, { size: 12 });
         }
       },
-      metrics(p) { return [['Thể hiện tại', { solid: 'rắn', liquid: 'lỏng', gas: 'khí' }[st.state]], ['Động năng tb (10⁻²¹ J)', 1.5 * 1.38e-23 * p.temp * 1e21, 2], ['v_rms của N2', `${Math.sqrt(3 * 8.314 * p.temp / 0.028).toFixed(0)} m/s`]]; }
+      metrics(p) { return [['Thể hiện tại', { solid: 'rắn', liquid: 'lỏng', gas: 'khí' }[st.state]], ['Động năng tb (10⁻²¹ J)', 1.5 * 1.38e-23 * p.temp * 1e21, 2], ['Tốc độ căn quân phương của N2', `${Math.sqrt(3 * 8.314 * p.temp / 0.028).toFixed(0)} m/s`]]; }
     };
   }
 };

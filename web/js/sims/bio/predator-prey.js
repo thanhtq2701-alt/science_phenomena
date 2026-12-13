@@ -14,7 +14,7 @@ export default {
     'Mô hình Lotka–Volterra cho thấy số lượng hai loài **dao động theo chu kì**, đỉnh của vật ăn thịt **trễ pha** so với con mồi (ví dụ kinh điển: thỏ rừng và linh miêu ở Canada theo số liệu da thú của công ty Hudson Bay).',
     'Ứng dụng: dùng thiên địch trong nông nghiệp (ong mắt đỏ diệt sâu, mèo diệt chuột) thay cho thuốc hóa học.'
   ],
-  observe: ['Tăng hiệu quả săn mồi b: biên độ dao động lớn hơn, con mồi có thể gần như cạn kiệt.', 'Nhìn đồ thị pha (N–P): quỹ đạo là vòng kín – dao động bền.', 'Giảm tỉ lệ tử của cáo d: cáo đông hơn, thỏ giảm.'],
+  observe: ['Giảm hiệu quả săn mồi b: dao động mạnh hơn, có lúc thỏ gần như cạn kiệt.', 'Nhìn đồ thị pha (N–P): quỹ đạo là vòng kín – dao động bền.', 'Giảm tỉ lệ tử của cáo d: số thỏ trung bình giảm (thỏ cân bằng = d/c), đỉnh số cáo cao hơn.'],
   exam: ['Giải thích cơ chế điều chỉnh số lượng cá thể của quần thể; khống chế sinh học.', 'Đọc đồ thị biến động số lượng của hai loài và xác định mối quan hệ.'],
   quiz: {
     question: 'Trong quan hệ thỏ – cáo, khi số lượng thỏ đạt đỉnh thì số lượng cáo thế nào?',
@@ -48,9 +48,10 @@ export default {
         for (let i = 0; i < nF; i++) { const sx = ((i * 3571 + 500) % 1000) / 1000, sy = ((i * 6007 + 300) % 1000) / 1000; text(g, '🦊', bx + 6 + sx * (bw - 20), by + 14 + sy * (bh - 20), { size: 13 }); }
         label(g, `thỏ: ${Math.round(st.N)}   cáo: ${Math.round(st.P)}`, bx + bw / 2, by - 14, { size: 11.5 });
         // đồ thị pha
-        const ppx = bx, ppy = by + bh + 50, ppw = bw, pph = h - ppy - 40;
+        const ppx = bx + 14, ppy = by + bh + 50, ppw = bw - 14, pph = h - ppy - 40;
         if (pph > 80) {
-          const Nmax = Math.max(200, ...st.hist.map((r) => r[1])) * 1.1, Pmax = Math.max(60, ...st.hist.map((r) => r[2])) * 1.1;
+          const up = (v) => Math.ceil(v * 1.1 / 10) * 10;
+          const Nmax = up(Math.max(200, ...st.hist.map((r) => r[1]))), Pmax = up(Math.max(60, ...st.hist.map((r) => r[2])));
           const P = plot(g, ppx, ppy, ppw, pph, { xmin: 0, xmax: Nmax, ymin: 0, ymax: Pmax, xlabel: 'thỏ', ylabel: 'cáo', title: 'Đồ thị pha' });
           polyline(g, st.hist.map((r) => [P.X(r[1]), P.Y(r[2])]), 'rgba(251,191,36,0.8)', 1.5);
           circle(g, P.X(st.N), P.Y(st.P), 4, '#fbbf24');

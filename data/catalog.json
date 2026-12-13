@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T11:29:07.748Z",
+  "generatedAt": "2026-12-13T05:16:38.687Z",
   "count": 81,
   "subjects": [
     {
@@ -638,7 +638,7 @@
               "summary": "Đưa muối kim loại vào ngọn lửa: electron bị kích thích lên mức cao rồi rơi xuống phát ra photon có màu đặc trưng. Ứng dụng trong pháo hoa và nhận biết ion.",
               "equation": [
                 "Nhiệt → e⁻ (mức thấp) → e⁻ (mức cao)  →  e⁻ rơi xuống + phát photon (λ đặc trưng)",
-                "E_photon = hc/λ  ;  Na: λ = 589 nm (vàng)"
+                "E_{photon} = hc/λ  ;  Na: λ = 589 nm (vàng)"
               ],
               "keywords": [
                 "màu ngọn lửa",
@@ -1052,7 +1052,7 @@
             {
               "id": "physics-current-balance",
               "title": "Thực hành đo cảm ứng từ bằng \"cân dòng điện\"",
-              "summary": "Khung dây treo dưới đòn cân, cạnh đáy nằm trong khe nam châm. Cho dòng điện qua, lực từ kéo đáy khung xuống; đọc số chỉ cân, vẽ đồ thị F theo I và tính B từ hệ số góc: B = k/(N·L).",
+              "summary": "Khung dây treo cố định, cạnh đáy nằm trong khe nam châm đặt trên cân điện tử. Cho dòng điện qua, cạnh đáy chịu lực từ còn nam châm chịu phản lực nên số chỉ cân thay đổi; vẽ đồ thị F theo I và tính B từ hệ số góc: B = k/(N·L).",
               "equation": [
                 "F = N·B·I·L  (cạnh đáy vuông góc với B)",
                 "F = Δm·g (độ thay đổi số chỉ cân)",
@@ -1217,7 +1217,7 @@
               "title": "Các loại tia phóng xạ: khả năng đâm xuyên và lệch trong từ trường",
               "summary": "Bắn tia α, β⁻, β⁺, γ qua từ trường và vật cản: α lệch ít và bị tờ giấy chặn, β lệch mạnh theo hai chiều ngược nhau và bị nhôm chặn, γ không lệch và xuyên qua nhôm.",
               "equation": [
-                "α: ᴬ_Z X → ᴬ⁻⁴_{Z−2} Y + ⁴₂He",
+                "α: ᴬ_{Z}X → ᴬ⁻⁴_{Z−2}Y + ⁴₂He",
                 "β⁻: n → p + e⁻ + ν̄ ;  β⁺: p → n + e⁺ + ν",
                 "γ: hạt nhân ở trạng thái kích thích → trạng thái cơ bản + photon"
               ],
@@ -1271,9 +1271,9 @@
               "title": "Cấu tạo hạt nhân và năng lượng liên kết",
               "summary": "Ghép proton, neutron thành hạt nhân; xem kí hiệu, độ hụt khối, năng lượng liên kết riêng và vị trí trên đồ thị Fe-56 bền nhất.",
               "equation": [
-                "Kí hiệu: ᴬ_Z X,  A = Z + N",
-                "Δm = Z·m_p + N·m_n − m_hạt nhân",
-                "E_lk = Δm·c²  ;  E_lk riêng = E_lk / A  (lớn nhất ≈ 8,8 MeV ở Fe-56)"
+                "Kí hiệu: ᴬ_{Z}X,  A = Z + N",
+                "Δm = Z·m_{p} + N·m_{n} − m_{hạt nhân}",
+                "E_{lk} = Δm·c²  ;  E_{lk} riêng = E_{lk} / A  (lớn nhất ≈ 8,8 MeV ở Fe-56)"
               ],
               "keywords": [
                 "hạt nhân",

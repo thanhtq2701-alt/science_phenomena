@@ -14,7 +14,7 @@ export default {
     'Trong **môi trường kiềm** (NaOH), acid tạo thành bị trung hòa thành muối nên phản ứng **một chiều** và hoàn toàn: lớp ester biến mất, dung dịch đồng nhất. Phản ứng này gọi là **xà phòng hóa** vì áp dụng cho chất béo sẽ thu được xà phòng (muối sodium của acid béo).',
     'Đun nóng chỉ làm phản ứng **nhanh hơn**, không thay đổi bản chất thuận nghịch hay một chiều.'
   ],
-  observe: ['Giảm nhiệt độ xuống 25 °C: cả hai ống gần như không đổi trong thời gian mô phỏng.', 'Bật "chất béo + NaOH": thấy lớp dầu mất dần và xuất hiện bọt xà phòng.'],
+  observe: ['Giảm nhiệt độ xuống 25 °C: cả hai ống phản ứng chậm hơn hẳn.', 'Bật "chất béo + NaOH": thấy lớp dầu mất dần và xuất hiện bọt xà phòng.'],
   exam: ['Nhận biết ester/chất béo bằng phản ứng xà phòng hóa; viết PTHH thủy phân chất béo.', 'Giải thích vì sao ống NaOH không còn lớp ester còn ống acid thì có.'],
   quiz: {
     question: 'Đun ethyl acetate với H2SO4 loãng (ống 1) và với dung dịch NaOH (ống 2). Sau một thời gian, lớp ester nổi phía trên còn ở ống nào?',
@@ -59,14 +59,14 @@ export default {
           }
           label(g, `ester còn ${Math.round(tb.frac * 100)}%`, tb.x + tw / 2, r.top - 18, { size: 11 });
           label(g, tb.note, tb.x + tw / 2, ty + th + 36, { size: 11, color: COLORS.muted });
-          if (p.temp > 40) flame(g, tb.x + tw / 2, ty + th + 58, 0.5 + (p.temp - 40) / 120, '#fbbf24', t);
+          if (p.temp > 40) flame(g, tb.x + tw / 2, ty + th + 80, 0.5 + (p.temp - 40) / 120, '#fbbf24', t);
         }
         for (const f of st.foam) { g.globalAlpha = f.life; g.strokeStyle = '#fff'; g.beginPath(); g.arc(f.x, f.y - (1 - f.life) * 20, f.r, 0, 6.3); g.stroke(); }
         g.globalAlpha = 1;
         st.bub.draw(g);
         // Bảng so sánh bên phải
         if (w > 700) {
-          const bx = 600, by = 110;
+          const bx = 560, by = 110;
           text(g, 'So sánh', bx, by, { size: 14, weight: '700' });
           const rows = [['Môi trường', 'Acid (H+)', 'Kiềm (OH⁻)'], ['Chiều phản ứng', 'thuận nghịch', 'một chiều'], ['Sản phẩm', 'acid + alcohol', 'muối + alcohol'], ['Lớp ester sau đun', 'còn', 'hết'], ['Ứng dụng', '—', 'nấu xà phòng']];
           rows.forEach((r, i) => {
