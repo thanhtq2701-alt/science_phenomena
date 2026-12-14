@@ -24,6 +24,12 @@ export default {
   ],
   observe: ['Chọn kim loại Na: chỉ điện phân nóng chảy mới điều chế được (thử nhiệt luyện: không xảy ra).', 'Chọn Cu: cả ba phương pháp đều được nhưng thủy luyện và nhiệt luyện rẻ hơn.', 'Xem dãy điện hóa được tô màu theo phương pháp.'],
   exam: ['Chọn phương pháp điều chế phù hợp cho từng kim loại; viết PTHH.', 'Tính khối lượng kim loại/ thể tích khí trong nhiệt luyện và điện phân nóng chảy (Faraday).'],
+  quiz: {
+    question: 'Dùng khí CO khử Fe2O3 ở nhiệt độ cao thì thu được sắt. Làm như vậy với Na2O có thu được sodium (Na) không?',
+    options: ['Có, nhưng phải đun nóng hơn', 'Có, ngay ở nhiệt độ thường', 'Không, vì Na2O không chứa ion kim loại', 'Không, phải điện phân nóng chảy'],
+    answer: 3,
+    explanation: 'Na là kim loại mạnh nên CO không khử được ion Na+. Các kim loại từ K đến Al trong dãy điện hóa được điều chế bằng điện phân nóng chảy.'
+  },
   params: [
     { key: 'method', label: 'Phương pháp', type: 'select', value: 'pyro', options: Object.entries(METHODS).map(([k, v]) => [k, v.name]) },
     { key: 'metal', label: 'Kim loại muốn điều chế', type: 'select', value: 'Fe', options: ['Na', 'Mg', 'Al', 'Zn', 'Fe', 'Cu', 'Ag'].map((m) => [m, m]) },

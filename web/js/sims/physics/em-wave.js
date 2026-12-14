@@ -21,6 +21,12 @@ export default {
   ],
   observe: ['Quan sát E (đỏ) và B (xanh) luôn vuông góc, cùng đạt cực đại.', 'Tăng tần số: bước sóng ngắn lại, chuyển sang vùng có năng lượng cao hơn.', 'Tần số 100 MHz là đài FM; 2,4 GHz là Wi-Fi và lò vi sóng.'],
   exam: ['Tính λ, f của sóng điện từ; xếp thứ tự các bức xạ trên thang sóng.', 'Đặc điểm và ứng dụng của từng loại sóng.'],
+  quiz: {
+    question: 'Sóng phát thanh FM, ánh sáng và tia X cùng truyền trong chân không. Sóng nào truyền nhanh nhất?',
+    options: ['Tia X', 'Ánh sáng', 'Cả ba nhanh như nhau', 'Sóng phát thanh FM'],
+    answer: 2,
+    explanation: 'Mọi sóng điện từ đều truyền trong chân không với tốc độ c = 3·10⁸ m/s. Chúng chỉ khác nhau ở tần số và bước sóng.'
+  },
   params: [
     { key: 'logf', label: 'Tần số (log₁₀ Hz)', min: 4, max: 21, step: 0.1, value: 8, decimals: 1, help: '8 = 100 MHz (FM), 14.8 ≈ ánh sáng xanh lam, 18 = tia X' },
     { key: 'speed', label: 'Tốc độ minh họa', min: 0.2, max: 2, step: 0.1, value: 1, decimals: 1 }

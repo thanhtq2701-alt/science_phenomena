@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Bật "có chướng ngại": hai nửa phân hóa dần màu và kích thước mỏ.', 'Tắt chướng ngại (dòng gene): hai nửa luôn trộn lẫn, không phân hóa.', 'Theo dõi chỉ số cách li sinh sản tăng dần.'],
   exam: ['Trình bày cơ chế hình thành loài khác khu vực địa lí; vai trò của cách li địa lí.', 'Phân biệt các dạng cách li trước và sau hợp tử.'],
+  quiz: {
+    question: 'Một con sông chia đôi một quần thể chim, nhưng chim vẫn thường xuyên bay qua lại và giao phối với nhau. Hai bên có dần thành hai loài không?',
+    options: ['Có, vì đã có chướng ngại địa lí', 'Có, vì môi trường hai bên khác nhau', 'Không, vì vốn gene luôn bị trộn lẫn'],
+    answer: 2,
+    explanation: 'Cách li địa lí chỉ có tác dụng khi ngăn được trao đổi gene. Khi dòng gene vẫn diễn ra thì khác biệt giữa hai bên không tích lũy được.'
+  },
   params: [
     { key: 'barrier', label: 'Có chướng ngại địa lí', type: 'toggle', value: true },
     { key: 'diff', label: 'Khác biệt môi trường hai bên', min: 0, max: 1, step: 0.1, value: 0.7, decimals: 1 },
@@ -35,7 +41,8 @@ export default {
           const next = [];
           for (let s = 0; s < 2; s++) {
             const pool = p.barrier ? st.pop.filter((q) => q.side === s) : st.pop;
-            const fit = pool.map((q) => Math.exp(-Math.pow(q.beak - opt[s], 2) / 0.02));
+            const suits = (q, side) => Math.exp(-Math.pow(q.beak - opt[side], 2) / 0.02);
+            const fit = pool.map((q) => (p.barrier ? suits(q, s) : suits(q, 0) * suits(q, 1))); // no barrier: birds cross over and face both habitats
             const tot = fit.reduce((a, b) => a + b, 0);
             for (let i = 0; i < N / 2; i++) {
               const pick = () => { let r = Math.random() * tot; for (let k = 0; k < pool.length; k++) { r -= fit[k]; if (r <= 0) return pool[k]; } return pool[pool.length - 1]; };

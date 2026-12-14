@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Bật nguồn: electron trôi có hướng; tăng nhiệt độ: ion dao động mạnh, dòng giảm.', 'Bấm "Đập búa": kim loại nguyên chất bị dát mỏng; hợp kim cứng hơn, khó biến dạng.', 'Tăng % nguyên tố hợp kim: độ cứng tăng, độ dẫn điện giảm.'],
   exam: ['Giải thích tính chất vật lí chung của kim loại bằng electron tự do.', 'So sánh tính chất của hợp kim với kim loại thành phần; ứng dụng các hợp kim.'],
+  quiz: {
+    question: 'Đun nóng một sợi dây kim loại đang dẫn điện. Khả năng dẫn điện của dây thế nào?',
+    options: ['Tăng', 'Giảm', 'Không đổi'],
+    answer: 1,
+    explanation: 'Ở nhiệt độ cao, các ion dương ở nút mạng dao động mạnh hơn, cản trở dòng electron tự do nên kim loại dẫn điện kém đi.'
+  },
   params: [
     { key: 'field', label: 'Nối nguồn điện', type: 'toggle', value: true },
     { key: 'temp', label: 'Nhiệt độ', min: 0, max: 800, step: 20, value: 25, unit: '°C' },

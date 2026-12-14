@@ -39,7 +39,7 @@ Một công trình của Thanh's City: [Trường học](https://thanhcity.onren
 | 🧲 Vật lí 12 | 24 | mô hình động học phân tử, định luật chất khí, định luật I, cảm ứng điện từ, máy biến áp, phóng xạ, **3 bài thực hành đo đại lượng** |
 | 🧬 Sinh học 12 | 31 | nhân đôi DNA, phiên mã, dịch mã, operon Lac, Mendel, phả hệ, Hardy–Weinberg, chọn lọc tự nhiên, Miller–Urey, sinh thái |
 
-Mỗi bài có: hình động, bảng điều khiển, số liệu tức thời, phương trình/công thức, giải thích, gợi ý "Hãy thử & quan sát" và "Liên hệ bài thi". Bảng đối chiếu từng chương SGK với từng bài: [docs/PROJECT.md](docs/PROJECT.md).
+Mỗi bài có: câu hỏi "Dự đoán trước", hình động, bảng điều khiển, số liệu tức thời, phương trình/công thức, giải thích, gợi ý "Hãy thử & quan sát" và "Liên hệ bài thi". Bảng đối chiếu từng chương SGK với từng bài: [docs/PROJECT.md](docs/PROJECT.md).
 
 ## 🏃 Chạy trên máy
 
@@ -48,7 +48,7 @@ Cần [Node.js](https://nodejs.org/) 18 trở lên.
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 43 kiểm tra tự động
+npm test           # 44 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
@@ -56,7 +56,7 @@ npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 
 `npm test` chạy tự động trên GitHub Actions mỗi lần push:
 - chạy mọi bài ở giá trị mặc định, min, max của từng thanh trượt và mọi lựa chọn, bắt lỗi chạy và tọa độ vẽ NaN;
-- đối chiếu 29 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
+- đối chiếu 30 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
 
 ## 🧩 Cấu trúc
 

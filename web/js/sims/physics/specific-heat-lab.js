@@ -18,6 +18,12 @@ export default {
   ],
   observe: ['Tắt "cách nhiệt tốt": đồ thị cong xuống, c tính được lớn hơn giá trị thật.', 'Đổi chất lỏng sang dầu: hệ số góc lớn gấp đôi nước vì c nhỏ hơn.', 'Bấm "Ghi số liệu" vài lần rồi so sánh c đo với c thật.'],
   exam: ['Trình bày phương án và bố trí thí nghiệm; xử lí số liệu bằng đồ thị.', 'Phân tích nguyên nhân sai số và cách khắc phục.'],
+  quiz: {
+    question: 'Đun 0,2 kg nước và 0,2 kg dầu ăn bằng hai dây đun cùng công suất. Chất nào nóng lên nhanh hơn?',
+    options: ['Nước', 'Nhanh như nhau', 'Dầu ăn'],
+    answer: 2,
+    explanation: 'Nhiệt dung riêng của dầu ăn (khoảng 2000 J/kg·K) nhỏ hơn của nước (4200 J/kg·K), nên với cùng nhiệt lượng, nhiệt độ của dầu tăng nhiều hơn khoảng hai lần.'
+  },
   params: [
     { key: 'liq', label: 'Chất lỏng', type: 'select', value: 'water', options: Object.entries(LIQ).map(([k, v]) => [k, `${v[0]} (c = ${v[1]})`]) },
     { key: 'm', label: 'Khối lượng', min: 0.1, max: 0.5, step: 0.05, value: 0.2, unit: 'kg', decimals: 2 },

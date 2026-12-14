@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Tăng đốt nhiên liệu: CO2 khí quyển và nhiệt độ tăng dần.', 'Tăng diện tích rừng: quang hợp hấp thụ nhiều hơn, CO2 tăng chậm lại rồi giảm.', 'Đặt đốt nhiên liệu = 0: hệ dần cân bằng.'],
   exam: ['Mô tả chu trình carbon; vai trò của sinh vật sản xuất và phân giải.', 'Nguyên nhân, hậu quả và giải pháp cho hiệu ứng nhà kính.'],
+  quiz: {
+    question: 'Lượng than, dầu đốt mỗi năm giữ nguyên nhưng diện tích rừng giảm mạnh. CO2 trong khí quyển thế nào?',
+    options: ['Tăng nhanh hơn', 'Không đổi', 'Giảm dần'],
+    answer: 0,
+    explanation: 'Ít cây hơn thì quang hợp hấp thụ ít CO2 hơn, lại thêm carbon thoát ra từ cây bị chặt, nên CO2 tích lũy nhanh hơn và hiệu ứng nhà kính tăng.'
+  },
   params: [
     { key: 'fossil', label: 'Đốt nhiên liệu hóa thạch', min: 0, max: 10, step: 0.5, value: 4, unit: 'Gt C/năm', decimals: 1 },
     { key: 'forest', label: 'Diện tích rừng', min: 20, max: 150, step: 5, value: 100, unit: '%' },

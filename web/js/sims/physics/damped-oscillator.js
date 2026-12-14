@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Đặt c = 0: dao động điều hòa, biên độ không đổi.', 'Tăng c cho đến khi ζ = 1 (c = 2√(km)): vật về cân bằng không vượt qua.', 'Tăng m: chu kì dài hơn.'],
   exam: ['Tính chu kì T = 2π√(m/k); nhận dạng dao động tắt dần, cưỡng bức, cộng hưởng.'],
+  quiz: {
+    question: 'Thay vật 5 kg bằng vật 20 kg, giữ nguyên lò xo. Chu kì dao động thế nào?',
+    options: ['Tăng gấp bốn', 'Không đổi', 'Tăng gấp đôi', 'Giảm một nửa'],
+    answer: 2,
+    explanation: 'T = 2π√(m/k): khối lượng tăng 4 lần thì chu kì tăng √4 = 2 lần.'
+  },
   params: [
     { key: 'm', label: 'Khối lượng m', min: 0.1, max: 20, step: 0.1, value: 5, unit: 'kg', decimals: 1 },
     { key: 'k', label: 'Độ cứng k', min: 1, max: 200, step: 1, value: 100, unit: 'N/m' },

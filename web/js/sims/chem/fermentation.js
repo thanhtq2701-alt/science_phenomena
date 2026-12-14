@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Đặt 30–35 °C: bọt khí nhiều nhất, nước vôi đục nhanh.', 'Đặt 60 °C: gần như không lên men (enzyme chết).', 'Quan sát tốc độ chậm dần khi ethanol tích lũy.'],
   exam: ['Tính khối lượng ethanol/ thể tích CO2 từ m gam glucose với hiệu suất H%.', 'Bài toán tinh bột → glucose → ethanol hai giai đoạn.'],
+  quiz: {
+    question: 'Dẫn khí sinh ra khi lên men glucose vào nước vôi trong. Nước vôi trong thay đổi thế nào?',
+    options: ['Vẫn trong suốt', 'Chuyển màu hồng', 'Chuyển màu xanh', 'Vẩn đục trắng'],
+    answer: 3,
+    explanation: 'Nấm men phân giải glucose thành ethanol và CO2. Khí CO2 tác dụng với Ca(OH)2 tạo kết tủa CaCO3 màu trắng làm nước vôi vẩn đục.'
+  },
   params: [
     { key: 'temp', label: 'Nhiệt độ', min: 10, max: 70, step: 1, value: 32, unit: '°C' },
     { key: 'glucose', label: 'Glucose ban đầu', min: 50, max: 300, step: 10, value: 180, unit: 'g/L' },

@@ -24,6 +24,12 @@ export default {
   ],
   observe: ['Nâng nhiệt độ dần, ghi nhiệt độ bắt đầu sủi bọt với từng muối.', 'Na2CO3: tới 1500 °C vẫn không có khí.', 'Sục CO2 lâu vào nước vôi: đục rồi trong lại (tạo Ca(HCO3)2 tan).'],
   exam: ['So sánh độ bền nhiệt; viết PTHH nhiệt phân; tính khối lượng chất rắn giảm sau nung.', 'Bài toán CO2 + Ca(OH)2 (tạo 1 hoặc 2 muối).'],
+  quiz: {
+    question: 'Nung đá vôi (CaCO3) ở 600 °C. Có khí CO2 thoát ra không?',
+    options: ['Có, thoát ra rất mạnh', 'Chưa, phải nung tới khoảng 900 °C', 'Có, nhưng chỉ phân hủy một nửa', 'Không, CaCO3 không bao giờ phân hủy'],
+    answer: 1,
+    explanation: 'CaCO3 bền nhiệt hơn MgCO3 và NaHCO3, tới khoảng 900 °C mới phân hủy: CaCO3 → CaO + CO2. Đó là phản ứng nung vôi.'
+  },
   params: [
     { key: 'salt', label: 'Muối đem nung', type: 'select', value: 'CaCO3', options: Object.entries(SALTS).map(([k, v]) => [k, v.name]) },
     { key: 'temp', label: 'Nhiệt độ nung', min: 25, max: 1500, step: 25, value: 600, unit: '°C' },

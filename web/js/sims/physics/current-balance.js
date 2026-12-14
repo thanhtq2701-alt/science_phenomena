@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Tăng I từng nấc rồi bấm "Ghi số liệu" để có ≥ 4 điểm.', 'Đảo chiều dòng điện: số chỉ cân giảm thay vì tăng.', 'So sánh B tính được với giá trị thật của nam châm.'],
   exam: ['Trình bày phương án đo B; xử lí số liệu bằng đồ thị F – I.', 'Xác định chiều lực từ bằng quy tắc bàn tay trái, giải thích số chỉ cân tăng/giảm.'],
+  quiz: {
+    question: 'Nam châm đặt trên cân, khung dây treo cố định giữa hai cực. Cho dòng điện chạy qua thì số chỉ của cân tăng. Nếu đổi chiều dòng điện, số chỉ thế nào so với lúc chưa có dòng điện?',
+    options: ['Vẫn lớn hơn', 'Nhỏ hơn', 'Bằng nhau'],
+    answer: 1,
+    explanation: 'Đổi chiều dòng điện thì lực từ lên khung dây đổi chiều, phản lực lên nam châm cũng đổi chiều, nên nam châm ép xuống cân ít hơn.'
+  },
   params: [
     { key: 'I', label: 'Cường độ dòng điện I', min: -4, max: 4, step: 0.5, value: 2, unit: 'A', decimals: 1 },
     { key: 'N', label: 'Số vòng khung N', min: 10, max: 100, step: 10, value: 50 },

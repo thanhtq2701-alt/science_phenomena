@@ -23,6 +23,12 @@ export default {
   ],
   observe: ['Thử nước: bông vẫn nguyên; nước Schweizer: bông tan tạo dung dịch xanh nhớt.', 'HNO3 đặc: bông chuyển vàng, bấm "Đốt" để thấy cháy bùng.'],
   exam: ['Tính khối lượng cellulose trinitrate từ cellulose và HNO3 với hiệu suất.', 'Phân biệt tinh bột và cellulose; giải thích tính không tan.'],
+  quiz: {
+    question: 'Cho bông (cellulose) vào nước và vào nước Schweizer. Bông tan ở đâu?',
+    options: ['Chỉ trong nước', 'Chỉ trong nước Schweizer', 'Trong cả hai', 'Không tan ở đâu cả'],
+    answer: 1,
+    explanation: 'Các mạch cellulose thẳng giữ chặt nhau bằng rất nhiều liên kết hydrogen nên không tan trong nước. Nước Schweizer chứa phức của Cu2+ với NH3, hòa tan được cellulose.'
+  },
   params: [
     { key: 'exp', label: 'Thí nghiệm', type: 'select', value: 'water', options: Object.entries(EXPS).map(([k, v]) => [k, v.title]) },
     { key: 'temp', label: 'Nhiệt độ', min: 20, max: 100, step: 5, value: 25, unit: '°C' }

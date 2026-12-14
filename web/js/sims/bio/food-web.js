@@ -67,7 +67,7 @@ export default {
         if (rw > 150) {
           text(g, 'Tháp năng lượng (quy luật 10%)', rx, 60, { size: 13, weight: '700' });
           const E = [p.E1, p.E1 * 0.1, p.E1 * 0.01, p.E1 * 0.001];
-          for (let i = 0; i < 4; i++) { const y = 240 - i * 42; const ww = rw * Math.pow(0.6, i); const x = rx + (rw - ww) / 2; g.fillStyle = ['#4ade80', '#a3e635', '#fbbf24', '#f97316'][i]; g.globalAlpha = 0.85; roundRect(g, x, y, ww, 36, 4); g.fill(); g.globalAlpha = 1; text(g, `bậc ${i + 1}: ${E[i] >= 1 ? E[i].toLocaleString('vi-VN') : E[i].toFixed(1)} kcal`, rx + rw / 2, y + 23, { size: 10.5, align: 'center', color: '#0b1020', weight: '700' }); }
+          for (let i = 0; i < 4; i++) { const y = 240 - i * 42; const ww = rw * Math.pow(0.6, i); const x = rx + (rw - ww) / 2; g.fillStyle = ['#4ade80', '#a3e635', '#fbbf24', '#f97316'][i]; g.globalAlpha = 0.85; roundRect(g, x, y, ww, 36, 4); g.fill(); g.globalAlpha = 1; text(g, `bậc ${i + 1}: ${E[i] >= 1 ? E[i].toLocaleString('vi-VN').replace(/\./g, ' ') : E[i].toFixed(1)} kcal`, rx + rw / 2, y + 23, { size: 10.5, align: 'center', color: '#0b1020', weight: '700' }); }
           text(g, 'mỗi bậc chỉ nhận ≈ 10% năng lượng bậc dưới', rx, 300, { size: 10.5, color: COLORS.muted });
           text(g, 'Chuỗi thức ăn trong lưới', rx, 340, { size: 13, weight: '700' });
           text(g, `Tổng: ${chains.length} chuỗi; qua ${nodes.find((n) => n.id === p.focus).name}: ${p.remove ? 0 : focusChains.length}`, rx, 362, { size: 11.5, color: COLORS.muted });

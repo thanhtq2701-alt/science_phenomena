@@ -2,6 +2,14 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+## 14/12/2026
+
+- Câu hỏi "Dự đoán trước" giờ có ở cả 81 bài. Ai muốn xem ngay thì bấm "Bỏ qua, xem luôn".
+- Mô phỏng chỉ bắt đầu chạy khi được mở, nên không còn lỡ mất hiện tượng trong lúc đọc câu hỏi.
+- Số thập phân viết bằng dấu phẩy như trong SGK: 1,10 V thay cho 1.10 V.
+- Bài Hình thành loài: khi bỏ chướng ngại địa lí, hai bên trộn lẫn và không tách thành hai loài nữa.
+- Năng lượng liên kết của các hạt nhân nhẹ như He-4 dùng số liệu đo, khớp với SGK.
+
 ## 13/12/2026
 
 **Soát lại cả 81 bài, sửa nội dung và hình vẽ** ([#5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5))

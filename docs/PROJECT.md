@@ -23,12 +23,13 @@ export default {
   title, summary, equation: string|string[], theory: string[], observe: string[], exam: string[], keywords: string[],
   params: [{ key, label, type?: 'range'|'select'|'toggle', min, max, step, value, unit, options, help }],
   actions: [{ key, label }],
+  quiz: { question, options: string[], answer: <số thứ tự đáp án đúng, từ 0>, explanation },
   create({ w, h, params, runner }) => ({ update(dt, p, t), draw(g, w, h, p, t), metrics?(p, t), action?(key, p), onParam?(key, p) })
 }
 ```
 - `update` chỉ thay đổi trạng thái, `draw` chỉ vẽ; cả hai phải chạy được khi `g` là context giả (test).
 - Không dùng DOM trong module (để Node import được khi build catalog/test).
-- Văn bản trong canvas dùng `text()/label()` của draw.js. Ở mọi chỗ (tiêu đề, lí thuyết, câu hỏi, canvas, số liệu) công thức viết dạng thô: `H2SO4`, `Cu2+`, `SO4 2−`, `V1`; giao diện tự đưa chỉ số và điện tích về đúng vị trí. Riêng `equation`, `theory`, `observe`, `exam` viết được thêm `E_{lk}` và `e^(−λt)`.
+- Văn bản trong canvas dùng `text()/label()` của draw.js. Ở mọi chỗ (tiêu đề, lí thuyết, câu hỏi, canvas, số liệu) công thức viết dạng thô: `H2SO4`, `Cu2+`, `SO4 2−`, `V1`; giao diện tự đưa chỉ số và điện tích về đúng vị trí, và đổi `1.10` thành `1,10`. Riêng `equation`, `theory`, `observe`, `exam` viết được thêm `E_{lk}` và `e^(−λt)`.
 - Vẽ cho khung khoảng 880 × 520. Màn hình nhỏ hơn thì `Runner` tự thu nhỏ hình, điện thoại vuốt ngang để xem hết, nên module không cần bố cục riêng cho điện thoại.
 
 ## Danh sách bài (81) – đối chiếu chương trình GDPT 2018
@@ -73,7 +74,7 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 29 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
+- `tests/science.test.js`: 30 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai
@@ -81,12 +82,10 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 - Đang chạy: **https://science-phenomenons.onrender.com** (Render Static Site, cấu hình trong `render.yaml`, build `npm run build` → `dist/`). Mỗi lần push lên `main`, Render tự build lại.
 - Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README), thêm Upstash nếu cần lưu lâu dài.
 - Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định.
-- Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa và số liệu bị ẩn cho tới khi học sinh trả lời. Hiện có ở 30 bài, mỗi môn 10 bài.
+- Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa, số liệu bị ẩn và mô phỏng đứng chờ cho tới khi học sinh trả lời hoặc bấm "Bỏ qua, xem luôn", rồi chạy từ đầu. Cả 81 bài đều có, test báo lỗi nếu bài mới thiếu.
 - Biển hiệu Thanh's City ở chân trang: trang này thuộc công trình Trường học (https://thanhcity.onrender.com/#truong-hoc). Danh sách các sản phẩm khác nằm ở hằng số `CITY` trong `web/js/app.js`, chỉ sửa ở đó.
 - Đã kiểm tra trên máy tính (Chrome) và điện thoại.
 
 ## Việc có thể làm tiếp
 
 - Mở rộng sang lớp 10–11: cân bằng hóa học, khúc xạ – giao thoa ánh sáng, quang hợp – hô hấp.
-- Thêm `quiz` "Dự đoán trước" cho 51 bài còn lại (Hóa 16, Lí 14, Sinh 21).
-- Thêm ảnh/GIF minh họa vào README cho mỗi môn.

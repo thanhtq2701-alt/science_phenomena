@@ -19,6 +19,12 @@ export default {
   ],
   observe: ['Tăng nhiệt độ/áp suất để tốc độ nối nhanh hơn.', 'Chuyển sang trùng ngưng: đếm số phân tử nước thoát ra bằng số liên kết tạo thành.'],
   exam: ['Tính hệ số polymer hóa từ khối lượng mol polymer.', 'Phân loại monomer có thể trùng hợp/trùng ngưng; viết PTHH tổng quát.'],
+  quiz: {
+    question: 'Trùng hợp các phân tử ethylene (CH2=CH2) thành polyethylene. Ngoài polymer, phản ứng còn tạo ra chất gì?',
+    options: ['H2O', 'H2', 'CO2', 'Không tạo thêm chất nào'],
+    answer: 3,
+    explanation: 'Trùng hợp chỉ mở liên kết đôi rồi nối các monomer lại với nhau. Tách ra phân tử nhỏ như H2O là đặc điểm của trùng ngưng, ví dụ khi tạo nylon-6,6.'
+  },
   params: [
     { key: 'mode', label: 'Kiểu phản ứng', type: 'select', value: 'add', options: [['add', 'Trùng hợp (ethylene → PE)'], ['cond', 'Trùng ngưng (nylon-6,6)']] },
     { key: 'rate', label: 'Điều kiện (t°, p, xúc tác)', min: 0.2, max: 3, step: 0.1, value: 1, decimals: 1 },

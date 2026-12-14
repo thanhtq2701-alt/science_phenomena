@@ -25,6 +25,12 @@ export default {
   ],
   observe: ['Kéo cao su lưu hóa: giãn rồi trở lại; kéo PE: biến dạng vĩnh viễn (chảy dẻo).', 'Nung PE/PVC: mềm chảy; nung nhựa phenol-formaldehyde: không chảy.', 'So sánh cao su trước và sau lưu hóa.'],
   exam: ['Phân loại polymer theo nguồn gốc, cấu trúc, tính chất; vì sao lưu hóa làm cao su bền hơn.', 'Viết PTHH điều chế PE, PVC, nylon-6,6, cao su buna.'],
+  quiz: {
+    question: 'Kéo giãn một miếng cao su lưu hóa rồi thả ra. Miếng cao su thế nào?',
+    options: ['Co lại gần như ban đầu', 'Giữ nguyên độ dài đã kéo', 'Đứt ngay khi vừa kéo', 'Mềm nhão và chảy ra'],
+    answer: 0,
+    explanation: 'Cầu nối S–S giữ các mạch polymer không trượt khỏi nhau nên cao su lưu hóa đàn hồi tốt. Nhựa PE không có cầu nối nên bị kéo dài vĩnh viễn.'
+  },
   params: [
     { key: 'mat', label: 'Vật liệu', type: 'select', value: 'vulc', options: Object.entries(MATS).map(([k, v]) => [k, v.name]) },
     { key: 'pull', label: 'Lực kéo', min: 0, max: 100, step: 5, value: 0, unit: '%' },

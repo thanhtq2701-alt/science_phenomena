@@ -3,10 +3,13 @@ import { clamp, TAU } from '../../core/engine.js';
 
 const SYM = ['n', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu', 'Hf', 'Ta', 'W', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Pu'];
 
+/** Measured binding energies (MeV) of light nuclei, keyed "Z-A": the formula below only works well for heavier ones */
+const MEASURED = { '1-2': 2.22, '1-3': 8.48, '2-3': 7.72, '2-4': 28.30, '3-6': 31.99, '3-7': 39.24, '4-9': 58.16, '5-10': 64.75, '5-11': 76.20, '6-12': 92.16, '6-13': 97.11, '6-14': 105.28, '7-14': 104.66, '8-16': 127.62 };
 /** Công thức bán thực nghiệm Weizsäcker (MeV) */
 function bindingEnergy(Z, A) {
   const N = A - Z;
   if (A < 1) return 0;
+  if (MEASURED[`${Z}-${A}`]) return MEASURED[`${Z}-${A}`];
   const aV = 15.75, aS = 17.8, aC = 0.711, aA = 23.7, aP = 11.18;
   let E = aV * A - aS * Math.pow(A, 2 / 3) - aC * Z * (Z - 1) / Math.cbrt(A) - aA * (N - Z) * (N - Z) / A;
   if (Z % 2 === 0 && N % 2 === 0) E += aP / Math.sqrt(A); else if (Z % 2 === 1 && N % 2 === 1) E -= aP / Math.sqrt(A);
@@ -28,6 +31,12 @@ export default {
   ],
   observe: ['Chọn Z = 26, N = 30 (Fe-56): năng lượng liên kết riêng gần cực đại.', 'Tăng N quá nhiều so với Z: hạt nhân kém bền (vùng ngoài vệt bền).', 'Thử Z = 92, N = 146 (U-238): E_{lk} riêng ≈ 7,6 MeV, thấp hơn Fe.'],
   exam: ['Xác định Z, N, A từ kí hiệu; tính độ hụt khối và năng lượng liên kết, năng lượng liên kết riêng.', 'So sánh độ bền của các hạt nhân.'],
+  quiz: {
+    question: 'Trong ba hạt nhân He-4, Fe-56 và U-238, hạt nhân nào bền vững nhất?',
+    options: ['He-4', 'Fe-56', 'U-238'],
+    answer: 1,
+    explanation: 'Độ bền xét theo năng lượng liên kết riêng. Fe-56 có khoảng 8,8 MeV cho mỗi nucleon, lớn hơn He-4 (khoảng 7,1 MeV) và U-238 (khoảng 7,6 MeV).'
+  },
   params: [
     { key: 'Z', label: 'Số proton Z', min: 1, max: 94, step: 1, value: 26 },
     { key: 'N', label: 'Số neutron N', min: 0, max: 146, step: 1, value: 30 }
@@ -58,7 +67,7 @@ export default {
         // bảng số
         const rx = w * 0.5, ry = 60;
         if (w - rx > 250) {
-          text(g, 'Năng lượng liên kết (công thức bán thực nghiệm)', rx, ry, { size: 13, weight: '700' });
+          text(g, `Năng lượng liên kết (${MEASURED[`${Z}-${A}`] ? 'số liệu đo' : 'công thức bán thực nghiệm'})`, rx, ry, { size: 13, weight: '700' });
           const rows = [['Σ m nucleon', `${(Z * mp + N * mn).toFixed(4)} u`], ['Độ hụt khối Δm', `${dm.toFixed(4)} u`], ['Năng lượng liên kết', `${E.toFixed(1)} MeV`], ['Năng lượng liên kết riêng', `${Ea.toFixed(2)} MeV/nucleon`]];
           rows.forEach((r, i) => { text(g, r[0], rx, ry + 28 + i * 22, { size: 12, color: COLORS.muted }); text(g, r[1], rx + 170, ry + 28 + i * 22, { size: 12.5, weight: '700' }); });
           // đồ thị E/A theo A

@@ -25,6 +25,12 @@ export default {
   ],
   observe: ['Cu2+ + NH3: tăng dần giọt thuốc thử – thấy kết tủa xuất hiện rồi tan khi NH3 dư.', 'Fe2+ + NaOH: để lâu kết tủa chuyển màu trắng xanh → nâu đỏ.'],
   exam: ['Nhận biết Fe2+, Fe3+, Cu2+, Ni2+ bằng thuốc thử; giải thích hiện tượng theo giai đoạn.', 'Xác định số phối trí, phối tử, dạng hình học của phức chất.'],
+  quiz: {
+    question: 'Nhỏ từ từ dung dịch NH3 tới dư vào dung dịch chứa Cu2+. Hiện tượng nào đúng?',
+    options: ['Có kết tủa xanh, sau đó kết tủa tan', 'Có kết tủa xanh, kết tủa không tan', 'Có kết tủa nâu đỏ', 'Không có hiện tượng gì'],
+    answer: 0,
+    explanation: 'Lúc đầu tạo kết tủa Cu(OH)2 màu xanh. Khi NH3 dư, kết tủa tan thành phức [Cu(NH3)4]2+ màu xanh lam đậm.'
+  },
   params: [
     { key: 'exp', label: 'Thí nghiệm', type: 'select', value: 'cu_nh3', options: Object.entries(EXPS).map(([k, v]) => [k, v.title]) },
     { key: 'drops', label: 'Lượng thuốc thử', min: 0, max: 10, step: 1, value: 0, unit: 'giọt' }

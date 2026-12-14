@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Nhỏ từng 0,5 mL: màu tím biến mất khi còn Fe2+.', 'Gần điểm tương đương nhỏ từng giọt (0,05 mL) để không vượt quá.', 'Tắt H2SO4: xuất hiện kết tủa nâu MnO2 – sai phương pháp.'],
   exam: ['Tính nồng độ Fe2+ / hàm lượng muối Mohr, FeSO4 từ thể tích KMnO4.', 'Giải thích vai trò của H2SO4 và cách nhận biết điểm tương đương.'],
+  quiz: {
+    question: 'Nhỏ từng giọt KMnO4 màu tím vào dung dịch Fe2+ có H2SO4 loãng, khi Fe2+ vẫn còn nhiều. Màu tím thế nào?',
+    options: ['Giữ nguyên', 'Đậm dần lên', 'Chuyển thành kết tủa nâu', 'Mất ngay'],
+    answer: 3,
+    explanation: 'Fe2+ khử MnO4− màu tím thành Mn2+ gần như không màu. Khi hết Fe2+, giọt KMnO4 dư làm dung dịch có màu hồng nhạt: đó là lúc dừng chuẩn độ.'
+  },
   params: [
     { key: 'cFe', label: 'Nồng độ Fe2+ (chưa biết – để chấm)', min: 0.02, max: 0.2, step: 0.01, value: 0.1, unit: 'M', decimals: 2 },
     { key: 'cMn', label: 'Nồng độ KMnO4', min: 0.01, max: 0.05, step: 0.005, value: 0.02, unit: 'M', decimals: 3 },

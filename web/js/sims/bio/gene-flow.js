@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['m = 0,1: chỉ sau ~30 thế hệ tần số đảo gần bằng đất liền.', 'Chỉ bật đột biến (u = 10⁻⁴): đường gần như nằm ngang.', 'Giao phối gần: đường p không đổi nhưng thanh dị hợp tụt xuống.'],
   exam: ['So sánh vai trò của các nhân tố tiến hóa; nhân tố nào thay đổi tần số allele, nhân tố nào chỉ đổi thành phần kiểu gene.', 'Tính tần số allele sau di nhập gene.'],
+  quiz: {
+    question: 'Mỗi thế hệ đều có một số cá thể từ đất liền di cư ra đảo. Sau nhiều thế hệ, tần số allele ở đảo thế nào?',
+    options: ['Tiến dần về tần số ở đất liền', 'Không đổi', 'Ngày càng khác đất liền'],
+    answer: 0,
+    explanation: 'Di nhập gene trộn vốn gene của hai quần thể, nên chênh lệch về tần số allele giữa đảo và đất liền nhỏ dần qua các thế hệ.'
+  },
   params: [
     { key: 'm', label: 'Tỉ lệ nhập cư m', min: 0, max: 0.3, step: 0.01, value: 0.05, decimals: 2 },
     { key: 'u', label: 'Tốc độ đột biến A → a', type: 'select', value: 0, options: [[0, 'không'], [0.0001, '10⁻⁴ (thực tế)'], [0.01, '10⁻² (phóng đại)']] },

@@ -18,6 +18,12 @@ export default {
   ],
   observe: ['Giữ V, T; tăng N gấp đôi → áp suất gấp đôi.', 'Quan sát đồng hồ "va chạm/giây" so với giá trị p tính theo pV = nRT.'],
   exam: ['Áp dụng pV = nRT cho bài toán bình khí, bơm khí, trộn khí.', 'Giải thích vi mô vì sao áp suất tăng khi nén/nung.'],
+  quiz: {
+    question: 'Giữ nguyên thể tích và nhiệt độ của bình, bơm thêm khí để số phân tử tăng gấp đôi. Áp suất thế nào?',
+    options: ['Tăng gấp đôi', 'Tăng gấp bốn', 'Không đổi', 'Giảm một nửa'],
+    answer: 0,
+    explanation: 'p = nRT/V: số phân tử gấp đôi thì số va chạm lên thành bình mỗi giây cũng gấp đôi, nên áp suất tăng gấp đôi.'
+  },
   params: [
     { key: 'N', label: 'Số phân tử (mô hình)', min: 10, max: 150, step: 10, value: 60 },
     { key: 'T', label: 'Nhiệt độ', min: 100, max: 600, step: 10, value: 300, unit: 'K' },

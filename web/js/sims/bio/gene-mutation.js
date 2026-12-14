@@ -21,6 +21,12 @@ export default {
   ],
   observe: ['Chọn "thay thế" và dịch chuyển vị trí: tìm trường hợp đồng nghĩa (amino acid không đổi).', 'Chọn thêm/mất: toàn bộ amino acid sau điểm đột biến thay đổi (dịch khung).', 'Đột biến ở nucleotide thứ 3 của codon thường ít hậu quả hơn (tính thoái hóa).'],
   exam: ['Phân loại đột biến điểm và hậu quả lên mRNA, protein.', 'Tính số nucleotide, liên kết hydrogen của gene sau đột biến.'],
+  quiz: {
+    question: 'Ba đột biến cùng xảy ra ở gần đầu gene. Đột biến nào thường làm thay đổi nhiều amino acid nhất?',
+    options: ['Thay một cặp nucleotide', 'Mất ba cặp nucleotide liền nhau', 'Mất một cặp nucleotide'],
+    answer: 2,
+    explanation: 'Mất một cặp làm khung đọc lệch từ điểm đột biến trở đi nên hầu hết amino acid phía sau đều đổi. Thay một cặp chỉ ảnh hưởng một codon, còn mất ba cặp liền nhau thì khung đọc phía sau không lệch.'
+  },
   params: [
     { key: 'type', label: 'Loại đột biến', type: 'select', value: 'sub', options: [['sub', 'Thay thế 1 nucleotide'], ['ins', 'Thêm 1 nucleotide'], ['del', 'Mất 1 nucleotide']] },
     { key: 'pos', label: 'Vị trí đột biến (nucleotide thứ)', min: 4, max: 21, step: 1, value: 8 },

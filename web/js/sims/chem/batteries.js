@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Phóng điện tới 0% rồi bật "Nạp": PbSO4 chuyển lại thành Pb và PbO2, nồng độ acid tăng.', 'Pin nhiên liệu: tắt cấp H2 → điện áp về 0 ngay.'],
   exam: ['Viết quá trình điện cực khi phóng/nạp acquy; tính điện lượng, khối lượng Pb tiêu thụ.', 'So sánh pin Galvani, acquy, pin nhiên liệu.'],
+  quiz: {
+    question: 'Acquy chì đang phóng điện để thắp sáng đèn. Nồng độ H2SO4 trong acquy thay đổi thế nào?',
+    options: ['Tăng dần', 'Không đổi', 'Giảm dần'],
+    answer: 2,
+    explanation: 'Khi phóng điện: Pb + PbO2 + 2H2SO4 → 2PbSO4 + 2H2O. Acid bị tiêu thụ và nước sinh ra nên dung dịch loãng dần. Khi nạp điện thì ngược lại.'
+  },
   params: [
     { key: 'type', label: 'Thiết bị', type: 'select', value: 'lead', options: [['lead', 'Acquy chì'], ['fuel', 'Pin nhiên liệu H2–O2']] },
     { key: 'mode', label: 'Chế độ (acquy)', type: 'select', value: 'discharge', options: [['discharge', 'Phóng điện (dùng)'], ['charge', 'Nạp điện']] },

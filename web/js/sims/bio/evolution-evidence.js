@@ -23,6 +23,12 @@ export default {
   ],
   observe: ['So sánh màu từng xương giữa 4 loài: cùng thứ tự nhưng tỉ lệ khác nhau.', 'Xem biểu đồ: tinh tinh khác người ít nhất, cá mập khác nhiều nhất.'],
   exam: ['Phân biệt cơ quan tương đồng, tương tự, thoái hóa; cho ví dụ.', 'Dùng dữ liệu trình tự để suy ra quan hệ họ hàng.'],
+  quiz: {
+    question: 'Cánh dơi dùng để bay, vây ngực cá voi dùng để bơi. Các xương bên trong của chúng thế nào?',
+    options: ['Hoàn toàn khác nhau', 'Cùng kiểu sắp xếp, khác hình dạng', 'Giống hệt nhau cả về kích thước'],
+    answer: 1,
+    explanation: 'Cả hai đều có xương cánh tay, cẳng tay, cổ tay, bàn tay và ngón. Chúng là cơ quan tương đồng: cùng nguồn gốc nhưng biến đổi theo chức năng khác nhau.'
+  },
   params: [{ key: 'view', label: 'Bằng chứng', type: 'select', value: 'anat', options: [['anat', 'Giải phẫu: chi trước tương đồng'], ['mol', 'Phân tử: sai khác trình tự protein']] }],
   create() {
     return {

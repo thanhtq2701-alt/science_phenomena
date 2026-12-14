@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Bấm "Khuấy" để thấy đuôi kị nước bám vào giọt dầu rồi tách thành micelle.', 'Bật nước cứng với xà phòng: kết tủa xuất hiện, dầu không được tẩy; đổi sang chất giặt rửa tổng hợp thì vẫn tẩy được.'],
   exam: ['Giải thích cơ chế tẩy rửa dựa trên cấu tạo phân tử xà phòng.', 'Vì sao không nên dùng xà phòng với nước cứng; ưu nhược điểm của chất giặt rửa tổng hợp.'],
+  quiz: {
+    question: 'Giặt vải dính dầu bằng xà phòng trong nước cứng (nhiều Ca2+, Mg2+). So với nước thường, khả năng tẩy dầu thế nào?',
+    options: ['Tăng lên', 'Không đổi', 'Giảm mạnh', 'Tăng nếu khuấy mạnh'],
+    answer: 2,
+    explanation: 'Ca2+, Mg2+ kết hợp với gốc acid béo của xà phòng tạo kết tủa, nên xà phòng mất tác dụng và để lại cặn trên vải. Chất giặt rửa tổng hợp không bị kết tủa nên vẫn tẩy được.'
+  },
   params: [
     { key: 'agent', label: 'Chất tẩy rửa', type: 'select', value: 'soap', options: [['soap', 'Xà phòng (RCOONa)'], ['syn', 'Chất giặt rửa tổng hợp (RSO3Na)']] },
     { key: 'hard', label: 'Nước cứng (nhiều Ca2+)', type: 'toggle', value: false },

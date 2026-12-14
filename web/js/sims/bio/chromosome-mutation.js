@@ -29,6 +29,12 @@ export default {
   ],
   observe: ['So sánh NST gốc A–G với NST sau từng loại đột biến cấu trúc.', 'Ở thể ba, chỉ 1 cặp có 3 chiếc; ở 3n mọi cặp đều có 3 chiếc.', 'Xem sơ đồ giao tử tạo ra thể lệch bội.'],
   exam: ['Nhận dạng loại đột biến cấu trúc từ trật tự gene.', 'Tính số NST của thể lệch bội/đa bội; viết sơ đồ cơ chế hình thành; số loại thể ba có thể có = n.'],
+  quiz: {
+    question: 'Một loài có 2n = 6. Tế bào của thể ba (2n + 1) có bao nhiêu nhiễm sắc thể?',
+    options: ['3', '5', '7', '9'],
+    answer: 2,
+    explanation: 'Thể ba chỉ thừa một chiếc ở một cặp: 6 + 1 = 7. Nếu mọi cặp đều có ba chiếc thì đó là thể tam bội, 3n = 9.'
+  },
   params: [
     { key: 'group', label: 'Nhóm đột biến', type: 'select', value: 'struct', options: [['struct', 'Cấu trúc NST'], ['num', 'Số lượng NST']] },
     { key: 'stype', label: 'Đột biến cấu trúc', type: 'select', value: 'deletion', options: Object.entries(STRUCT).map(([k, v]) => [k, v.name]) },

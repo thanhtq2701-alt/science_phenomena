@@ -86,6 +86,7 @@ test('Lí: bán rã – sau 1 chu kì còn ≈ 1/2 (thống kê 2000 hạt)', ()
 
 test('Lí: năng lượng liên kết riêng Fe-56 ≈ 8,8 MeV, U-238 ≈ 7,6 MeV', () => {
   near(num(run('physics-nucleus', { Z: 26, N: 30 }).m['Năng lượng liên kết riêng']), 8.79, 0.15, 'Fe-56');
+  near(num(run('physics-nucleus', { Z: 2, N: 2 }).m['Năng lượng liên kết riêng']), 7.07, 0.05, 'He-4');
   near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['Năng lượng liên kết riêng']), 7.57, 0.15, 'U-238');
 });
 
@@ -150,7 +151,8 @@ test('Công thức: điện tích ion viết lên trên, chỉ số viết xuố
   const cases = {
     'Zn → Zn2+ + 2e': 'Zn → Zn²⁺ + 2e', 'MnO4− + 5Fe2+ + 8H+ → Mn2+ + 5Fe3+ + 4H2O': 'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O',
     'NH4+, SO4 2−, OH−, [Ag(NH3)2]+': 'NH₄⁺, SO₄²⁻, OH⁻, [Ag(NH₃)₂]⁺', '[Cu(NH3)4]2+': '[Cu(NH₃)₄]²⁺', 'RCOO−Na+': 'RCOO⁻Na⁺',
-    '(C6H10O5)n': '(C₆H₁₀O₅)ₙ', 'p1·V1 = p2·V2': 'p₁·V₁ = p₂·V₂', 'λ = ln2 / T': 'λ = ln2 / T', 'A_B_ : A_bb': 'A_B_ : A_bb', '4.14e-7 eV': '4.14·10⁻⁷ eV'
+    '(C6H10O5)n': '(C₆H₁₀O₅)ₙ', 'p1·V1 = p2·V2': 'p₁·V₁ = p₂·V₂', 'λ = ln2 / T': 'λ = ln2 / T', 'A_B_ : A_bb': 'A_B_ : A_bb', '4.14e-7 eV': '4,14·10⁻⁷ eV',
+    '1.10 V': '1,10 V', 'k = -1.00': 'k = −1,00', '-0.00': '0,00', 'U-235, 2,4,6-tribromoaniline': 'U-235, 2,4,6-tribromoaniline'
   };
   for (const [raw, shown] of Object.entries(cases)) {
     assert.equal(formula(raw), shown);
@@ -231,4 +233,9 @@ test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái, link 
   }
   assert.equal(run('physics-latent-heat-lab', { mode: 'lambda' }).m['Đá đã tan'], '0.0 g');
   assert.equal(run('bio-succession', { type: 'secondary' }).m['Loại diễn thế'], 'thứ sinh');
+});
+
+test('Sinh: hình thành loài – chỉ phân hóa khi có chướng ngại địa lí', () => {
+  assert.ok(run('bio-speciation', { barrier: true }, { seconds: 15 }).m['Sai khác'] > 0.25);
+  assert.ok(run('bio-speciation', { barrier: false }, { seconds: 15 }).m['Sai khác'] < 0.1);
 });

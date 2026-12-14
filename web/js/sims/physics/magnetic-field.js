@@ -18,6 +18,12 @@ export default {
   ],
   observe: ['Đảo chiều dòng điện: kim nam châm quay 180°.', 'Tăng I: đường sức dày hơn (B lớn hơn).', 'Chọn ống dây để thấy từ trường đều bên trong.'],
   exam: ['Tính B của dây thẳng, vòng dây, ống dây; xác định chiều bằng quy tắc nắm tay phải.', 'Nguyên lí chồng chất từ trường của hai dây song song.'],
+  quiz: {
+    question: 'Dòng điện chạy trong dây thẳng dài. Đi ra xa dây gấp đôi thì cảm ứng từ B thay đổi thế nào?',
+    options: ['Giảm còn một phần tư', 'Không đổi', 'Tăng gấp đôi', 'Giảm còn một nửa'],
+    answer: 3,
+    explanation: 'Với dây thẳng dài, B = 2·10⁻⁷·I/r nên B tỉ lệ nghịch với khoảng cách: r gấp đôi thì B còn một nửa.'
+  },
   params: [
     { key: 'src', label: 'Nguồn từ trường', type: 'select', value: 'wire', options: [['wire', 'Dây dẫn thẳng (nhìn dọc trục)'], ['loop', 'Vòng dây tròn (mặt cắt)'], ['solenoid', 'Ống dây (mặt cắt)']] },
     { key: 'I', label: 'Cường độ dòng điện', min: -10, max: 10, step: 0.5, value: 5, unit: 'A', decimals: 1 },

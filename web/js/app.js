@@ -206,14 +206,22 @@ function renderSim(id, query = new URLSearchParams()) {
   const metricsBox = el('div', { class: 'metrics' });
   const metricsPanel = el('div', { class: 'panel-group' }, el('h3', {}, 'Số liệu'), metricsBox);
   const controls = buildControls(sim, params, (k, v) => state.runner && state.runner.setParam(k, v));
-  // Quiz: che canvas, khóa điều khiển và ẩn số liệu cho tới khi học sinh trả lời
-  const quizLock = sim.quiz ? el('button', { class: 'quiz-lock', type: 'button', onclick: () => prediction.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-    '🔒 Trả lời câu "Dự đoán trước" để mở mô phỏng', el('small', {}, 'Bấm để tới câu hỏi')) : null;
+  // Quiz: the drawing is covered, controls are locked and the simulation waits until the student answers or skips
+  const quizLock = sim.quiz ? el('div', { class: 'quiz-lock' },
+    el('button', { class: 'quiz-go', type: 'button', onclick: () => prediction.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+      '🔒 Trả lời câu "Dự đoán trước" để mở mô phỏng', el('small', {}, 'Bấm để tới câu hỏi')),
+    el('button', { class: 'btn', type: 'button', onclick: () => unlock() }, 'Bỏ qua, xem luôn')) : null;
   const setLocked = (locked) => {
     for (const input of document.querySelectorAll('.panel .controls :is(input, select, button), .panel .actions :is(select, button)')) input.disabled = locked;
   };
-  const revealMetrics = () => { metricsPanel.hidden = false; quizLock.remove(); setLocked(false); };
-  const prediction = sim.quiz ? buildQuiz(sim.quiz, revealMetrics) : null;
+  const unlock = () => {
+    if (!quizLock.isConnected) return; // answering after a skip must not restart the simulation
+    metricsPanel.hidden = false;
+    quizLock.remove();
+    setLocked(false);
+    state.runner.reset();
+  };
+  const prediction = sim.quiz ? buildQuiz(sim.quiz, unlock) : null;
   metricsPanel.hidden = !!prediction;
 
   const panel = el('aside', { class: 'panel' },
@@ -276,7 +284,7 @@ function renderSim(id, query = new URLSearchParams()) {
   } }, '🔗 Sao chép link');
   actions.append(shareButton);
   document.getElementById('actions').replaceWith(actions);
-  if (prediction) setLocked(true);
+  if (prediction) { setLocked(true); runner.running = false; }
   let acc = 0;
   runner.onFrame((r) => {
     acc++;
