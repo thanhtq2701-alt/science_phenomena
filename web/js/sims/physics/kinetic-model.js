@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Kéo nhiệt độ từ thấp lên cao ở chế độ "tự động theo nhiệt độ" để thấy mạng tinh thể vỡ ra rồi thành khí.', 'So sánh tốc độ phân tử trung bình giữa ba thể ở cùng nhiệt độ.'],
   exam: ['Nêu đặc điểm cấu trúc và chuyển động phân tử của ba thể; giải thích các tính chất vĩ mô.'],
+  quiz: {
+    question: 'Đun nóng một chất. Các phân tử của chất đó thay đổi thế nào?',
+    options: ['Nở to ra', 'Nặng hơn', 'Chuyển động nhanh hơn', 'Tăng về số lượng'],
+    answer: 2,
+    explanation: 'Nhiệt độ càng cao thì động năng trung bình của phân tử càng lớn. Kích thước, khối lượng và số phân tử không đổi; vật nở ra là do khoảng cách giữa các phân tử tăng.'
+  },
   params: [
     { key: 'temp', label: 'Nhiệt độ', min: 50, max: 900, step: 10, value: 300, unit: 'K' },
     { key: 'state', label: 'Thể', type: 'select', value: 'auto', options: [['auto', 'Tự động theo nhiệt độ'], ['solid', 'Rắn'], ['liquid', 'Lỏng'], ['gas', 'Khí']] }

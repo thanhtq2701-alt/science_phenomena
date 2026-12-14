@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['N = 10: các đường tần số dao động dữ dội, nhanh chóng chạm 0 hoặc 1.', 'N = 500: các đường gần như nằm ngang quanh 0,5.', 'Bấm "Cổ chai": kích thước giảm đột ngột vài thế hệ rồi hồi phục – xem tần số nhảy ngẫu nhiên.'],
   exam: ['Phân biệt phiêu bạt di truyền với chọn lọc tự nhiên; vì sao phiêu bạt là nhân tố tiến hóa.', 'Giải thích giảm đa dạng di truyền ở quần thể nhỏ, loài nguy cấp.'],
+  quiz: {
+    question: 'Không có chọn lọc tự nhiên. Quần thể 10 cá thể và quần thể 500 cá thể, quần thể nào dễ mất hẳn một allele hơn?',
+    options: ['Quần thể 10 cá thể', 'Quần thể 500 cá thể', 'Hai quần thể như nhau'],
+    answer: 0,
+    explanation: 'Ở quần thể nhỏ, cá thể nào để lại con cháu phụ thuộc nhiều vào ngẫu nhiên nên tần số allele dao động mạnh, dễ chạm 0 hoặc 1. Đó là phiêu bạt di truyền.'
+  },
   params: [
     { key: 'N', label: 'Kích thước quần thể N', min: 10, max: 500, step: 10, value: 50 },
     { key: 'p0', label: 'Tần số allele A ban đầu', min: 0.1, max: 0.9, step: 0.05, value: 0.5, decimals: 2 },

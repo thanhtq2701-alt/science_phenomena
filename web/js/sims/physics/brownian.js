@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Tăng nhiệt độ: quỹ đạo (vệt vàng) lan xa hơn.', 'Tăng bán kính hạt: hạt gần như đứng yên.', 'Bật "hiện phân tử nước" để thấy nguyên nhân.'],
   exam: ['Giải thích chuyển động Brown; nêu các yếu tố ảnh hưởng.'],
+  quiz: {
+    question: 'Thay hạt phấn hoa bằng một hạt lớn hơn nhiều trong cùng cốc nước. Chuyển động Brown của hạt thế nào?',
+    options: ['Mạnh lên', 'Yếu đi', 'Không đổi'],
+    answer: 1,
+    explanation: 'Hạt lớn bị rất nhiều phân tử nước va vào từ mọi phía nên các va chạm gần như bù trừ nhau. Hạt càng nhỏ, các va chạm càng mất cân bằng và chuyển động càng rõ.'
+  },
   params: [
     { key: 'temp', label: 'Nhiệt độ', min: 273, max: 373, step: 5, value: 300, unit: 'K' },
     { key: 'radius', label: 'Bán kính hạt', min: 4, max: 20, step: 1, value: 8, unit: 'px' },

@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Hạ nhiệt độ quanh thỏ: vùng lông đen lan rộng; nâng lên 35 °C: lông trắng hết.', 'Kéo pH đất của cẩm tú cầu từ 5 lên 8.', 'Tăng mức chăm sóc: hai giống lúa tăng năng suất nhưng giống thường không vượt được trần của nó.'],
   exam: ['Giải thích thí nghiệm thỏ Himalaya; phân biệt thường biến với đột biến.', 'Vận dụng mức phản ứng vào sản xuất nông nghiệp.'],
+  quiz: {
+    question: 'Thỏ Himalaya có lông trắng, riêng tai, mũi, chân và đuôi màu đen. Nuôi thỏ ở nơi nóng khoảng 35 °C, lông mới mọc ở tai và chân có màu gì?',
+    options: ['Vẫn đen', 'Nâu đỏ', 'Trắng'],
+    answer: 2,
+    explanation: 'Enzyme tạo sắc tố đen chỉ hoạt động ở chỗ da lạnh, dưới khoảng 33 °C. Kiểu gene không đổi nhưng môi trường nóng làm kiểu hình khác đi.'
+  },
   params: [
     { key: 'temp', label: 'Nhiệt độ môi trường (thỏ)', min: 0, max: 35, step: 1, value: 15, unit: '°C' },
     { key: 'shave', label: 'Cạo lông lưng + chườm đá', type: 'toggle', value: false },

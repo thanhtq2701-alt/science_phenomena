@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Kéo pH xuống 2 rồi lên 11: xem điện tích và chiều di chuyển trong điện trường.', 'Đổi số amino acid trong peptide: 2 (dipeptide) → không màu; ≥ 3 → tím.'],
   exam: ['Viết PTHH của amino acid với HCl, NaOH; xác định chiều điện di ở pH cho trước.', 'Nhận biết peptide/protein bằng phản ứng biuret; đếm số liên kết peptide.'],
+  quiz: {
+    question: 'Glycine có pI khoảng 6. Đặt dung dịch glycine ở pH = 2 vào điện trường, glycine di chuyển về đâu?',
+    options: ['Cực dương', 'Cực âm', 'Đứng yên'],
+    answer: 1,
+    explanation: 'Ở pH thấp hơn pI, nhóm –NH2 nhận thêm H+ nên glycine mang điện dương và đi về cực âm. Ở pH cao thì ngược lại; tại pI glycine đứng yên.'
+  },
   params: [
     { key: 'ph', label: 'pH dung dịch', min: 1, max: 13, step: 0.5, value: 6, decimals: 1 },
     { key: 'n', label: 'Số amino acid trong peptide', min: 1, max: 6, step: 1, value: 3 },

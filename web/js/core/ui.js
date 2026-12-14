@@ -51,7 +51,8 @@ export function buildControls(sim, params, onChange) {
 
 export function fmtVal(v, s) {
   if (typeof v !== 'number') return String(v);
-  return fmt(v, s.decimals ?? (s.step && s.step < 1 ? 2 : 0)) + (s.unit ? ' ' + s.unit : '');
+  const n = s.decimals != null ? v.toFixed(s.decimals) : fmt(v, s.step && s.step < 1 ? 2 : 0);
+  return formula(n + (s.unit ? ' ' + s.unit : ''));
 }
 
 export function buildActions(sim, runner, onAny) {
@@ -63,7 +64,7 @@ export function buildActions(sim, runner, onAny) {
     box.append(el('button', { class: 'btn btn-accent', onclick: () => { runner.action(a.key); if (!runner.running) { runner.running = true; pause.textContent = '⏸ Tạm dừng'; } onAny && onAny(); } }, formula(a.label)));
   }
   const speed = el('select', { class: 'speed', title: 'Tốc độ mô phỏng' });
-  for (const v of [0.25, 0.5, 1, 2, 4]) speed.append(el('option', { value: v, selected: v === 1 ? '' : undefined }, `×${v}`));
+  for (const v of [0.25, 0.5, 1, 2, 4]) speed.append(el('option', { value: v, selected: v === 1 ? '' : undefined }, formula(`×${v}`)));
   speed.addEventListener('change', () => { runner.speed = parseFloat(speed.value); });
   box.append(el('label', { class: 'speed-wrap' }, 'Tốc độ ', speed));
   return box;

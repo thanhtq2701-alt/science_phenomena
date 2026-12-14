@@ -18,6 +18,12 @@ export default {
   ],
   observe: ['Chọn "Đun nóng" và tăng nhiệt độ qua 60 °C: dung dịch trắng đục dần, thành khối.', 'Thử HNO3 đặc: kết tủa vàng; Cu(OH)2: tím.', 'Enzyme (protein) cũng bị biến tính → giải thích vì sao sốt cao nguy hiểm.'],
   exam: ['Nêu hiện tượng khi đun lòng trắng trứng/ thêm acid; giải thích.', 'Nhận biết protein bằng phản ứng màu; so sánh với peptide ngắn.'],
+  quiz: {
+    question: 'Đun nóng lòng trắng trứng, protein đông tụ thành khối trắng. Khi đó các liên kết peptide của protein thế nào?',
+    options: ['Đứt hết, tạo thành amino acid', 'Đứt khoảng một nửa', 'Không bị đứt', 'Tạo thêm liên kết mới'],
+    answer: 2,
+    explanation: 'Biến tính chỉ phá vỡ cấu trúc không gian (liên kết hydrogen, tương tác kị nước), còn chuỗi polypeptide vẫn nguyên. Muốn cắt liên kết peptide phải thủy phân.'
+  },
   params: [
     { key: 'agent', label: 'Tác nhân', type: 'select', value: 'heat', options: Object.entries(AGENTS) },
     { key: 'temp', label: 'Nhiệt độ (khi đun)', min: 20, max: 100, step: 5, value: 40, unit: '°C' },

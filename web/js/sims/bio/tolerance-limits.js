@@ -36,6 +36,12 @@ export default {
   ],
   observe: ['Kéo nhiệt độ ra ngoài khoảng 20–35 °C: cá bơi chậm (chống chịu).', 'Dưới 5,6 °C hoặc trên 42 °C: cá chết.', 'Đổi sang san hô: giới hạn rất hẹp, dễ bị tẩy trắng khi nước ấm lên.'],
   exam: ['Đọc đồ thị giới hạn sinh thái; xác định khoảng thuận lợi, chống chịu.', 'So sánh khả năng phân bố của các loài theo giới hạn sinh thái.'],
+  quiz: {
+    question: 'Cá rô phi sống tốt nhất ở khoảng 20 – 35 °C. Nước lạnh xuống 10 °C thì đàn cá thế nào?',
+    options: ['Chết ngay', 'Khỏe như bình thường', 'Còn sống nhưng hoạt động yếu'],
+    answer: 2,
+    explanation: '10 °C vẫn nằm trong giới hạn sinh thái (5,6 – 42 °C) nhưng ngoài khoảng thuận lợi, nên cá sống được mà hoạt động kém. Dưới 5,6 °C cá mới chết.'
+  },
   params: [
     { key: 'sp', label: 'Loài', type: 'select', value: 'tilapia', options: Object.entries(SPECIES).map(([k, v]) => [k, v.name]) },
     { key: 'x', label: 'Giá trị nhân tố', min: 0, max: 50, step: 0.5, value: 28, decimals: 1 }

@@ -24,6 +24,12 @@ export default {
   ],
   observe: ['Kéo mức phóng to từ 0 lên 4 để xem các bậc đóng gói.', 'Để ý đường kính tăng từ 2 nm lên 700 nm.'],
   exam: ['Trình bày các mức cấu trúc siêu hiển vi của NST; thành phần của nucleosome.', 'Chức năng của tâm động, đầu mút; ý nghĩa của sự đóng xoắn.'],
+  quiz: {
+    question: 'DNA của một nhiễm sắc thể người dài vài xentimét, nhưng nhiễm sắc thể ở kì giữa chỉ dài vài micromet. Vì sao?',
+    options: ['DNA bị cắt bớt trước khi phân bào', 'DNA quấn quanh histone và xếp gọn nhiều mức', 'Phần lớn DNA đi ra khỏi nhân', 'Các nucleotide co nhỏ lại'],
+    answer: 1,
+    explanation: 'DNA quấn quanh khối histone tạo nucleosome, rồi xếp tiếp thành sợi 30 nm, vùng xếp cuộn 300 nm và chromatid 700 nm. Nhờ vậy DNA nằm gọn trong nhân và dễ phân li.'
+  },
   params: [{ key: 'level', label: 'Mức cấu trúc', min: 0, max: 4, step: 1, value: 1 }],
   create() {
     return {

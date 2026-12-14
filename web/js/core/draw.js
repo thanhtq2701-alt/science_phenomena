@@ -10,6 +10,7 @@ export const COLORS = {
 /**
  * Marks subscripts and superscripts in plain formulas: H2SO4, Cu2+, NH4+, SO4 2−, [Cu(NH3)4]2+, (C6H10O5)n, V1.
  * `sub` and `sup` wrap the pieces, so the same rules serve HTML (ui.js) and canvas text (formula below).
+ * Numbers get a decimal comma and a real minus sign, as in Vietnamese textbooks.
  */
 export function typeset(str, sub, sup) {
   return str
@@ -18,7 +19,10 @@ export function typeset(str, sub, sup) {
     .replace(/([A-Za-z)\]]\d*) (\d[+−])(?=$|[\s,.;:)→↓])/g, (m, a, charge) => a + sup(charge))
     .replace(/([A-Za-zα-ω)\]]+)(\d+)([+−](?=$|[^\dA-Za-z(]|Na|K\+))?/g, (m, word, digits, charge) => (/^(ln|log|sin|cos|tan)$/.test(word) ? m : word + sub(digits) + (charge ? sup(charge) : '')))
     .replace(/([A-Z][a-z]?|\])([+−])(?=$|[^\dA-Za-z(]|Na|K\+)/g, (m, a, charge) => a + sup(charge))
-    .replace(/([)\]])n(?![A-Za-zÀ-ỹ0-9])/g, (m, a) => a + sub('n'));
+    .replace(/([)\]])n(?![A-Za-zÀ-ỹ0-9])/g, (m, a) => a + sub('n'))
+    .replace(/(\d)\.(?=\d)/g, '$1,')
+    .replace(/(^|[\s(=≈|])-(?=\d)/g, '$1−')
+    .replace(/(^|[^\d,])−(0(?:,0+)?)(?![\d,])/g, '$1$2');
 }
 
 const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', n: 'ₙ' };
@@ -26,7 +30,7 @@ const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶',
 const toSub = (s) => s.replace(/./g, (c) => SUB[c] ?? c);
 const toSup = (s) => s.replace(/./g, (c) => SUP[c] ?? c);
 
-/** Plain formula to Unicode (H₂SO₄, Cu²⁺, 4.1·10⁻⁷) for canvas text and other places that cannot hold HTML */
+/** Plain formula to Unicode (H₂SO₄, Cu²⁺, 4,1·10⁻⁷) for canvas text and other places that cannot hold HTML */
 export function formula(str) {
   return typeset(String(str), toSub, toSup)
     .replace(/\^(\d+)/g, (m, d) => toSup(d))

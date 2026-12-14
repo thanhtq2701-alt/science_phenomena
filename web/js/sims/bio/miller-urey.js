@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Tắt tia lửa điện: hầu như không tạo chất hữu cơ.', 'Thêm O2 vào bình: chất hữu cơ tạo ra bị oxi hóa, hiệu suất giảm mạnh.', 'Để chạy lâu: dung dịch chuyển hồng rồi nâu.'],
   exam: ['Trình bày thí nghiệm Miller – Urey, mục đích và kết luận.', 'Các giai đoạn phát sinh sự sống; điều kiện của khí quyển nguyên thủy.'],
+  quiz: {
+    question: 'Trong thí nghiệm Miller – Urey, nếu không phóng tia lửa điện thì kết quả thế nào?',
+    options: ['Vẫn tạo ra nhiều amino acid', 'Tạo ra tế bào sống', 'Hầu như không tạo ra chất hữu cơ'],
+    answer: 2,
+    explanation: 'Tia lửa điện đóng vai sét, cung cấp năng lượng để CH4, NH3, H2 và hơi nước phản ứng với nhau. Thiếu nguồn năng lượng này thì các khí gần như không phản ứng.'
+  },
   params: [
     { key: 'spark', label: 'Phóng tia lửa điện', type: 'toggle', value: true },
     { key: 'o2', label: 'Có O2 trong khí quyển', type: 'toggle', value: false },

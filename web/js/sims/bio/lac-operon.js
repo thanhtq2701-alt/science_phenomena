@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Bật/tắt lactose và quan sát protein ức chế rời/bám vào O.', 'Khi có lactose, enzyme tăng, lactose bị phân giải dần → operon tự tắt lại.', 'Thử đột biến gene R (protein ức chế mất chức năng): operon luôn mở.'],
   exam: ['Nêu cấu trúc operon Lac và vai trò từng thành phần; phân biệt gene điều hòa với operon.', 'Dự đoán hoạt động operon khi đột biến ở R, O, P.'],
+  quiz: {
+    question: 'Gene điều hòa R bị đột biến nên protein ức chế mất chức năng. Khi môi trường không có lactose, các gene Z, Y, A thế nào?',
+    options: ['Không được phiên mã', 'Vẫn được phiên mã', 'Bị mất khỏi DNA'],
+    answer: 1,
+    explanation: 'Không còn protein ức chế bám vào vùng vận hành O nên RNA polymerase luôn trượt qua được. Operon mở liên tục, kể cả khi không có lactose.'
+  },
   params: [
     { key: 'lactose', label: 'Lactose trong môi trường', min: 0, max: 100, step: 5, value: 60, unit: '%' },
     { key: 'mutR', label: 'Đột biến gene R (ức chế mất chức năng)', type: 'toggle', value: false },

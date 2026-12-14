@@ -18,6 +18,12 @@ export default {
   ],
   observe: ['Kéo về −273 °C: thang Kelvin chỉ 0 – không thể thấp hơn.', 'Ở −40 thì °C và °F trùng nhau.', 'Đổi từ 20 °C lên 30 °C: tăng 10 °C cũng là tăng 10 K.'],
   exam: ['Đổi đơn vị nhiệt độ giữa các thang; hiểu ΔT(K) = Δt(°C).', 'Ý nghĩa của độ không tuyệt đối.'],
+  quiz: {
+    question: 'Nhiệt độ phòng tăng từ 20 °C lên 30 °C. Trên thang Kelvin, nhiệt độ tăng thêm bao nhiêu?',
+    options: ['10 K', '18 K', '283 K', '303 K'],
+    answer: 0,
+    explanation: 'Mỗi độ chia của thang Celsius và thang Kelvin bằng nhau, nên tăng 10 °C cũng là tăng 10 K (từ 293 K lên 303 K). Trên thang Fahrenheit thì tăng 18 °F.'
+  },
   params: [
     { key: 't', label: 'Nhiệt độ', min: -273, max: 400, step: 1, value: 25, unit: '°C' },
     { key: 'fluid', label: 'Chất lỏng nhiệt kế', type: 'select', value: 'alcohol', options: [['alcohol', 'Rượu màu (−110 → 78 °C)'], ['hg', 'Thủy ngân (−39 → 357 °C)']] }

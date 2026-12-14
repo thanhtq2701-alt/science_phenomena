@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Chọn nước cứng vĩnh cửu rồi đun sôi: không có kết tủa, độ cứng không đổi.', 'Chọn Na2CO3: kết tủa trắng xuất hiện với mọi loại nước cứng.', 'Thử xà phòng: nước càng cứng càng ít bọt.'],
   exam: ['Phân loại nước cứng từ thành phần ion; chọn hóa chất làm mềm phù hợp.', 'Tính lượng Na2CO3 cần để làm mềm; viết PT ion thu gọn.'],
+  quiz: {
+    question: 'Nước cứng vĩnh cửu chứa CaSO4 và MgCl2. Sau khi đun sôi, độ cứng của nước thế nào?',
+    options: ['Không đổi', 'Mất hoàn toàn', 'Giảm một nửa', 'Tăng gấp đôi'],
+    answer: 0,
+    explanation: 'Đun sôi chỉ phân hủy ion HCO3− nên chỉ làm mềm được nước cứng tạm thời. Với nước cứng vĩnh cửu cần dùng Na2CO3 hoặc cột trao đổi ion.'
+  },
   params: [
     { key: 'type', label: 'Loại nước cứng', type: 'select', value: 'temp', options: [['temp', 'Tạm thời (Ca(HCO3)2)'], ['perm', 'Vĩnh cửu (CaSO4, MgCl2)'], ['total', 'Toàn phần']] },
     { key: 'method', label: 'Cách xử lí', type: 'select', value: 'boil', options: [['none', 'Chưa xử lí'], ['boil', 'Đun sôi'], ['na2co3', 'Thêm Na2CO3'], ['resin', 'Cột trao đổi ion']] },

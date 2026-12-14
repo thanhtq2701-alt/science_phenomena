@@ -34,6 +34,12 @@ export default {
   ],
   observe: ['So sánh kì giữa: nguyên phân xếp 1 hàng, giảm phân I xếp 2 hàng.', 'Kì sau I: NST kép (chữ X) đi về mỗi cực; kì sau II/nguyên phân: NST đơn.', 'Đổi số cặp NST n = 3 để thấy 8 loại giao tử có thể.'],
   exam: ['Tính số NST, chromatid, tâm động ở mỗi kì cho bộ 2n cho trước.', 'Số tế bào con, số giao tử, số loại giao tử; xác định kì phân bào qua hình.'],
+  quiz: {
+    question: 'Tế bào có 2n = 4 nhiễm sắc thể nguyên phân một lần. Mỗi tế bào con có bao nhiêu nhiễm sắc thể?',
+    options: ['1', '2', '8', '4'],
+    answer: 3,
+    explanation: 'Nhiễm sắc thể nhân đôi một lần rồi chia đều một lần, nên mỗi tế bào con có 2n = 4 nhiễm sắc thể giống tế bào mẹ. Giảm phân mới cho tế bào con có n = 2.'
+  },
   params: [
     { key: 'mode', label: 'Kiểu phân bào', type: 'select', value: 'mitosis', options: [['mitosis', 'Nguyên phân'], ['meiosis', 'Giảm phân']] },
     { key: 'n', label: 'Số cặp NST (n)', min: 1, max: 3, step: 1, value: 2 },

@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Dùng enzyme ở 37 °C nhanh hơn acid ở 37 °C; nhưng enzyme bị **biến tính** trên 60 °C nên tốc độ giảm về 0.', 'Sau khi thủy phân hơn 50%, bấm "Thử tráng bạc" để thấy kết quả dương tính.'],
   exam: ['Thủy phân m gam tinh bột với hiệu suất H% rồi lên men/tráng bạc – tính sản phẩm.', 'Giải thích vì sao saccharose không tráng bạc nhưng sản phẩm thủy phân thì có.'],
+  quiz: {
+    question: 'Thủy phân tinh bột bằng enzyme amylase của nước bọt. Tăng nhiệt độ từ 37 °C lên 80 °C thì phản ứng thế nào?',
+    options: ['Gần như dừng lại', 'Nhanh lên nhiều lần', 'Nhanh lên một chút', 'Không đổi'],
+    answer: 0,
+    explanation: 'Enzyme là protein, trên khoảng 60 °C bị biến tính và mất hoạt tính. Với xúc tác acid thì ngược lại: nhiệt độ cao làm phản ứng nhanh hơn.'
+  },
   params: [
     { key: 'sub', label: 'Chất', type: 'select', value: 'starch', options: [['starch', 'Tinh bột'], ['sac', 'Saccharose']] },
     { key: 'cat', label: 'Xúc tác', type: 'select', value: 'acid', options: [['acid', 'Acid (H2SO4 loãng)'], ['enz', 'Enzyme (amylase / sucrase)']] },

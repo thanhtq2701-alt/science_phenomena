@@ -26,6 +26,12 @@ export default {
   ],
   observe: ['Chọn từng nguyên tố để xem màu và bước sóng; so sánh vị trí trên dải quang phổ.', 'Nhìn sơ đồ mức năng lượng: bước nhảy lớn → photon năng lượng cao → λ ngắn (xanh/tím).'],
   exam: ['Nhận biết Na+, K+, Ca2+, Ba2+ bằng màu ngọn lửa.', 'Giải thích hiện tượng dựa trên cấu hình electron và mức năng lượng.'],
+  quiz: {
+    question: 'Đưa dây platinum nhúng muối sodium chloride (NaCl) vào ngọn lửa đèn khí. Ngọn lửa có màu gì?',
+    options: ['Tím', 'Đỏ', 'Vàng', 'Lục'],
+    answer: 2,
+    explanation: 'Nhiệt làm electron của Na nhảy lên mức năng lượng cao, khi trở về phát ra ánh sáng vàng có bước sóng 589 nm. Potassium (K) cho màu tím, lithium (Li) cho màu đỏ tía.'
+  },
   params: [
     { key: 'el', label: 'Nguyên tố (muối chloride)', type: 'select', value: 'Na', options: Object.entries(ELEMENTS).map(([k, v]) => [k, `${k} – ${v.name}`]) }
   ],

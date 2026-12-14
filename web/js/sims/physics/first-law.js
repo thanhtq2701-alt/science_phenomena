@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Chọn "Nén nhanh" (đoạn nhiệt): Q = 0, toàn bộ công làm tăng U, nhiệt độ tăng.', 'Chọn "Đun nóng đẳng áp": khí nhận Q, một phần thành công đẩy pit-tông, phần còn lại tăng U.', 'Chọn "Đun nóng đẳng tích": A = 0, toàn bộ Q làm tăng U.'],
   exam: ['Áp dụng ΔU = A + Q với đúng quy ước dấu; tính công của khí khi giãn đẳng áp.', 'Giải thích các hiện tượng: bơm xe nóng, khí giãn nở lạnh đi.'],
+  quiz: {
+    question: 'Nén thật nhanh khí trong xi-lanh, nhiệt không kịp truyền ra ngoài. Nhiệt độ của khí thế nào?',
+    options: ['Giảm', 'Không đổi', 'Tăng'],
+    answer: 2,
+    explanation: 'Q = 0 nên ΔU = A. Khí nhận công (A > 0) nên nội năng tăng và khí nóng lên, giống như thân bơm xe đạp nóng lên khi bơm.'
+  },
   params: [
     { key: 'proc', label: 'Quá trình', type: 'select', value: 'compress', options: [['compress', 'Nén nhanh (đoạn nhiệt, Q = 0)'], ['heatP', 'Đun nóng, pit-tông tự do (đẳng áp)'], ['heatV', 'Đun nóng, pit-tông cố định (đẳng tích)'], ['expand', 'Giãn nhanh (đoạn nhiệt)']] },
     { key: 'rate', label: 'Cường độ (công / nhiệt)', min: 0.2, max: 2, step: 0.1, value: 1, decimals: 1 }

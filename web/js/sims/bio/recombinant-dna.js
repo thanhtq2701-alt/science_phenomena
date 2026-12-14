@@ -24,6 +24,12 @@ export default {
   ],
   observe: ['Bấm "Bước tiếp theo" để đi qua 5 bước.', 'Ở bước chọn dòng: khuẩn lạc không nhận plasmid chết trên môi trường kháng sinh.'],
   exam: ['Trình bày các bước tạo DNA tái tổ hợp và vai trò của restrictase, ligase, thể truyền, gene đánh dấu.', 'Nêu thành tựu và ứng dụng công nghệ gene.'],
+  quiz: {
+    question: 'Vì sao phải cắt gene insulin và plasmid bằng cùng một loại enzyme cắt giới hạn?',
+    options: ['Để hai đoạn có đầu dính khớp nhau', 'Để gene insulin ngắn lại', 'Để plasmid nhân đôi nhanh hơn', 'Để DNA chuyển thành RNA'],
+    answer: 0,
+    explanation: 'Cùng một enzyme cắt tạo ra các đầu dính có trình tự bổ sung, nhờ đó gene insulin bắt cặp được với plasmid và ligase nối chúng lại.'
+  },
   params: [{ key: 'auto', label: 'Tự chạy các bước', type: 'toggle', value: true }],
   actions: [{ key: 'next', label: '⏭ Bước tiếp theo' }],
   create() {

@@ -22,6 +22,12 @@ export default {
   ],
   observe: ['Chuyển giữa các kiểu tương tác: bảng 16 ô giữ nguyên kiểu gene, chỉ đổi cách tô màu.', 'Gieo nhiều cây F2 để thấy tỉ lệ thực nghiệm tiến về lí thuyết.'],
   exam: ['Nhận dạng kiểu tương tác từ tỉ lệ F2 (tổng 16 tổ hợp → 2 cặp gene).', 'Xác định kiểu gene P, F1; tính xác suất kiểu hình ở đời con.'],
+  quiz: {
+    question: 'Hoa chỉ có màu đỏ khi cây có cả gene trội A và B. Cho cây AaBb tự thụ phấn, tỉ lệ hoa đỏ : hoa trắng ở đời con là bao nhiêu?',
+    options: ['1 : 1', '3 : 1', '15 : 1', '9 : 7'],
+    answer: 3,
+    explanation: 'Trong 16 tổ hợp, 9 tổ hợp có cả A và B nên hoa đỏ. 7 tổ hợp còn lại thiếu A hoặc thiếu B nên hoa trắng.'
+  },
   params: [{ key: 'mode', label: 'Kiểu tương tác', type: 'select', value: 'comp', options: Object.entries(MODES).map(([k, v]) => [k, v.name]) }],
   actions: [{ key: 'sow', label: '🌱 Gieo 160 cây F2' }],
   create() {

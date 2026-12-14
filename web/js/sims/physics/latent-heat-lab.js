@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Chỉ bắt đầu ghi khi nước đã sôi (100 °C), trước đó khối lượng hầu như không đổi.', 'Tắt "trừ phần thất thoát": L đo được lớn hơn thật.', 'Chuyển sang đo λ để thấy phễu đối chứng quan trọng thế nào.'],
   exam: ['Trình bày phương án thí nghiệm, bảng số liệu, cách tính L, λ từ đồ thị.', 'Đánh giá nguyên nhân sai số và cách khắc phục.'],
+  quiz: {
+    question: 'Bình nước đặt trên cân điện tử đang sôi và vẫn được đun đều. Số chỉ của cân thế nào?',
+    options: ['Không đổi', 'Giảm đều', 'Tăng dần', 'Lúc tăng lúc giảm'],
+    answer: 1,
+    explanation: 'Khi sôi, nhiệt lượng cấp vào dùng để hóa hơi nước: nhiệt độ giữ ở 100 °C còn khối lượng nước giảm đều. Đo lượng nước giảm đi sẽ tính được nhiệt hóa hơi riêng L.'
+  },
   params: [
     { key: 'mode', label: 'Đại lượng cần đo', type: 'select', value: 'L', options: [['L', 'Nhiệt hóa hơi riêng L của nước'], ['lambda', 'Nhiệt nóng chảy riêng λ của nước đá']] },
     { key: 'P', label: 'Công suất dây đun', min: 50, max: 300, step: 10, value: 150, unit: 'W' },

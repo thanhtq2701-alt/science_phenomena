@@ -17,6 +17,12 @@ export default {
   ],
   observe: ['Tăng ω: cả biên độ E0 và tần số đều tăng.', 'Quan sát: khi khung vuông góc B (Φ max) thì e = 0.'],
   exam: ['Viết biểu thức e(t) từ N, B, S, ω; tính E0, E, f.', 'Đồ thị Φ và e lệch pha π/2.'],
+  quiz: {
+    question: 'Cho khung dây của máy phát điện quay nhanh gấp đôi. Suất điện động cực đại E0 và tần số f thế nào?',
+    options: ['Chỉ E0 tăng gấp đôi', 'Chỉ f tăng gấp đôi', 'Cả hai không đổi', 'Cả hai tăng gấp đôi'],
+    answer: 3,
+    explanation: 'E0 = N·B·S·ω và f = ω/2π đều tỉ lệ với tốc độ quay, nên cùng tăng gấp đôi.'
+  },
   params: [
     { key: 'omega', label: 'Tốc độ góc ω', min: 1, max: 20, step: 0.5, value: 6, unit: 'rad/s', decimals: 1 },
     { key: 'N', label: 'Số vòng N', min: 1, max: 100, step: 1, value: 20 },

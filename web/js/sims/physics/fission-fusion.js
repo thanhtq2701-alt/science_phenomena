@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Tăng "thanh điều khiển" để k giảm xuống dưới 1: dây chuyền tắt.', 'Giảm mật độ U-235 (nhiên liệu nghèo): neutron thoát ra ngoài, k < 1.', 'Ở nhiệt hạch, giảm nhiệt độ dưới 50 triệu K: hạt nhân không đủ năng lượng để vượt rào Coulomb.'],
   exam: ['Viết và cân bằng phương trình phân hạch, nhiệt hạch; tính năng lượng tỏa ra theo độ hụt khối.', 'Điều kiện xảy ra phản ứng dây chuyền; vai trò của thanh điều khiển và chất làm chậm.'],
+  quiz: {
+    question: 'Trong lò phản ứng, đẩy thanh điều khiển vào sâu hơn thì phản ứng dây chuyền thế nào?',
+    options: ['Yếu đi', 'Mạnh lên', 'Không đổi', 'Chuyển thành nhiệt hạch'],
+    answer: 0,
+    explanation: 'Thanh điều khiển (chứa cadmium hoặc boron) hấp thụ bớt neutron nên hệ số nhân neutron k giảm. Khi k < 1, phản ứng dây chuyền tắt dần.'
+  },
   params: [
     { key: 'mode', label: 'Phản ứng', type: 'select', value: 'fission', options: [['fission', 'Phân hạch U-235 (dây chuyền)'], ['fusion', 'Nhiệt hạch D + T']] },
     { key: 'density', label: 'Mật độ U-235 (độ giàu)', min: 10, max: 100, step: 5, value: 60, unit: '%' },

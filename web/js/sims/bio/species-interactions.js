@@ -24,6 +24,12 @@ export default {
   ],
   observe: ['Chọn "Cạnh tranh" và "Nuôi chung": loài 2 giảm dần về 0.', 'Chuyển "Nuôi riêng": cả hai loài đều đạt sức chứa K.', 'Cộng sinh: nuôi chung cả hai đều vượt mức khi nuôi riêng.'],
   exam: ['Phân biệt các mối quan hệ theo dấu (+, −, 0) và cho ví dụ.', 'Đọc đồ thị thí nghiệm Gause, giải thích nguyên lí loại trừ cạnh tranh.'],
+  quiz: {
+    question: 'Nuôi chung hai loài trùng cỏ cùng ăn một loại vi khuẩn (thí nghiệm của Gause). Sau một thời gian, kết quả thế nào?',
+    options: ['Hai loài cùng tăng mạnh', 'Hai loài cân bằng, số lượng như nhau', 'Cả hai loài cùng chết hết', 'Một loài còn lại, loài kia bị loại'],
+    answer: 3,
+    explanation: 'Hai loài có ổ sinh thái trùng nhau không thể cùng tồn tại lâu dài. Loài cạnh tranh tốt hơn (P. aurelia) giành được nguồn sống, loài kia (P. caudatum) giảm dần về 0.'
+  },
   params: [
     { key: 'rel', label: 'Mối quan hệ', type: 'select', value: 'competition', options: Object.entries(REL).map(([k, v]) => [k, v.name]) },
     { key: 'together', label: 'Nuôi chung hai loài', type: 'toggle', value: true }

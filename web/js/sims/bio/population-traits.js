@@ -22,6 +22,12 @@ export default {
   ],
   observe: ['Đổi kiểu phân bố và đếm số cá thể trong ô quan sát ở vị trí khác nhau: phân bố nhóm cho số đếm dao động lớn nhất.', 'So sánh ba dạng tháp tuổi.'],
   exam: ['Nêu ý nghĩa sinh thái của các kiểu phân bố; tính mật độ.', 'Đọc tháp tuổi và dự đoán xu hướng biến động kích thước quần thể.'],
+  quiz: {
+    question: 'Trong tự nhiên, các cá thể của một quần thể thường phân bố theo kiểu nào nhất?',
+    options: ['Đồng đều', 'Theo nhóm', 'Ngẫu nhiên'],
+    answer: 1,
+    explanation: 'Nguồn sống trong tự nhiên thường phân bố không đều, và các cá thể sống gần nhau thì hỗ trợ được nhau, ví dụ đàn trâu rừng hay bụi tre.'
+  },
   params: [
     { key: 'dist', label: 'Kiểu phân bố', type: 'select', value: 'clumped', options: [['clumped', 'Theo nhóm'], ['uniform', 'Đồng đều'], ['random', 'Ngẫu nhiên']] },
     { key: 'N', label: 'Số cá thể', min: 20, max: 200, step: 10, value: 100 },

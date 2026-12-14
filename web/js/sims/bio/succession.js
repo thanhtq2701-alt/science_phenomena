@@ -19,6 +19,12 @@ export default {
   ],
   observe: ['So sánh thời gian đạt rừng ổn định: nguyên sinh lâu hơn nhiều.', 'Bấm "Cháy rừng" khi đã thành rừng: quần xã quay về giai đoạn đầu của diễn thế thứ sinh.'],
   exam: ['Phân biệt diễn thế nguyên sinh và thứ sinh (khởi đầu, kết quả, ví dụ).', 'Nêu xu hướng biến đổi các chỉ số của quần xã trong diễn thế.'],
+  quiz: {
+    question: 'Một bãi đá trần do núi lửa tạo ra và một khu rừng vừa bị cháy nhưng còn đất. Nơi nào trở thành rừng ổn định nhanh hơn?',
+    options: ['Bãi đá trần', 'Khu rừng vừa bị cháy', 'Hai nơi như nhau'],
+    answer: 1,
+    explanation: 'Nơi bị cháy còn đất, hạt và mầm sống nên diễn thế thứ sinh nhanh hơn. Trên đá trần, địa y và rêu phải tạo đất từ đầu: đó là diễn thế nguyên sinh.'
+  },
   params: [
     { key: 'type', label: 'Loại diễn thế', type: 'select', value: 'primary', options: [['primary', 'Nguyên sinh (đá trần)'], ['secondary', 'Thứ sinh (đất bỏ hoang)']] },
     { key: 'speed', label: 'Năm / giây', min: 1, max: 30, step: 1, value: 10 }

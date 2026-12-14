@@ -16,6 +16,12 @@ export default {
   ],
   observe: ['Kéo khoảng cách gene về 0: không có giao tử hoán vị (liên kết hoàn toàn).', 'Tăng khoảng cách tới 50 cM: 4 loại giao tử bằng nhau như phân li độc lập.', 'Bấm "Giảm phân" nhiều lần để thống kê giao tử.'],
   exam: ['Tính tần số hoán vị từ kết quả lai phân tích; viết tỉ lệ giao tử của AB/ab với f cho trước.', 'Xác định khoảng cách gene và trật tự gene trên NST.'],
+  quiz: {
+    question: 'Hai gene trên cùng nhiễm sắc thể cách nhau 20 cM. Cơ thể có kiểu gene AB/ab tạo giao tử Ab với tỉ lệ khoảng bao nhiêu?',
+    options: ['10%', '20%', '25%', '40%'],
+    answer: 0,
+    explanation: 'Tần số hoán vị f = 20% là tổng của hai loại giao tử hoán vị Ab và aB, nên mỗi loại chiếm 10%. Hai loại giao tử liên kết AB và ab chiếm 40% mỗi loại.'
+  },
   params: [
     { key: 'dist', label: 'Khoảng cách giữa 2 gene', min: 0, max: 50, step: 1, value: 20, unit: 'cM' },
     { key: 'phase', label: 'Kiểu gene cá thể', type: 'select', value: 'cis', options: [['cis', 'AB/ab (dị hợp đều)'], ['trans', 'Ab/aB (dị hợp chéo)']] }

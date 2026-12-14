@@ -34,6 +34,12 @@ export default {
   ],
   observe: ['Đoán kiểu di truyền từ hình rồi bật "hiện kiểu gene" để kiểm tra.', 'Chú ý cặp vợ chồng 7 × 8 và xác suất con của họ.'],
   exam: ['Xác định quy luật di truyền và kiểu gene từ phả hệ; tính xác suất con bị bệnh/ không bệnh, theo giới.'],
+  quiz: {
+    question: 'Bố mẹ đều bình thường nhưng sinh một con gái bị bệnh. Gene gây bệnh là gene gì và nằm ở đâu?',
+    options: ['Trội, trên nhiễm sắc thể thường', 'Lặn, trên nhiễm sắc thể thường', 'Lặn, trên nhiễm sắc thể X', 'Trội, trên nhiễm sắc thể X'],
+    answer: 1,
+    explanation: 'Bố mẹ bình thường sinh con bệnh nên gene bệnh là gene lặn. Nếu gene nằm trên X, con gái bệnh phải nhận một gene bệnh từ bố và bố cũng phải bệnh, nên gene nằm trên nhiễm sắc thể thường.'
+  },
   params: [
     { key: 'mode', label: 'Bệnh / kiểu di truyền', type: 'select', value: 'ar', options: Object.entries(MODES).map(([k, v]) => [k, v.name]) },
     { key: 'show', label: 'Hiện kiểu gene', type: 'toggle', value: false }

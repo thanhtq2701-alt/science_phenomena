@@ -15,6 +15,12 @@ export default {
   ],
   observe: ['Đảo vai trò bố mẹ: đời con luôn theo cây mẹ.', 'Phóng to giao tử: trứng có nhiều lục lạp, hạt phấn chỉ có nhân.'],
   exam: ['Phân biệt di truyền ngoài nhân với di truyền liên kết giới tính và gene trong nhân qua phép lai thuận nghịch.'],
+  quiz: {
+    question: 'Lấy hạt phấn của cây lá đốm thụ phấn cho cây mẹ lá xanh, biết màu lá do gene trong lục lạp quy định. Lá của đời con thế nào?',
+    options: ['Đều đốm như cây bố', 'Đều xanh như cây mẹ', '3 xanh : 1 đốm', '1 xanh : 1 đốm'],
+    answer: 1,
+    explanation: 'Lục lạp của hợp tử hầu như chỉ lấy từ tế bào trứng nên đời con giống mẹ. Đổi vai trò bố mẹ thì kết quả khác: đó là dấu hiệu gene nằm ngoài nhân.'
+  },
   params: [
     { key: 'mom', label: 'Cây mẹ (♀)', type: 'select', value: 'green', options: [['green', 'Lá xanh'], ['var', 'Lá đốm'], ['white', 'Lá trắng']] },
     { key: 'dad', label: 'Cây bố (♂)', type: 'select', value: 'var', options: [['green', 'Lá xanh'], ['var', 'Lá đốm'], ['white', 'Lá trắng']] }
