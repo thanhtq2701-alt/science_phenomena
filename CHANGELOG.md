@@ -2,6 +2,10 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+## 15/12/2026
+
+- Trang đổi tên thành Science Lab. Địa chỉ trang và các link đã chia sẻ vẫn dùng được như cũ.
+
 ## 14/12/2026
 
 - Câu hỏi "Dự đoán trước" giờ có ở cả 81 bài. Ai muốn xem ngay thì bấm "Bỏ qua, xem luôn".

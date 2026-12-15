@@ -1,4 +1,4 @@
-# Science Phenomena 12 – Tổng quan dự án
+# Science Lab – Tổng quan dự án
 
 ## Mục tiêu
 Phòng thí nghiệm ảo cho học sinh lớp 12 (Chương trình GDPT 2018), ba môn Hóa – Lí – Sinh, chạy hoàn toàn trên trình duyệt, không cần cài đặt. Mỗi bài: hình động trên Canvas + thanh trượt điều kiện + số liệu tức thời + phần lí thuyết, gợi ý quan sát, liên hệ bài thi.
@@ -83,8 +83,21 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 - Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README), thêm Upstash nếu cần lưu lâu dài.
 - Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định.
 - Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa, số liệu bị ẩn và mô phỏng đứng chờ cho tới khi học sinh trả lời hoặc bấm "Bỏ qua, xem luôn", rồi chạy từ đầu. Cả 81 bài đều có, test báo lỗi nếu bài mới thiếu.
-- Biển hiệu Thanh's City ở chân trang: trang này thuộc công trình Trường học (https://thanhcity.onrender.com/#truong-hoc). Danh sách các sản phẩm khác nằm ở hằng số `CITY` trong `web/js/app.js`, chỉ sửa ở đó.
 - Đã kiểm tra trên máy tính (Chrome) và điện thoại.
+
+## Thanh's City
+
+- Science Lab là công trình **Trường học** (mã `truong-hoc`) của Thanh's City: https://thanhcity.onrender.com/#truong-hoc. Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, cơ sở dữ liệu hay theo dõi người dùng. Tên trang là Science Lab; địa chỉ, tên repo và tên service trên Render giữ như cũ.
+- Biển hiệu ở chân trang (`buildCitySign()` trong `web/js/app.js`): logo thành phố, dòng "Một công trình của Thanh's City · Trường học" và link tới các sản phẩm khác. Danh sách nằm ở một hằng số duy nhất `CITY` trong cùng file, chỉ sửa ở đó; sau này thay bằng danh sách chung của thành phố. Chỉ là link mở tab mới: không cookie, không lưu gì, không gọi mạng thêm.
+- Link hẹn trước cho bảng thời tiết của thành phố: `CITY_LINKS` trong `tests/science.test.js`. Thành phố chưa dùng các link này, nhưng muốn đổi id hay tham số của các bài đó thì báo trước.
+- `CHANGELOG.md` là nguồn cho bản tin tuần của thành phố. Mỗi PR có thay đổi người xem thấy được thì thêm một dòng: mỗi dòng một thay đổi, viết cho người xem, đủ gọn để chép sang bản tin. Ngày là ngày lên `main`. Chỉ ghi điều đã merge; không phóng đại, không ghi số người dùng hay hiệu quả chưa đo.
+- Đổi tên, địa chỉ, phạm vi (ví dụ thêm lớp 10–11) hay câu giới thiệu trên thành phố ("Mô phỏng Hóa, Lí, Sinh lớp 12"): báo chủ thành phố để hai bên đổi cùng lúc, không tự đổi một phía.
+
+### Hướng phát triển
+
+- Đang chạy, chưa xếp việc lớn: chỉ sửa lỗi, sửa nội dung sai so với SGK và làm việc được nhờ. Có lúc tạm dừng theo lịch của Thanh.
+- Không tách `core/` thành bộ máy mô phỏng dùng chung khi chưa có sản phẩm thứ hai thật sự cần.
+- Mở rộng sang lớp 10–11 (mục dưới), nếu làm, thì làm ngay trong Science Lab, không tách thành sản phẩm khác, và báo thành phố sửa câu giới thiệu. Chưa xếp lịch.
 
 ## Việc có thể làm tiếp
 

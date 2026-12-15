@@ -24,7 +24,7 @@ test('server phục vụ trang chủ, dữ liệu, API', async () => {
     const base = `http://127.0.0.1:${port}`;
     const home = await fetch(base + '/');
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /Khoa học 12/);
+    assert.match(await home.text(), /Science Lab/);
     const cur = await fetch(base + '/data/curriculum.json');
     assert.equal(cur.status, 200);
     const j = await cur.json();
