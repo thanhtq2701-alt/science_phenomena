@@ -1,4 +1,4 @@
-# 🔬 Science Phenomena 12 – Phòng thí nghiệm ảo Hóa · Lí · Sinh
+# 🔬 Science Lab – Phòng thí nghiệm ảo Hóa · Lí · Sinh lớp 12
 
 [![CI](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml)
 ![Mô phỏng](https://img.shields.io/badge/m%C3%B4%20ph%E1%BB%8Fng-81-4ade80)

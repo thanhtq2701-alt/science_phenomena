@@ -205,8 +205,8 @@ test('Lí: phân hạch – neutron đầu tiên gây được phản ứng ngay
   assert.ok(run('physics-fission-fusion', { density: 100, control: 0 }, { seconds: 3 }).m['Số phản ứng'] > 0);
 });
 
-// Links promised to the weather board of Thanh's City. Renaming one of these ids or params breaks the city's links:
-// keep them, or tell the owner so both sides change together.
+// Links reserved in advance for the weather board of Thanh's City. The city does not use them yet, but once it does,
+// renaming one of these ids or params would break its links: keep them, or tell the owner so both sides change together.
 const CITY_LINKS = {
   'physics-temperature-scales?t=31': (m) => m.Kelvin === '304.15 K',
   'physics-em-wave?logf=15': (m) => m['Vùng'] === 'Tử ngoại',
@@ -219,7 +219,7 @@ const CITY_LINKS = {
   'physics-kinetic-model?temp=510': (m) => m['Thể hiện tại'] === 'khí'
 };
 
-test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái, link thành phố đang dùng vẫn mở được', () => {
+test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái, link hẹn trước cho thành phố vẫn mở được', () => {
   for (const [link, expected] of Object.entries(CITY_LINKS)) {
     const [id, query] = link.split('?');
     const preset = {};
