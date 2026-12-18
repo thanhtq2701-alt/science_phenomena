@@ -34,7 +34,7 @@ export default {
   theory: [
     'Ester được điều chế bằng phản ứng giữa carboxylic acid và alcohol. Phản ứng **thuận nghịch** và **chậm**, nên cần **H2SO4 đặc** (xúc tác + hút nước) và **đun nóng**.',
     'Hằng số cân bằng K ≈ 4 nên với tỉ lệ 1 : 1, hiệu suất tối đa chỉ ≈ 67%. Muốn tăng hiệu suất: dùng **dư alcohol hoặc acid**, hoặc **chưng cất lấy ester** ra khỏi hỗn hợp.',
-    'Ester nhẹ hơn nước, ít tan, nên **nổi thành lớp trên** khi đổ vào nước muối bão hòa; có mùi thơm đặc trưng (ethyl acetate: mùi dứa chín).'
+    'Ester nhẹ hơn nước, ít tan, nên **nổi thành lớp trên** khi đổ vào nước muối bão hòa; nhiều ester có mùi thơm của hoa quả (isoamyl acetate mùi chuối chín, ethyl butyrate mùi dứa).'
   ],
   observe: [
     'Tắt xúc tác: phản ứng gần như không xảy ra ở 20 °C.',

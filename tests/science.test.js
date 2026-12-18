@@ -42,6 +42,8 @@ test('Hóa: dãy điện hóa – Fe đẩy Cu, Cu không đẩy Fe', () => {
   assert.equal(run('chem-activity-series', { metal: 'Fe', sol: 'Cu2+' }).m['Phản ứng'], 'có');
   assert.equal(run('chem-activity-series', { metal: 'Cu', sol: 'Fe2+' }).m['Phản ứng'], 'không');
   assert.equal(run('chem-activity-series', { metal: 'Cu', sol: 'H+ (HCl)' }).m['Phản ứng'], 'không');
+  // Pb đứng trước H nhưng PbCl2 ít tan phủ kín thanh Pb nên gần như không tan trong HCl loãng
+  assert.equal(run('chem-activity-series', { metal: 'Pb', sol: 'H+ (HCl)' }, { seconds: 3 }).m['Phản ứng'], 'gần như không (PbCl2 ít tan)');
 });
 
 test('Hóa: chuẩn độ KMnO4 – 10 mL Fe2+ 0,1 M cần 10 mL KMnO4 0,02 M', () => {
@@ -85,9 +87,14 @@ test('Lí: bán rã – sau 1 chu kì còn ≈ 1/2 (thống kê 2000 hạt)', ()
 });
 
 test('Lí: năng lượng liên kết riêng Fe-56 ≈ 8,8 MeV, U-238 ≈ 7,6 MeV', () => {
-  near(num(run('physics-nucleus', { Z: 26, N: 30 }).m['Năng lượng liên kết riêng']), 8.79, 0.15, 'Fe-56');
+  near(num(run('physics-nucleus', { Z: 26, N: 30 }).m['Năng lượng liên kết riêng']), 8.79, 0.01, 'Fe-56');
   near(num(run('physics-nucleus', { Z: 2, N: 2 }).m['Năng lượng liên kết riêng']), 7.07, 0.05, 'He-4');
-  near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['Năng lượng liên kết riêng']), 7.57, 0.15, 'U-238');
+  near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['Năng lượng liên kết riêng']), 7.57, 0.01, 'U-238');
+});
+
+test('Lí: thang sóng – 2,4 GHz (Wi-Fi, lò vi sóng) thuộc vi sóng 1 mm – 1 m, 100 MHz là sóng vô tuyến', () => {
+  assert.equal(run('physics-em-wave', { logf: 9.38 }).m['Vùng'], 'Vi sóng');
+  assert.equal(run('physics-em-wave', { logf: 8 }).m['Vùng'], 'Sóng vô tuyến');
 });
 
 test('Lí: định luật I – ΔU = A + Q trong mọi quá trình', () => {
@@ -141,6 +148,23 @@ test('Sinh: chu trình carbon cân bằng khi không có tác động của con 
   near(num(m['CO₂ khí quyển']), 399, 3, 'ppm ổn định');
   const burn = run('bio-carbon-cycle', { fossil: 8, forest: 100 }, { seconds: 20 }).m;
   assert.ok(num(burn['CO₂ khí quyển']) > 420, 'đốt nhiên liệu làm CO2 tăng');
+  // Mốc ban đầu khớp số đo: 399,4 ppm năm 2015 (NOAA), ấm hơn trước 1850 khoảng 1 °C (WMO)
+  const start = run('bio-carbon-cycle').m;
+  assert.equal(start['Năm'], 2015);
+  near(num(start['Nhiệt độ tăng']), 1.02, 0.01, 'ấm lên năm 2015');
+});
+
+test('Sinh: kì trung gian – NST đơn trước khi nhân đôi, NST kép sau khi nhân đôi', () => {
+  for (const mode of ['mitosis', 'meiosis']) {
+    const early = run('bio-mitosis-meiosis', { mode, n: 2 }).m;
+    assert.equal(early['Kì'], 'Kì trung gian');
+    assert.equal(early['Bộ NST'], '2n đơn');
+    assert.equal(early['Chromatid / tế bào'], 0);
+    const late = run('bio-mitosis-meiosis', { mode, n: 2 }, { seconds: 2 }).m;
+    assert.equal(late['Kì'], 'Kì trung gian');
+    assert.equal(late['Bộ NST'], '2n kép');
+    assert.equal(late['Chromatid / tế bào'], 8);
+  }
 });
 
 test('Sinh: tăng trưởng logistic tiến về K', () => {

@@ -9,7 +9,7 @@ export default {
   chapter: 'ideal-gas',
   title: 'Áp suất chất khí từ va chạm phân tử – phương trình trạng thái',
   summary: 'Đếm va chạm của phân tử lên thành bình để thấy áp suất tăng khi tăng số phân tử, tăng nhiệt độ hoặc giảm thể tích. Kiểm chứng pV = nRT.',
-  equation: ['p = (1/3)·n·m·v̄²  (n = mật độ phân tử)', 'p·V = n·R·T  (phương trình Clapeyron)', 'W̄đ = (3/2)·k·T'],
+  equation: ['p = (1/3)·μ·m·⟨v²⟩  (μ: mật độ phân tử, ⟨v²⟩: trung bình bình phương tốc độ)', 'p·V = n·R·T  (n: số mol; phương trình Clapeyron)', 'W̄đ = (3/2)·k·T'],
   keywords: ['áp suất', 'va chạm', 'phương trình trạng thái', 'Clapeyron', 'khí lí tưởng', 'mật độ phân tử'],
   theory: [
     'Áp suất chất khí là **kết quả của vô số va chạm** của phân tử lên thành bình. Mỗi va chạm truyền một xung lực; áp suất tỉ lệ với **số va chạm mỗi giây trên một đơn vị diện tích** và **động lượng mỗi va chạm**.',

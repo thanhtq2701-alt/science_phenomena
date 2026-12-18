@@ -13,6 +13,8 @@ function ionicEquation(metal, ion) {
   const n = (k) => (k > 1 ? k : '');
   return `${n(a)}${metal} + ${n(b)}${ionOf(ion)} → ${n(a)}${ionOf(metal)} + ${ion === 'H' ? `${n(b / 2)}H2↑` : `${n(b)}${ion}`}`;
 }
+/** Pb in dilute HCl: E° says it reacts, but poorly soluble PbCl2 coats the rod and stops the reaction almost at once */
+const blocked = (metal, ion) => metal === 'Pb' && ion === 'H';
 const METAL = { Mg: '#cbd5e1', Al: '#cbd5e1', Zn: '#94a3b8', Fe: '#78716c', Cu: '#d97706', Ag: '#e5e7eb', Ni: '#a8a29e', Pb: '#57534e', Sn: '#d6d3d1' };
 const SOL = { 'Mg2+': ['Mg', '#e2e8f0'], 'Zn2+': ['Zn', '#e2e8f0'], 'Fe2+': ['Fe', '#bbf7d0'], 'Cu2+': ['Cu', '#60a5fa'], 'Ag+': ['Ag', '#e2e8f0'], 'H+ (HCl)': ['H', '#e2e8f0'], 'Pb2+': ['Pb', '#e2e8f0'] };
 
@@ -26,7 +28,7 @@ export default {
   keywords: ['dãy điện hóa', 'quy tắc alpha', 'tính khử', 'thế điện cực', 'kim loại đẩy muối'],
   theory: [
     'Trong dãy điện hóa, **từ trái sang phải tính khử của kim loại giảm**, tính oxi hóa của ion tăng. Kim loại đứng **trước** đẩy được kim loại đứng **sau** ra khỏi dung dịch muối (quy tắc α): chất khử mạnh + chất oxi hóa mạnh → chất khử yếu + chất oxi hóa yếu.',
-    'Kim loại đứng **trước H** phản ứng với acid HCl/H2SO4 loãng giải phóng H2. Kim loại kiềm (K, Na) phản ứng với **nước** trong dung dịch trước nên không đẩy được kim loại khỏi muối.',
+    'Kim loại đứng **trước H** phản ứng với acid HCl/H2SO4 loãng giải phóng H2 (riêng Pb gần như không tan vì PbCl2, PbSO4 ít tan phủ kín bề mặt). Kim loại kiềm (K, Na) phản ứng với **nước** trong dung dịch trước nên không đẩy được kim loại khỏi muối.',
     'Hiện tượng quan sát: thanh kim loại mòn, **lớp kim loại mới bám** (Cu đỏ, Ag trắng xám), **màu dung dịch đổi** (Cu2+ xanh nhạt dần; Fe2+ xanh lục nhạt xuất hiện).'
   ],
   observe: ['Thử Cu vào FeSO4: không hiện tượng – vì Cu đứng sau Fe.', 'Zn vào HCl: bọt khí H2; Cu vào HCl: không.', 'Ag+ phản ứng với mọi kim loại khác trong danh sách.'],
@@ -48,7 +50,7 @@ export default {
       update(dt, p) {
         const [ion] = SOL[p.sol];
         const dE = E0[ion] - E0[p.metal];
-        if (dE > 0) {
+        if (dE > 0 && !blocked(p.metal, ion)) {
           st.prog = clamp(st.prog + dt * 0.06 * Math.min(3, dE * 2), 0, 1);
           if (ion === 'H' && Math.random() < 0.8) st.bub.spawn(190, 250, 1);
         }
@@ -57,7 +59,7 @@ export default {
       draw(g, w, h, p, t) {
         const [ion, solColor] = SOL[p.sol];
         const dE = E0[ion] - E0[p.metal];
-        const reacts = dE > 0;
+        const reacts = dE > 0 && !blocked(p.metal, ion);
         // cốc
         const bx = 60, by = 100, bw = 240, bh = 230;
         const newIonColor = p.metal === 'Cu' ? '#60a5fa' : p.metal === 'Fe' ? '#bbf7d0' : '#e2e8f0';
@@ -78,7 +80,7 @@ export default {
         label(g, reacts ? (ion === 'H' ? 'có bọt khí H2' : 'CÓ phản ứng') : 'KHÔNG phản ứng', mx, by - 50, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
         if (reacts) {
           text(g, ionicEquation(p.metal, ion), mx, by + bh + 46, { size: 13, align: 'center', weight: '700' });
-        } else text(g, p.metal === ion ? `${ionOf(ion)} và ${p.metal} thuộc cùng một cặp oxi hóa – khử` : `${p.metal} đứng sau ${ion} trong dãy điện hóa → không đẩy được`, mx, by + bh + 46, { size: 11.5, align: 'center', color: COLORS.muted });
+        } else text(g, blocked(p.metal, ion) ? 'PbCl2 ít tan phủ kín thanh Pb → phản ứng dừng ngay' : p.metal === ion ? `${ionOf(ion)} và ${p.metal} thuộc cùng một cặp oxi hóa – khử` : `${p.metal} đứng sau ${ion} trong dãy điện hóa → không đẩy được`, mx, by + bh + 46, { size: 11.5, align: 'center', color: COLORS.muted });
 
         // Dãy điện hóa
         const sx = Math.max(360, bx + bw + 60), sy = 120, sw = w - sx - 30;
@@ -102,10 +104,10 @@ export default {
           text(g, 'Quy tắc α', sx, qy, { size: 13, weight: '700' });
           text(g, `${ionOf(p.metal)} / ${p.metal}          ${ionOf(ion)} / ${ion === 'H' ? 'H2' : ion}`, sx, qy + 26, { size: 13 });
           text(g, 'chất oxi hóa mạnh + chất khử mạnh → chất oxi hóa yếu + chất khử yếu', sx, qy + 50, { size: 11, color: COLORS.muted });
-          text(g, `ΔE° = E°(${ion}) − E°(${p.metal}) = ${dE.toFixed(2)} V ${reacts ? '> 0 ⇒ xảy ra' : '≤ 0 ⇒ không xảy ra'}`, sx, qy + 74, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
+          text(g, `ΔE° = E°(${ion}) − E°(${p.metal}) = ${dE.toFixed(2)} V ${reacts ? '> 0 ⇒ xảy ra' : dE > 0 ? '> 0 nhưng bị lớp PbCl2 chặn lại' : '≤ 0 ⇒ không xảy ra'}`, sx, qy + 74, { size: 12, color: reacts ? '#4ade80' : '#f87171' });
         }
       },
-      metrics(p) { const [ion] = SOL[p.sol]; const dE = E0[ion] - E0[p.metal]; return [['ΔE°', `${dE.toFixed(2)} V`], ['Phản ứng', dE > 0 ? 'có' : 'không'], ['Phương trình', dE > 0 ? ionicEquation(p.metal, ion) : '—'], ['Tiến độ', `${Math.round(st.prog * 100)} %`]]; }
+      metrics(p) { const [ion] = SOL[p.sol]; const dE = E0[ion] - E0[p.metal]; const reacts = dE > 0 && !blocked(p.metal, ion); return [['ΔE°', `${dE.toFixed(2)} V`], ['Phản ứng', reacts ? 'có' : dE > 0 ? 'gần như không (PbCl2 ít tan)' : 'không'], ['Phương trình', reacts ? ionicEquation(p.metal, ion) : '—'], ['Tiến độ', `${Math.round(st.prog * 100)} %`]]; }
     };
   }
 };

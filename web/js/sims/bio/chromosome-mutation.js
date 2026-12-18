@@ -23,7 +23,7 @@ export default {
   equation: ['Cấu trúc: mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn', 'Số lượng: lệch bội (2n ± 1, 2n ± 2…), đa bội (3n, 4n…)', 'Cơ chế lệch bội: giao tử (n + 1) × (n) → 2n + 1 ;  đa bội: giao tử 2n × n → 3n'],
   keywords: ['đột biến NST', 'mất đoạn', 'lặp đoạn', 'đảo đoạn', 'chuyển đoạn', 'lệch bội', 'đa bội', 'thể ba', 'Down', 'Turner', 'Klinefelter'],
   theory: [
-    '**Đột biến cấu trúc NST** là biến đổi trong cấu trúc một NST, làm thay đổi số lượng/trật tự gene trên NST: **mất đoạn** (thường có hại), **lặp đoạn** (tăng số bản sao gene), **đảo đoạn** (đổi trật tự), **chuyển đoạn** (trao đổi đoạn giữa các NST không tương đồng).',
+    '**Đột biến cấu trúc NST** là biến đổi trong cấu trúc một NST, làm thay đổi số lượng/trật tự gene trên NST: **mất đoạn** (thường có hại), **lặp đoạn** (tăng số bản sao gene), **đảo đoạn** (đổi trật tự), **chuyển đoạn** (một đoạn chuyển sang vị trí khác trên cùng NST, hoặc trao đổi đoạn giữa các NST không tương đồng).',
     '**Đột biến số lượng NST**: **lệch bội** – thay đổi số lượng ở một hoặc vài cặp (thể một 2n−1, thể ba 2n+1…), do một cặp NST không phân li trong giảm phân tạo giao tử n+1 và n−1. **Đa bội** – tăng số nguyên lần bộ đơn bội (3n, 4n…), do toàn bộ NST không phân li (tác nhân: colchicine).',
     'Thể đa bội lẻ (3n) thường **bất thụ** vì NST không bắt cặp được khi giảm phân → tạo quả không hạt. Thể đa bội chẵn (4n) hữu thụ, cơ quan to, năng suất cao, phổ biến ở thực vật.'
   ],

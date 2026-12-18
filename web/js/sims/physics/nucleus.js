@@ -3,8 +3,8 @@ import { clamp, TAU } from '../../core/engine.js';
 
 const SYM = ['n', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu', 'Hf', 'Ta', 'W', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Pu'];
 
-/** Measured binding energies (MeV) of light nuclei, keyed "Z-A": the formula below only works well for heavier ones */
-const MEASURED = { '1-2': 2.22, '1-3': 8.48, '2-3': 7.72, '2-4': 28.30, '3-6': 31.99, '3-7': 39.24, '4-9': 58.16, '5-10': 64.75, '5-11': 76.20, '6-12': 92.16, '6-13': 97.11, '6-14': 105.28, '7-14': 104.66, '8-16': 127.62 };
+/** Measured binding energies (MeV), keyed "Z-A": light nuclei, where the formula below fails, and the heavy ones used in exercises */
+const MEASURED = { '1-2': 2.22, '1-3': 8.48, '2-3': 7.72, '2-4': 28.30, '3-6': 31.99, '3-7': 39.24, '4-9': 58.16, '5-10': 64.75, '5-11': 76.20, '6-12': 92.16, '6-13': 97.11, '6-14': 105.28, '7-14': 104.66, '8-16': 127.62, '26-56': 492.26, '28-62': 545.26, '92-235': 1783.87, '92-238': 1801.69 };
 /** Công thức bán thực nghiệm Weizsäcker (MeV) */
 function bindingEnergy(Z, A) {
   const N = A - Z;
@@ -21,8 +21,8 @@ export default {
   subject: 'physics',
   chapter: 'nuclear',
   title: 'Cấu tạo hạt nhân và năng lượng liên kết',
-  summary: 'Ghép proton, neutron thành hạt nhân; xem kí hiệu, độ hụt khối, năng lượng liên kết riêng và vị trí trên đồ thị Fe-56 bền nhất.',
-  equation: ['Kí hiệu: ᴬ_{Z}X,  A = Z + N', 'Δm = Z·m_{p} + N·m_{n} − m_{hạt nhân}', 'E_{lk} = Δm·c²  ;  E_{lk} riêng = E_{lk} / A  (lớn nhất ≈ 8,8 MeV ở Fe-56)'],
+  summary: 'Ghép proton, neutron thành hạt nhân; xem kí hiệu, độ hụt khối, năng lượng liên kết riêng và vị trí trên đồ thị, nơi các hạt nhân vùng Fe, Ni bền nhất.',
+  equation: ['Kí hiệu: ᴬ_{Z}X,  A = Z + N', 'Δm = Z·m_{p} + N·m_{n} − m_{hạt nhân}', 'E_{lk} = Δm·c²  ;  E_{lk} riêng = E_{lk} / A  (lớn nhất ≈ 8,8 MeV, ở vùng Fe, Ni)'],
   keywords: ['hạt nhân', 'proton', 'neutron', 'nucleon', 'độ hụt khối', 'năng lượng liên kết riêng', 'đồng vị', 'bán kính hạt nhân'],
   theory: [
     'Hạt nhân gồm **Z proton** (điện tích +e) và **N neutron** (trung hòa), tổng **A = Z + N nucleon**. Các hạt nhân cùng Z khác N là **đồng vị**. Bán kính hạt nhân R ≈ 1,2·A^(1/3) fm.',

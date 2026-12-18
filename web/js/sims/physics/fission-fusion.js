@@ -12,7 +12,7 @@ export default {
   theory: [
     '**Phân hạch**: hạt nhân nặng (U-235, Pu-239) hấp thụ neutron chậm rồi vỡ thành hai hạt nhân trung bình + 2–3 neutron + năng lượng ≈ 200 MeV. Các neutron này lại gây phân hạch tiếp → **phản ứng dây chuyền**.',
     '**Hệ số nhân neutron k** = số neutron gây được phân hạch tiếp theo trung bình. Cần **khối lượng tới hạn** để k ≥ 1. Trong lò phản ứng, **thanh điều khiển (Cd, B)** hấp thụ bớt neutron giữ k = 1; **chất làm chậm** (nước, graphite) làm neutron chậm lại để dễ bị U-235 bắt.',
-    '**Nhiệt hạch**: hai hạt nhân nhẹ (D, T) kết hợp thành hạt nhân nặng hơn, tỏa năng lượng lớn **tính trên một nucleon** hơn phân hạch. Cần nhiệt độ ~10⁸ K để thắng lực đẩy Coulomb. Xảy ra trong lòng Mặt Trời; con người mới chỉ thực hiện được không kiểm soát (bom H) và thử nghiệm (ITER, tokamak).'
+    '**Nhiệt hạch**: hai hạt nhân nhẹ (ví dụ D và T) kết hợp thành hạt nhân nặng hơn, tỏa năng lượng lớn **tính trên một nucleon** hơn phân hạch. Phản ứng D–T cần nhiệt độ ~10⁸ K để thắng lực đẩy Coulomb. Trong lòng Mặt Trời (~1,5·10⁷ K), nhiệt hạch biến hydrogen thành helium; trên Trái Đất con người mới chỉ thực hiện được không kiểm soát (bom H) và thử nghiệm (ITER, tokamak).'
   ],
   observe: ['Tăng "thanh điều khiển" để k giảm xuống dưới 1: dây chuyền tắt.', 'Giảm mật độ U-235 (nhiên liệu nghèo): neutron thoát ra ngoài, k < 1.', 'Ở nhiệt hạch, giảm nhiệt độ dưới 50 triệu K: hạt nhân không đủ năng lượng để vượt rào Coulomb.'],
   exam: ['Viết và cân bằng phương trình phân hạch, nhiệt hạch; tính năng lượng tỏa ra theo độ hụt khối.', 'Điều kiện xảy ra phản ứng dây chuyền; vai trò của thanh điều khiển và chất làm chậm.'],

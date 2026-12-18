@@ -111,7 +111,7 @@ export default {
         const reducing = p.sugar === 'glucose' || p.sugar === 'fructose';
         const nAg = reducing ? 2 * p.mol : 0;
         return p.test === 'ag'
-          ? [['Tiến độ phản ứng', `${Math.round(st.prog * 100)} %`], ['n(Ag) lí thuyết', `${nAg.toFixed(1)} mmol`], ['m(Ag) lí thuyết', `${(nAg * 108 * st.prog).toFixed(0)} mg`]]
+          ? [['Tiến độ phản ứng', `${Math.round(st.prog * 100)} %`], ['n(Ag) lí thuyết', `${nAg.toFixed(1)} mmol`], ['m(Ag) đã tạo',`${(nAg * 108 * st.prog).toFixed(0)} mg`]]
           : [['Cu(OH)2 đã tan', `${Math.round(st.dissolve * 100)} %`], ['Cu2O tạo thành', `${Math.round(st.prog * 100)} %`], ['n(Cu2O) lí thuyết', `${(reducing ? p.mol : 0).toFixed(1)} mmol`]];
       }
     };

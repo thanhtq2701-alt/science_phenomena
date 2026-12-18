@@ -15,8 +15,8 @@ export default {
   subject: 'chem',
   chapter: 'transition',
   title: 'Phức chất và màu sắc của ion kim loại chuyển tiếp',
-  summary: 'Nhỏ dần thuốc thử vào dung dịch ion kim loại chuyển tiếp: kết tủa hydroxide, phức chất tan với NH3, màu đỏ máu Fe3+–SCN. Xem cấu trúc phức tứ diện/bát diện.',
-  equation: ['Cu2+ + 2NH3 + 2H2O → Cu(OH)2↓ ; Cu(OH)2 + 4NH3 → [Cu(NH3)4]2+ (xanh lam đậm)', 'Fe3+ + SCN− → [Fe(SCN)]2+ (đỏ máu)', 'Fe2+ + 2OH− → Fe(OH)2 (trắng xanh) →(O2) Fe(OH)3 (nâu đỏ)'],
+  summary: 'Nhỏ dần thuốc thử vào dung dịch ion kim loại chuyển tiếp: kết tủa hydroxide, phức chất tan với NH3, màu đỏ máu Fe3+–SCN. Xem cấu trúc phức vuông phẳng/bát diện.',
+  equation: ['Cu2+ + 2NH3 + 2H2O → Cu(OH)2↓ + 2NH4+ ; Cu(OH)2 + 4NH3 → [Cu(NH3)4]2+ + 2OH− (xanh lam đậm)', 'Fe3+ + SCN− → [Fe(SCN)]2+ (đỏ máu)', 'Fe2+ + 2OH− → Fe(OH)2 (trắng xanh) →(O2) Fe(OH)3 (nâu đỏ)'],
   keywords: ['phức chất', 'phối tử', 'kim loại chuyển tiếp', 'Cu(NH3)4', 'Fe(SCN)', 'hydroxide', 'màu dung dịch'],
   theory: [
     'Ion kim loại chuyển tiếp có **orbital d chưa đầy** nên thường **có màu** và dễ tạo **phức chất**: nguyên tử trung tâm liên kết với các **phối tử** (H2O, NH3, OH−, Cl−, SCN−…) bằng **liên kết cho – nhận**.',
