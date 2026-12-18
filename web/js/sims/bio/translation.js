@@ -30,7 +30,7 @@ export default {
   theory: [
     '**Khởi đầu**: tiểu đơn vị bé của ribosome gắn vào mRNA ở codon mở đầu **AUG**; tRNA mang **Met** (ở nhân sơ là fMet) có anticodon UAC khớp vào; tiểu đơn vị lớn ráp vào tạo ribosome hoàn chỉnh.',
     '**Kéo dài**: tRNA kế tiếp mang amino acid đến vị trí A, anticodon khớp bổ sung với codon; liên kết **peptide** hình thành giữa amino acid mới và chuỗi; ribosome **dịch chuyển một codon** (3 nucleotide) theo chiều 5′→3′; tRNA đã trao amino acid rời đi.',
-    '**Kết thúc**: gặp codon **UAA/UAG/UGA** không có tRNA tương ứng, chuỗi polypeptide được giải phóng, Met mở đầu bị cắt bỏ, chuỗi cuộn gập thành protein. Mã di truyền có tính **phổ biến, đặc hiệu, thoái hóa**.'
+    '**Kết thúc**: gặp codon **UAA/UAG/UGA** không có tRNA tương ứng, chuỗi polypeptide được giải phóng, Met mở đầu thường được cắt bỏ, chuỗi cuộn gập thành protein. Mã di truyền có tính **phổ biến, đặc hiệu, thoái hóa**.'
   ],
   observe: ['Xem tRNA bay tới với anticodon khớp codon đang ở vị trí A.', 'Đếm số amino acid ở cuối so với số codon.', 'Bấm "mRNA mới" để sinh trình tự ngẫu nhiên khác.'],
   exam: ['Xác định chuỗi amino acid từ mRNA/ gene dùng bảng mã di truyền.', 'Tính số tRNA, số liên kết peptide, số lượt ribosome.'],
@@ -38,7 +38,7 @@ export default {
     question: 'Một mRNA có 8 codon, gồm codon mở đầu AUG và một codon kết thúc. Khi ribosome gặp codon kết thúc, chuỗi vừa tổng hợp có bao nhiêu amino acid (tính cả Met mở đầu)?',
     options: ['8', '7', '6', '24'],
     answer: 1,
-    explanation: 'Codon kết thúc (UAA, UAG, UGA) không có tRNA tương ứng nên không mã hóa amino acid: 8 − 1 = 7. Sau đó Met mở đầu bị cắt bỏ nên protein hoàn chỉnh còn 6 amino acid.'
+    explanation: 'Codon kết thúc (UAA, UAG, UGA) không có tRNA tương ứng nên không mã hóa amino acid: 8 − 1 = 7. Sau đó Met mở đầu thường được cắt bỏ, nên protein hoàn chỉnh thường còn 6 amino acid.'
   },
   params: [
     { key: 'n', label: 'Số codon trên mRNA', min: 5, max: 14, step: 1, value: 8 },

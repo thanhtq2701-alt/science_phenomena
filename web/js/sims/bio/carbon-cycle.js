@@ -28,7 +28,8 @@ export default {
     { key: 'speed', label: 'Năm / giây', min: 1, max: 20, step: 1, value: 5 }
   ],
   create() {
-    const st = { atm: 850, year: 2000, hist: [], ph: 0 };
+    // 850 Gt C = 399 ppm: the measured global mean of 2015 (NOAA 399.4 ppm)
+    const st = { atm: 850, year: 2015, hist: [], ph: 0 };
     return {
       update(dt, p) {
         const yrs = dt * p.speed; st.ph += dt;
@@ -43,7 +44,7 @@ export default {
         if (!st.hist.length || st.year - st.hist[st.hist.length - 1][0] >= 1) { st.hist.push([st.year, st.atm]); if (st.hist.length > 400) st.hist.shift(); }
       },
       draw(g, w, h, p, t) {
-        const ppm = st.atm / 2.13; const dT = 3 * Math.log2(ppm / 280);
+        const ppm = st.atm / 2.13; const dT = warming(ppm);
         const boxes = { atm: [w * 0.32, 60, 'Khí quyển CO₂', '#38bdf8'], plant: [w * 0.1, 220, 'Thực vật', '#4ade80'], animal: [w * 0.32, 300, 'Động vật', '#fbbf24'], decomp: [w * 0.1, 380, 'Phân giải / đất', '#a16207'], ocean: [w * 0.54, 220, 'Đại dương', '#3b82f6'], fossil: [w * 0.54, 380, 'Than, dầu, khí', '#64748b'] };
         const W0 = Math.min(150, w * 0.18);
         const flows = [['atm', 'plant', 'quang hợp', 1 * p.forest / 100], ['plant', 'atm', 'hô hấp', 0.5], ['plant', 'animal', 'ăn', 0.4], ['animal', 'atm', 'hô hấp', 0.3], ['plant', 'decomp', 'xác', 0.4], ['decomp', 'atm', 'phân giải', 0.5], ['atm', 'ocean', 'hòa tan', 0.4], ['fossil', 'atm', 'đốt cháy', p.fossil / 6]];
@@ -58,14 +59,17 @@ export default {
         // đồ thị
         const px = w * 0.76, pw = w - px - 20, ph = h - 160;
         if (pw > 120) {
-          const y0 = Math.floor(st.hist.length ? st.hist[0][0] : 2000), top = Math.max(1000, Math.ceil(ppm / 200) * 200);
+          const y0 = Math.floor(st.hist.length ? st.hist[0][0] : 2015), top = Math.max(1000, Math.ceil(ppm / 200) * 200);
           const P = plot(g, px, 60, pw, ph, { xmin: y0, xmax: Math.max(y0 + 50, Math.ceil(st.year)), ymin: 200, ymax: top, xlabel: 'năm', ylabel: 'ppm', title: 'CO₂ khí quyển' });
           polyline(g, st.hist.map(([y, c]) => [P.X(y), P.Y(c / 2.13)]), '#f87171', 2.5);
           text(g, `${ppm.toFixed(0)} ppm`, px, h - 70, { size: 13, weight: '700', color: ppm > 450 ? '#f87171' : COLORS.text });
           bar(g, px, h - 50, pw, 9, clamp(dT / 5, 0, 1), '#f97316', `${dT >= 0 ? 'Ấm lên ≈ +' : 'Lạnh đi ≈ '}${dT.toFixed(1)} °C so với trước 1850`);
         }
       },
-      metrics() { const ppm = st.atm / 2.13; return [['Năm', Math.floor(st.year)], ['CO₂ khí quyển', `${ppm.toFixed(0)} ppm`], ['Nhiệt độ tăng', `${(3 * Math.log2(ppm / 280)).toFixed(2)} °C`]]; }
+      metrics() { const ppm = st.atm / 2.13; return [['Năm', Math.floor(st.year)], ['CO₂ khí quyển', `${ppm.toFixed(0)} ppm`], ['Nhiệt độ tăng', `${warming(ppm).toFixed(2)} °C`]]; }
     };
   }
 };
+
+/** Warming since before 1850: about 2 °C per doubling of CO2 matches what has been measured (≈ +1.0 °C at 399 ppm in 2015) */
+function warming(ppm) { return 2 * Math.log2(ppm / 280); }

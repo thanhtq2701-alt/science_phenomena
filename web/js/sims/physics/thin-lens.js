@@ -6,13 +6,13 @@ export default {
   subject: 'physics',
   chapter: 'legacy',
   title: 'Thấu kính hội tụ: dựng ảnh của ngọn nến',
-  summary: 'Kế thừa bài "Candle Optics" của bản gốc, sửa lại đúng công thức thấu kính 1/d + 1/d′ = 1/f và vẽ ba tia đặc biệt. Di chuyển nến để thấy ảnh thật/ảo, lớn/nhỏ.',
+  summary: 'Thấu kính hội tụ tạo ảnh của ngọn nến theo công thức 1/d + 1/d′ = 1/f, dựng bằng ba tia đặc biệt. Di chuyển nến để thấy ảnh thật/ảo, lớn/nhỏ.',
   equation: ['1/f = 1/d + 1/d′', 'k = −d′/d  (k < 0: ảnh thật ngược chiều; k > 0: ảnh ảo cùng chiều)', 'Thấu kính mỏng: 1/f = (n − 1)(1/R1 − 1/R2)'],
   keywords: ['thấu kính', 'hội tụ', 'tiêu cự', 'ảnh thật', 'ảnh ảo', 'tia đặc biệt', 'số phóng đại'],
   theory: [
     'Ba tia đặc biệt qua thấu kính hội tụ: tia **song song trục chính** → ló qua **tiêu điểm ảnh F′**; tia qua **quang tâm O** → truyền thẳng; tia qua **tiêu điểm vật F** → ló **song song trục chính**.',
     'Vật ngoài khoảng tiêu cự (d > f) cho **ảnh thật, ngược chiều** (hứng được trên màn); d > 2f ảnh nhỏ hơn vật, f < d < 2f ảnh lớn hơn vật. Vật trong khoảng tiêu cự (d < f) cho **ảnh ảo, cùng chiều, lớn hơn vật** (kính lúp).',
-    'Bản gốc dùng công thức f = 5/(độ tụ·(n − 0,5)) không có cơ sở vật lí; phiên bản này tính tiêu cự từ công thức thấu kính mỏng với hai mặt cầu bán kính R.'
+    'Thấu kính trong bài có hai mặt lồi cùng bán kính R, nên từ công thức thấu kính mỏng: f = R/(2(n − 1)). Ví dụ n = 1,5 và R = 15 cm cho f = 15 cm.'
   ],
   observe: ['Kéo nến vào trong tiêu cự (d < f): ảnh ảo cùng chiều, lớn, nằm cùng phía với vật.', 'Đặt d = 2f: ảnh thật bằng vật tại 2f.', 'Tăng chiết suất n: tiêu cự giảm.'],
   exam: ['Tính d′, k từ d và f; vẽ ảnh bằng tia đặc biệt; xác định tính chất ảnh.'],

@@ -2,7 +2,8 @@ import { COLORS, text, label, line, arrow, roundRect, polyline } from '../../cor
 import { clamp } from '../../core/engine.js';
 
 const BANDS = [
-  ['Sóng vô tuyến', 1e-1, 1e4, '#64748b'], ['Vi sóng', 1e-3, 1e-1, '#94a3b8'], ['Hồng ngoại', 7.6e-7, 1e-3, '#f87171'],
+  // Vi sóng 1 mm – 1 m as in Vật lí 11 (KNTT, Bảng 11.1); radio waves go on up to 100 km, cut at 10 km for the drawing
+  ['Sóng vô tuyến', 1, 1e4, '#64748b'], ['Vi sóng', 1e-3, 1, '#94a3b8'], ['Hồng ngoại', 7.6e-7, 1e-3, '#f87171'],
   ['Ánh sáng nhìn thấy', 3.8e-7, 7.6e-7, '#fde047'], ['Tử ngoại', 1e-8, 3.8e-7, '#a78bfa'], ['Tia X', 1e-11, 1e-8, '#60a5fa'], ['Tia γ', 1e-14, 1e-11, '#c084fc']
 ];
 

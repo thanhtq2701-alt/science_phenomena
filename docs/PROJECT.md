@@ -57,7 +57,7 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 | Khí lí tưởng | Định luật Boyle: quá trình đẳng nhiệt; Định luật Charles (đẳng áp) và đẳng tích – độ không tuyệt đối; Áp suất chất khí từ va chạm phân tử – phương trình trạng thái |
 | Từ trường | Từ trường của dòng điện: dây thẳng, vòng dây, ống dây; Lực từ tác dụng lên dây dẫn mang dòng điện; Thực hành đo cảm ứng từ bằng "cân dòng điện"; Cảm ứng điện từ: nam châm chuyển động qua ống dây; Máy phát điện xoay chiều; Máy biến áp và truyền tải điện năng đi xa; Điện từ trường và sóng điện từ |
 | Vật lí hạt nhân | Phóng xạ và chu kì bán rã; Các loại tia phóng xạ: khả năng đâm xuyên và lệch trong từ trường; Phân hạch dây chuyền và nhiệt hạch; Cấu tạo hạt nhân và năng lượng liên kết |
-| Mở rộng (kế thừa bản gốc) | Dao động tắt dần: hệ lò xo – vật – giảm chấn; Thấu kính hội tụ: dựng ảnh của ngọn nến |
+| Mở rộng (ngoài chương trình lớp 12) | Dao động tắt dần: hệ lò xo – vật – giảm chấn; Thấu kính hội tụ: dựng ảnh của ngọn nến |
 
 ### Sinh học 12 (31 bài)
 
@@ -74,7 +74,7 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 30 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
+- `tests/science.test.js`: 32 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:16:38.687Z",
+  "generatedAt": "2026-12-18T12:33:15.519Z",
   "count": 81,
   "subjects": [
     {
@@ -663,9 +663,9 @@
             {
               "id": "chem-complex-ions",
               "title": "Phức chất và màu sắc của ion kim loại chuyển tiếp",
-              "summary": "Nhỏ dần thuốc thử vào dung dịch ion kim loại chuyển tiếp: kết tủa hydroxide, phức chất tan với NH3, màu đỏ máu Fe3+–SCN. Xem cấu trúc phức tứ diện/bát diện.",
+              "summary": "Nhỏ dần thuốc thử vào dung dịch ion kim loại chuyển tiếp: kết tủa hydroxide, phức chất tan với NH3, màu đỏ máu Fe3+–SCN. Xem cấu trúc phức vuông phẳng/bát diện.",
               "equation": [
-                "Cu2+ + 2NH3 + 2H2O → Cu(OH)2↓ ; Cu(OH)2 + 4NH3 → [Cu(NH3)4]2+ (xanh lam đậm)",
+                "Cu2+ + 2NH3 + 2H2O → Cu(OH)2↓ + 2NH4+ ; Cu(OH)2 + 4NH3 → [Cu(NH3)4]2+ + 2OH− (xanh lam đậm)",
                 "Fe3+ + SCN− → [Fe(SCN)]2+ (đỏ máu)",
                 "Fe2+ + 2OH− → Fe(OH)2 (trắng xanh) →(O2) Fe(OH)3 (nâu đỏ)"
               ],
@@ -777,7 +777,7 @@
               "title": "Chuyển động Brown",
               "summary": "Hạt phấn hoa trong nước bị vô số phân tử nước va chạm không đều từ mọi phía nên chuyển động hỗn loạn. Nhiệt độ cao, hạt nhỏ → chuyển động càng rõ.",
               "equation": [
-                "Quãng đường dịch chuyển trung bình ⟨x²⟩ ∝ T · t / (η · r)"
+                "Bình phương độ dời trung bình ⟨x²⟩ ∝ T · t / (η · r)"
               ],
               "keywords": [
                 "Brown",
@@ -974,8 +974,8 @@
               "title": "Áp suất chất khí từ va chạm phân tử – phương trình trạng thái",
               "summary": "Đếm va chạm của phân tử lên thành bình để thấy áp suất tăng khi tăng số phân tử, tăng nhiệt độ hoặc giảm thể tích. Kiểm chứng pV = nRT.",
               "equation": [
-                "p = (1/3)·n·m·v̄²  (n = mật độ phân tử)",
-                "p·V = n·R·T  (phương trình Clapeyron)",
+                "p = (1/3)·μ·m·⟨v²⟩  (μ: mật độ phân tử, ⟨v²⟩: trung bình bình phương tốc độ)",
+                "p·V = n·R·T  (n: số mol; phương trình Clapeyron)",
                 "W̄đ = (3/2)·k·T"
               ],
               "keywords": [
@@ -1269,11 +1269,11 @@
             {
               "id": "physics-nucleus",
               "title": "Cấu tạo hạt nhân và năng lượng liên kết",
-              "summary": "Ghép proton, neutron thành hạt nhân; xem kí hiệu, độ hụt khối, năng lượng liên kết riêng và vị trí trên đồ thị Fe-56 bền nhất.",
+              "summary": "Ghép proton, neutron thành hạt nhân; xem kí hiệu, độ hụt khối, năng lượng liên kết riêng và vị trí trên đồ thị, nơi các hạt nhân vùng Fe, Ni bền nhất.",
               "equation": [
                 "Kí hiệu: ᴬ_{Z}X,  A = Z + N",
                 "Δm = Z·m_{p} + N·m_{n} − m_{hạt nhân}",
-                "E_{lk} = Δm·c²  ;  E_{lk} riêng = E_{lk} / A  (lớn nhất ≈ 8,8 MeV ở Fe-56)"
+                "E_{lk} = Δm·c²  ;  E_{lk} riêng = E_{lk} / A  (lớn nhất ≈ 8,8 MeV, ở vùng Fe, Ni)"
               ],
               "keywords": [
                 "hạt nhân",
@@ -1295,13 +1295,13 @@
         },
         {
           "id": "legacy",
-          "title": "Mở rộng (kế thừa bản gốc)",
+          "title": "Mở rộng (ngoài chương trình lớp 12)",
           "order": 5,
           "sims": [
             {
               "id": "physics-damped-oscillator",
               "title": "Dao động tắt dần: hệ lò xo – vật – giảm chấn",
-              "summary": "Kế thừa mô phỏng dao động của bản gốc, viết lại bằng JavaScript và bổ sung tần số riêng ωn, tỉ số tắt dần ζ, phân loại tắt dần dưới / tới hạn / trên.",
+              "summary": "Vật gắn lò xo chịu thêm lực cản: xem tần số riêng ωn, tỉ số tắt dần ζ và ba kiểu tắt dần dưới / tới hạn / trên.",
               "equation": [
                 "m·x″ + c·x′ + k·x = 0",
                 "ωn = √(k/m) ;  ζ = c / (2√(k·m))",
@@ -1326,7 +1326,7 @@
             {
               "id": "physics-thin-lens",
               "title": "Thấu kính hội tụ: dựng ảnh của ngọn nến",
-              "summary": "Kế thừa bài \"Candle Optics\" của bản gốc, sửa lại đúng công thức thấu kính 1/d + 1/d′ = 1/f và vẽ ba tia đặc biệt. Di chuyển nến để thấy ảnh thật/ảo, lớn/nhỏ.",
+              "summary": "Thấu kính hội tụ tạo ảnh của ngọn nến theo công thức 1/d + 1/d′ = 1/f, dựng bằng ba tia đặc biệt. Di chuyển nến để thấy ảnh thật/ảo, lớn/nhỏ.",
               "equation": [
                 "1/f = 1/d + 1/d′",
                 "k = −d′/d  (k < 0: ảnh thật ngược chiều; k > 0: ảnh ảo cùng chiều)",

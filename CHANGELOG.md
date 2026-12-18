@@ -2,6 +2,19 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+## 18/12/2026
+
+**Soát lại kiến thức cả 81 bài, sửa các chỗ chưa đúng**
+
+- Phức chất: phương trình Cu2+ tác dụng với NH3 được viết cân bằng đầy đủ.
+- Ester hóa: mùi của ester ghi đúng như SGK (isoamyl acetate mùi chuối chín, ethyl butyrate mùi dứa).
+- Sóng điện từ: tần số 2,4 GHz của Wi-Fi và lò vi sóng nay nằm đúng trong vùng vi sóng (1 mm – 1 m).
+- Dãy điện hóa: thanh Pb nhúng vào HCl loãng gần như không phản ứng, vì PbCl2 ít tan phủ kín bề mặt.
+- Năng lượng liên kết của Fe-56, Ni-62, U-235, U-238 dùng số liệu đo.
+- Chu trình carbon: mốc thời gian và mức ấm lên khớp số đo (399 ppm năm 2015, ấm hơn trước 1850 khoảng 1 °C).
+- Nguyên phân, giảm phân: đầu kì trung gian, NST được đếm là NST đơn, khớp với hình vẽ.
+- Sửa câu chữ ở các bài Brown, áp suất chất khí, nhiệt hạch, dịch mã, đột biến NST, cellulose, glucose và nhiệt phân Na2CO3; hai bài mở rộng ghi rõ là ngoài chương trình lớp 12.
+
 ## 15/12/2026
 
 - Trang đổi tên thành Science Lab. Địa chỉ trang và các link đã chia sẻ vẫn dùng được như cũ.

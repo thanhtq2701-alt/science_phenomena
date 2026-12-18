@@ -6,7 +6,7 @@ export default {
   subject: 'physics',
   chapter: 'legacy',
   title: 'Dao động tắt dần: hệ lò xo – vật – giảm chấn',
-  summary: 'Kế thừa mô phỏng dao động của bản gốc, viết lại bằng JavaScript và bổ sung tần số riêng ωn, tỉ số tắt dần ζ, phân loại tắt dần dưới / tới hạn / trên.',
+  summary: 'Vật gắn lò xo chịu thêm lực cản: xem tần số riêng ωn, tỉ số tắt dần ζ và ba kiểu tắt dần dưới / tới hạn / trên.',
   equation: ['m·x″ + c·x′ + k·x = 0', 'ωn = √(k/m) ;  ζ = c / (2√(k·m))', 'ζ < 1: tắt dần dưới (dao động) ; ζ = 1: tới hạn ; ζ > 1: tắt dần trên (không dao động)'],
   keywords: ['dao động tắt dần', 'lò xo', 'giảm chấn', 'tần số riêng', 'tỉ số tắt dần', 'con lắc'],
   theory: [

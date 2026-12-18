@@ -7,7 +7,7 @@ export default {
   chapter: 'thermal',
   title: 'Chuyển động Brown',
   summary: 'Hạt phấn hoa trong nước bị vô số phân tử nước va chạm không đều từ mọi phía nên chuyển động hỗn loạn. Nhiệt độ cao, hạt nhỏ → chuyển động càng rõ.',
-  equation: ['Quãng đường dịch chuyển trung bình ⟨x²⟩ ∝ T · t / (η · r)'],
+  equation: ['Bình phương độ dời trung bình ⟨x²⟩ ∝ T · t / (η · r)'],
   keywords: ['Brown', 'chuyển động nhiệt', 'phân tử', 'va chạm', 'Einstein'],
   theory: [
     'Năm 1827 Robert Brown quan sát hạt phấn hoa trong nước chuyển động **hỗn loạn, không ngừng**. Giải thích (Einstein, 1905): các **phân tử nước** chuyển động nhiệt va chạm vào hạt từ mọi phía, **không cân bằng tại mỗi thời điểm** nên hạt bị đẩy ngẫu nhiên.',

@@ -4,7 +4,7 @@ import { clamp } from '../../core/engine.js';
 const EXPS = {
   water: { title: 'Cellulose (bông) + nước / dung môi thường', liquid: '#bfdbfe', result: 'KHÔNG tan – cellulose có nhiều liên kết hydrogen giữa các mạch thẳng', dissolve: 0 },
   schweizer: { title: 'Cellulose + nước Schweizer [Cu(NH3)4](OH)2', liquid: '#1e40af', result: 'TAN tạo dung dịch nhớt → kéo sợi thành tơ đồng-ammoniac', dissolve: 1 },
-  hno3: { title: 'Cellulose + HNO3 đặc / H2SO4 đặc (đun nhẹ)', liquid: '#fef3c7', result: 'Tạo cellulose trinitrate – chất rắn màu vàng, cháy rất mạnh (thuốc súng không khói)', dissolve: 0, product: true },
+  hno3: { title: 'Cellulose + HNO3 đặc / H2SO4 đặc (đun nhẹ)', liquid: '#fef3c7', result: 'Tạo cellulose trinitrate – sợi trắng như bông, hơi ngả vàng, cháy rất mạnh (thuốc súng không khói)', dissolve: 0, product: true },
   acid: { title: 'Cellulose + H2SO4 loãng, đun sôi lâu', liquid: '#e2e8f0', result: 'Thủy phân chậm thành glucose (→ tráng bạc được)', dissolve: 0.8 }
 };
 
@@ -21,7 +21,7 @@ export default {
     'Mỗi mắt xích có **3 nhóm –OH** nên cellulose tham gia phản ứng **ester hóa**: với HNO3 đặc tạo **cellulose trinitrate** (thuốc súng không khói), với anhydride acetic tạo cellulose acetate (tơ acetate, phim ảnh).',
     'Cellulose **thủy phân** trong acid vô cơ hoặc enzyme cellulase (trâu bò tiêu hóa cỏ) tạo glucose. Người không có cellulase nên không tiêu hóa được cellulose. Ứng dụng: giấy, sợi dệt, tơ visco, bioethanol thế hệ 2.'
   ],
-  observe: ['Thử nước: bông vẫn nguyên; nước Schweizer: bông tan tạo dung dịch xanh nhớt.', 'HNO3 đặc: bông chuyển vàng, bấm "Đốt" để thấy cháy bùng.'],
+  observe: ['Thử nước: bông vẫn nguyên; nước Schweizer: bông tan tạo dung dịch xanh nhớt.', 'HNO3 đặc: bông gần như giữ nguyên dạng sợi trắng nhưng đã thành cellulose trinitrate, bấm "Đốt" để thấy cháy bùng.'],
   exam: ['Tính khối lượng cellulose trinitrate từ cellulose và HNO3 với hiệu suất.', 'Phân biệt tinh bột và cellulose; giải thích tính không tan.'],
   quiz: {
     question: 'Cho bông (cellulose) vào nước và vào nước Schweizer. Bông tan ở đâu?',
@@ -55,7 +55,7 @@ export default {
         const size = p.exp === 'hno3' ? 1 : 1 - st.prog * (e.dissolve || 0);
         if (size > 0.03 && st.burn < 1.5) {
           const cx = bx + bw / 2, cy = by + bh - 60;
-          const col = p.exp === 'hno3' ? mixColor('#f8fafc', '#facc15', st.prog) : '#f8fafc';
+          const col = p.exp === 'hno3' ? mixColor('#f8fafc', '#fef9c3', st.prog) : '#f8fafc';
           for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; circle(g, cx + Math.cos(a) * 18 * size, cy + Math.sin(a) * 12 * size, 14 * size, withAlpha(toHex(col), 0.95)); }
           circle(g, cx, cy, 16 * size, col);
           if (st.burn > 0) flame(g, cx, cy - 10, 1.2 + st.burn, '#fb923c', t);

@@ -22,7 +22,7 @@ export default {
     'Muối carbonate của **kim loại kiềm thổ** phân hủy khi nung mạnh tạo oxide + CO2; **độ bền nhiệt tăng dần** MgCO3 < CaCO3 < SrCO3 < BaCO3 (ion kim loại càng lớn, càng ít phân cực ion CO3 2−).',
     'Ứng dụng: **nung vôi** (CaCO3 → CaO) sản xuất vôi, xi măng; NaHCO3 làm **bột nở, thuốc giảm đau dạ dày**; nhận biết CO2 bằng **nước vôi trong** (đục rồi trong lại nếu CO2 dư).'
   ],
-  observe: ['Nâng nhiệt độ dần, ghi nhiệt độ bắt đầu sủi bọt với từng muối.', 'Na2CO3: tới 1500 °C vẫn không có khí.', 'Sục CO2 lâu vào nước vôi: đục rồi trong lại (tạo Ca(HCO3)2 tan).'],
+  observe: ['Nâng nhiệt độ dần, ghi nhiệt độ bắt đầu sủi bọt với từng muối.', 'Na2CO3: nung mạnh vẫn hầu như không có khí – muối carbonate kim loại kiềm bền nhiệt.', 'Sục CO2 lâu vào nước vôi: đục rồi trong lại (tạo Ca(HCO3)2 tan).'],
   exam: ['So sánh độ bền nhiệt; viết PTHH nhiệt phân; tính khối lượng chất rắn giảm sau nung.', 'Bài toán CO2 + Ca(OH)2 (tạo 1 hoặc 2 muối).'],
   quiz: {
     question: 'Nung đá vôi (CaCO3) ở 600 °C. Có khí CO2 thoát ra không?',

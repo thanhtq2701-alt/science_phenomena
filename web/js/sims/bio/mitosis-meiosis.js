@@ -81,7 +81,7 @@ export default {
         if (w - rx > 150) {
           text(g, p.mode === 'mitosis' ? 'NGUYÊN PHÂN' : 'GIẢM PHÂN', rx, 60, { size: 14, weight: '700' });
           wrap(g, ph.desc, rx, 86, w - rx - 20, 12, COLORS.muted);
-          const stats = countStats(name, n, p.mode);
+          const stats = countStats(name, n, p.mode, u);
           text(g, 'Trong mỗi tế bào:', rx, 170, { size: 12, weight: '700' });
           [['NST', stats.nst], ['Chromatid', stats.chr], ['Tâm động', stats.cen], ['Trạng thái NST', stats.state]].forEach((r, i) => { text(g, r[0], rx, 196 + i * 22, { size: 11.5, color: COLORS.muted }); text(g, String(r[1]), rx + 130, 196 + i * 22, { size: 11.5, weight: '700' }); });
           text(g, `Số tế bào: ${cells}`, rx, 300, { size: 12 });
@@ -90,16 +90,18 @@ export default {
           const ty = h - 40; const tw = w - rx - 30; phases.forEach((q, i) => { const x = rx + i * tw / (phases.length - 1); circle(g, x, ty, i === st.phase ? 7 : 4, i === st.phase ? '#4ade80' : i < st.phase ? '#4ade80' : '#475569'); }); line(g, rx, ty, rx + tw, ty, '#475569', 1);
         }
       },
-      metrics(p) { const phases = p.mode === 'mitosis' ? MITOSIS : MEIOSIS; const s = countStats(phases[st.phase].name, p.n, p.mode); return [['Kì', phases[st.phase].name], ['NST / tế bào', s.nst], ['Chromatid / tế bào', s.chr], ['Bộ NST', s.ploidy]]; }
+      metrics(p) { const phases = p.mode === 'mitosis' ? MITOSIS : MEIOSIS; const s = countStats(phases[st.phase].name, p.n, p.mode, st.prog); return [['Kì', phases[st.phase].name], ['NST / tế bào', s.nst], ['Chromatid / tế bào', s.chr], ['Bộ NST', s.ploidy]]; }
     };
   }
 };
 
-function countStats(name, n, mode) {
+function countStats(name, n, mode, u) {
   const dbl = (nst) => ({ nst, chr: 2 * nst, cen: nst, state: 'kép', ploidy: nst === 2 * n ? '2n kép' : 'n kép' });
   const sgl = (nst) => ({ nst, chr: 0, cen: nst, state: 'đơn', ploidy: nst === 2 * n ? '2n đơn' : 'n đơn' });
-  if (mode === 'mitosis') { if (name === 'Kì trung gian' || name === 'Kì đầu' || name === 'Kì giữa') return dbl(2 * n); if (name === 'Kì sau') return { nst: 4 * n, chr: 0, cen: 4 * n, state: 'đơn', ploidy: '4n đơn' }; return sgl(2 * n); }
-  if (['Kì trung gian', 'Kì đầu I', 'Kì giữa I', 'Kì sau I'].includes(name)) return dbl(2 * n);
+  // Chromosomes double halfway through interphase, as drawChromosomes shows (u > 0.5)
+  if (name === 'Kì trung gian') return u > 0.5 ? dbl(2 * n) : sgl(2 * n);
+  if (mode === 'mitosis') { if (name === 'Kì đầu' || name === 'Kì giữa') return dbl(2 * n); if (name === 'Kì sau') return { nst: 4 * n, chr: 0, cen: 4 * n, state: 'đơn', ploidy: '4n đơn' }; return sgl(2 * n); }
+  if (['Kì đầu I', 'Kì giữa I', 'Kì sau I'].includes(name)) return dbl(2 * n);
   if (name === 'Kì cuối I' || name === 'Kì giữa II') return dbl(n);
   if (name === 'Kì sau II') return { nst: 2 * n, chr: 0, cen: 2 * n, state: 'đơn', ploidy: '2n đơn (tạm)' };
   return sgl(n);
