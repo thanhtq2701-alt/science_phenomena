@@ -7,7 +7,8 @@ import { formula } from './core/draw.js';
 const state = { curriculum: null, sims: [], runner: null, ready: false, api: false, view: null, spy: null };
 
 // Có server Node (Render Web Service / chạy local) thì bật góp ý + thống kê; bản tĩnh thì tự tắt.
-const apiReady = fetch('/api/health', { cache: 'no-store' })
+// The static build (tools/build-static.js) marks <html data-static>: no server there, so skip the request.
+const apiReady = document.documentElement.hasAttribute('data-static') ? Promise.resolve() : fetch('/api/health', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((j) => { state.api = !!(j && j.ok); })
   .catch(() => { state.api = false; });
