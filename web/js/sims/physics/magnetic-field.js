@@ -9,7 +9,7 @@ export default {
   chapter: 'magnetism',
   title: 'Từ trường của dòng điện: dây thẳng, vòng dây, ống dây',
   summary: 'Vẽ đường sức từ và kim nam châm quanh dây dẫn thẳng, vòng dây tròn và ống dây. Đổi chiều dòng điện để thấy chiều đường sức đổi theo quy tắc nắm tay phải.',
-  equation: ['Dây thẳng dài: B = 2·10⁻⁷ · I / r', 'Vòng dây tròn (tâm): B = 2π·10⁻⁷ · N·I / R', 'Ống dây: B = 4π·10⁻⁷ · n·I  (n = số vòng/mét)'],
+  equation: ['Dây thẳng dài: B = 2·10⁻⁷ · I / r', 'Vòng dây tròn (tâm): B = 2π·10⁻⁷ · N·I / R', 'Ống dây: B = 4π·10⁻⁷ · n·I  (n = số vòng/mét)', 'Ba công thức trên để tham khảo, chương trình Vật lí 12 không yêu cầu tính'],
   keywords: ['từ trường', 'đường sức từ', 'cảm ứng từ', 'nắm tay phải', 'ống dây', 'solenoid', 'nam châm'],
   theory: [
     '**Dòng điện sinh ra từ trường**. Đường sức từ của dây dẫn thẳng là các **đường tròn đồng tâm**; chiều xác định bằng **quy tắc nắm tay phải**: ngón cái theo chiều dòng điện, các ngón còn lại chỉ chiều đường sức.',
@@ -17,7 +17,7 @@ export default {
     'Độ lớn cảm ứng từ B tỉ lệ với **cường độ dòng điện I**, giảm khi xa dây. Đơn vị tesla (T).'
   ],
   observe: ['Đảo chiều dòng điện: kim nam châm quay 180°.', 'Tăng I: đường sức dày hơn (B lớn hơn).', 'Chọn ống dây để thấy từ trường đều bên trong.'],
-  exam: ['Tính B của dây thẳng, vòng dây, ống dây; xác định chiều bằng quy tắc nắm tay phải.', 'Nguyên lí chồng chất từ trường của hai dây song song.'],
+  exam: ['Xác định chiều đường sức từ của dây thẳng, vòng dây, ống dây bằng quy tắc nắm tay phải.', 'Mô tả hình dạng đường sức từ; so sánh độ lớn B ở gần và ở xa dòng điện.'],
   quiz: {
     question: 'Dòng điện chạy trong dây thẳng dài. Đi ra xa dây gấp đôi thì cảm ứng từ B thay đổi thế nào?',
     options: ['Giảm còn một phần tư', 'Không đổi', 'Tăng gấp đôi', 'Giảm còn một nửa'],

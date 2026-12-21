@@ -2,6 +2,8 @@ import { COLORS, text, label, plot, polyline, roundRect, mixColor, arrow, circle
 import { clamp } from '../../core/engine.js';
 
 const MATS = { water: ['Nước', 4200], al: ['Nhôm', 900], fe: ['Sắt', 460], cu: ['Đồng', 380] };
+/** Start temperature of the hot body: liquid water cannot be hotter than 100 °C at normal pressure */
+const hotT = (p) => (p.mat === 'water' ? Math.min(p.T1, 100) : p.T1);
 
 export default {
   id: 'physics-thermal-equilibrium',
@@ -27,15 +29,15 @@ export default {
   params: [
     { key: 'mat', label: 'Vật nóng', type: 'select', value: 'cu', options: Object.entries(MATS).map(([k, v]) => [k, v[0]]) },
     { key: 'm1', label: 'Khối lượng vật nóng', min: 0.1, max: 2, step: 0.1, value: 0.5, unit: 'kg', decimals: 1 },
-    { key: 'T1', label: 'Nhiệt độ vật nóng', min: 30, max: 300, step: 5, value: 150, unit: '°C' },
+    { key: 'T1', label: 'Nhiệt độ vật nóng', min: 30, max: 300, step: 5, value: 150, unit: '°C', help: 'Vật nóng là nước: tính tối đa 100 °C' },
     { key: 'm2', label: 'Khối lượng nước', min: 0.1, max: 2, step: 0.1, value: 0.5, unit: 'kg', decimals: 1 },
     { key: 'T2', label: 'Nhiệt độ nước', min: 0, max: 60, step: 1, value: 20, unit: '°C' }
   ],
   create(ctx) {
-    const st = { Ta: ctx.params.T1, Tb: ctx.params.T2, hist: [], time: 0, started: false };
-    const eq = (p) => { const c1 = MATS[p.mat][1]; return (p.m1 * c1 * p.T1 + p.m2 * 4200 * p.T2) / (p.m1 * c1 + p.m2 * 4200); };
+    const st = { Ta: hotT(ctx.params), Tb: ctx.params.T2, hist: [], time: 0, started: false };
+    const eq = (p) => { const c1 = MATS[p.mat][1]; return (p.m1 * c1 * hotT(p) + p.m2 * 4200 * p.T2) / (p.m1 * c1 + p.m2 * 4200); };
     return {
-      onParam(k, p) { st.Ta = p.T1; st.Tb = p.T2; st.hist = []; st.time = 0; },
+      onParam(k, p) { st.Ta = hotT(p); st.Tb = p.T2; st.hist = []; st.time = 0; },
       update(dt, p) {
         st.time += dt;
         const c1 = MATS[p.mat][1];
@@ -60,14 +62,14 @@ export default {
         // đồ thị
         const px = 320, py = 60, pw = w - px - 30, ph = h - py - 70;
         const tmax = Math.max(10, st.time);
-        const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: tmax, ymin: 0, ymax: Math.max(p.T1, 100), xlabel: 'thời gian (s)', ylabel: 'nhiệt độ (°C)', title: 'Nhiệt độ hai vật theo thời gian' });
+        const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: tmax, ymin: 0, ymax: Math.max(hotT(p), 100), xlabel: 'thời gian (s)', ylabel: 'nhiệt độ (°C)', title: 'Nhiệt độ hai vật theo thời gian' });
         polyline(g, [[P.X(0), P.Y(T)], [P.X(tmax), P.Y(T)]], 'rgba(74,222,128,0.5)', 1.5);
         text(g, `T cân bằng = ${T.toFixed(1)} °C`, P.X(tmax) - 6, P.Y(T) - 6, { size: 11, align: 'right', color: '#4ade80' });
         polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[1])]), '#f87171', 2.5);
         polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[2])]), '#60a5fa', 2.5);
-        text(g, `Q tỏa = ${(p.m1 * MATS[p.mat][1] * (p.T1 - T) / 1000).toFixed(2)} kJ = Q thu = ${(p.m2 * 4200 * (T - p.T2) / 1000).toFixed(2)} kJ`, px, h - 20, { size: 11.5, color: COLORS.muted });
+        text(g, `Q tỏa = ${(p.m1 * MATS[p.mat][1] * (hotT(p) - T) / 1000).toFixed(2)} kJ = Q thu = ${(p.m2 * 4200 * (T - p.T2) / 1000).toFixed(2)} kJ`, px, h - 20, { size: 11.5, color: COLORS.muted });
       },
-      metrics(p) { const T = eq(p); return [['T cân bằng (lí thuyết)', `${T.toFixed(1)} °C`], ['T vật nóng hiện tại', `${st.Ta.toFixed(1)} °C`], ['T nước hiện tại', `${st.Tb.toFixed(1)} °C`], ['c vật nóng', `${MATS[p.mat][1]} J/kg·K`], ['Q trao đổi', `${(p.m1 * MATS[p.mat][1] * (p.T1 - T) / 1000).toFixed(2)} kJ`]]; }
+      metrics(p) { const T = eq(p); return [['T cân bằng (lí thuyết)', `${T.toFixed(1)} °C`], ['T vật nóng hiện tại', `${st.Ta.toFixed(1)} °C`], ['T nước hiện tại', `${st.Tb.toFixed(1)} °C`], ['c vật nóng', `${MATS[p.mat][1]} J/kg·K`], ['Q trao đổi', `${(p.m1 * MATS[p.mat][1] * (hotT(p) - T) / 1000).toFixed(2)} kJ`]]; }
     };
   }
 };

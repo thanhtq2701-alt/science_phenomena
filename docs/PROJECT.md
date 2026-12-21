@@ -74,7 +74,7 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 32 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
+- `tests/science.test.js`: 34 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai
@@ -87,8 +87,8 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 ## Thanh's City
 
-- Science Lab là công trình **Trường học** (mã `truong-hoc`) của Thanh's City: https://thanhcity.onrender.com/#truong-hoc. Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, cơ sở dữ liệu hay theo dõi người dùng. Tên trang là Science Lab; địa chỉ, tên repo và tên service trên Render giữ như cũ.
-- Biển hiệu ở chân trang (`buildCitySign()` trong `web/js/app.js`): logo thành phố, dòng "Một công trình của Thanh's City · Trường học" và link tới các sản phẩm khác. Danh sách nằm ở một hằng số duy nhất `CITY` trong cùng file, chỉ sửa ở đó; sau này thay bằng danh sách chung của thành phố. Chỉ là link mở tab mới: không cookie, không lưu gì, không gọi mạng thêm.
+- Science Lab thuộc công trình **Trường học** (mã `truong-hoc`) của Thanh's City, cùng công trình với Combina: https://thanhcity.onrender.com/#truong-hoc. Thành phố chỉ dẫn link tới đây, không dùng chung đăng nhập, cơ sở dữ liệu hay theo dõi người dùng. Tên trang là Science Lab; địa chỉ, tên repo và tên service trên Render giữ như cũ.
+- Biển hiệu ở chân trang (`buildCitySign()` trong `web/js/app.js`): logo thành phố, dòng "Một công trình của Thanh's City · Trường học" và link tới các sản phẩm khác. Danh sách nằm ở một hằng số duy nhất `CITY` trong cùng file, chỉ sửa ở đó, giữ đúng thứ tự của thành phố (Cờ Chill, Science Lab, Combina, Quote Sim, Dual Face, The Oval); sau này thay bằng danh sách chung của thành phố. Chỉ là link mở tab mới: không cookie, không lưu gì, không gọi mạng thêm.
 - Link hẹn trước cho bảng thời tiết của thành phố: `CITY_LINKS` trong `tests/science.test.js`. Thành phố chưa dùng các link này, nhưng muốn đổi id hay tham số của các bài đó thì báo trước.
 - `CHANGELOG.md` là nguồn cho bản tin tuần của thành phố. Mỗi PR có thay đổi người xem thấy được thì thêm một dòng: mỗi dòng một thay đổi, viết cho người xem, đủ gọn để chép sang bản tin. Ngày là ngày lên `main`. Chỉ ghi điều đã merge; không phóng đại, không ghi số người dùng hay hiệu quả chưa đo.
 - Đổi tên, địa chỉ, phạm vi (ví dụ thêm lớp 10–11) hay câu giới thiệu trên thành phố ("Mô phỏng Hóa, Lí, Sinh lớp 12"): báo chủ thành phố để hai bên đổi cùng lúc, không tự đổi một phía.

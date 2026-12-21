@@ -2,6 +2,17 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+## 21/12/2026
+
+- Cảm ứng điện từ: từ thông tính cho một vòng dây và e = −N·ΔΦ/Δt, viết đúng như SGK.
+- Từ trường của dòng điện: ghi rõ các công thức tính B chỉ để tham khảo, phần liên hệ bài thi bám theo chương trình lớp 12.
+- Cân bằng nhiệt: khi vật nóng là nước, nhiệt độ ban đầu tối đa 100 °C.
+- Thỏ Himalaya: tai và chân không còn nóng hơn thân khi trời nóng; bỏ con số nhiệt độ chưa có nguồn chắc chắn.
+
+## 20/12/2026
+
+- Chân trang có thêm link tới Combina, sản phẩm cùng ở công trình Trường học.
+
 ## 18/12/2026
 
 **Soát lại kiến thức cả 81 bài, sửa các chỗ chưa đúng**

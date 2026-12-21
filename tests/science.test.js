@@ -92,6 +92,19 @@ test('Lí: năng lượng liên kết riêng Fe-56 ≈ 8,8 MeV, U-238 ≈ 7,6 Me
   near(num(run('physics-nucleus', { Z: 92, N: 146 }).m['Năng lượng liên kết riêng']), 7.57, 0.01, 'U-238');
 });
 
+test('Lí: cảm ứng điện từ – Φ tính cho một vòng, e = −N·ΔΦ/Δt tỉ lệ với N', () => {
+  const at = (N, motion) => run('physics-faraday-induction', { N, motion, Bm: 0.5 }, { seconds: 1 }).m;
+  for (const N of [300, 600]) near(num(at(N, 'still')['Từ thông Φ qua một vòng']), 0.5, 1e-9, 'Φ = BS'); // 0,5 T · 10 cm²
+  const e1 = num(at(300, 'osc')['e cảm ứng']), e2 = num(at(600, 'osc')['e cảm ứng']);
+  assert.ok(Math.abs(e1) > 0.05, 'nam châm đang chuyển động');
+  near(e2 / e1, 2, 0.02, 'e tỉ lệ với N');
+});
+
+test('Lí: cân bằng nhiệt – vật nóng là nước thì không quá 100 °C, kim loại thì được', () => {
+  assert.equal(run('physics-thermal-equilibrium', { mat: 'water', T1: 150, T2: 20, m1: 0.5, m2: 0.5 }).m['T cân bằng (lí thuyết)'], '60.0 °C');
+  assert.equal(run('physics-thermal-equilibrium', { mat: 'cu', T1: 150, T2: 20, m1: 0.5, m2: 0.5 }).m['T cân bằng (lí thuyết)'], '30.8 °C');
+});
+
 test('Lí: thang sóng – 2,4 GHz (Wi-Fi, lò vi sóng) thuộc vi sóng 1 mm – 1 m, 100 MHz là sóng vô tuyến', () => {
   assert.equal(run('physics-em-wave', { logf: 9.38 }).m['Vùng'], 'Vi sóng');
   assert.equal(run('physics-em-wave', { logf: 8 }).m['Vùng'], 'Sóng vô tuyến');

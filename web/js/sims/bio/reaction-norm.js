@@ -20,7 +20,7 @@ export default {
     question: 'Thỏ Himalaya có lông trắng, riêng tai, mũi, chân và đuôi màu đen. Nuôi thỏ ở nơi nóng khoảng 35 °C, lông mới mọc ở tai và chân có màu gì?',
     options: ['Vẫn đen', 'Nâu đỏ', 'Trắng'],
     answer: 2,
-    explanation: 'Enzyme tạo sắc tố đen chỉ hoạt động ở chỗ da lạnh, dưới khoảng 33 °C. Kiểu gene không đổi nhưng môi trường nóng làm kiểu hình khác đi.'
+    explanation: 'Enzyme tạo sắc tố đen chỉ hoạt động ở chỗ da lạnh hơn thân. Khi nuôi ở nơi nóng, tai và chân không còn lạnh nên lông mới mọc màu trắng. Kiểu gene không đổi nhưng môi trường nóng làm kiểu hình khác đi.'
   },
   params: [
     { key: 'temp', label: 'Nhiệt độ môi trường (thỏ)', min: 0, max: 35, step: 1, value: 15, unit: '°C' },
@@ -35,8 +35,9 @@ export default {
         // thỏ
         const bx = 40, by = 60;
         text(g, 'Thỏ Himalaya (cùng kiểu gene)', bx, 40, { size: 12.5, weight: '700' });
+        // The 33 °C cut-off is illustrative: sources agree on "cooler than the body", not on one number
         const black = (localT) => clamp((33 - localT) / 5, 0, 1);
-        const body = p.temp >= 10 ? 35 : 35 - (10 - p.temp) * 0.4, extrem = p.temp + 4, back = p.shave ? 2 : body;
+        const body = p.temp >= 10 ? 35 : 35 - (10 - p.temp) * 0.4, extrem = Math.min(p.temp + 4, body), back = p.shave ? 2 : body;
         const fur = (lt) => mixColor('#f8fafc', '#111827', black(lt));
         g.fillStyle = 'rgba(148,163,184,0.35)'; roundRect(g, bx, by - 6, 262, 200, 12); g.fill();
         g.fillStyle = fur(back); g.beginPath(); g.ellipse(bx + 120, by + 120, 80, 50, 0, 0, Math.PI * 2); g.fill();
@@ -47,7 +48,7 @@ export default {
         g.beginPath(); g.ellipse(bx + 40, by + 115, 14, 12, 0, 0, Math.PI * 2); g.fill();
         g.fillRect(bx + 70, by + 160, 18, 24); g.fillRect(bx + 160, by + 160, 18, 24);
         if (p.shave) label(g, '❄ vùng lưng bị chườm lạnh → lông mọc lại màu đen', bx + 120, by + 205, { size: 10, color: '#93c5fd' });
-        text(g, `Mút cơ thể ≈ ${extrem} °C, thân ≈ ${body.toFixed(0)} °C; enzyme tạo melanin chỉ hoạt động dưới ~33 °C`, bx, by + 228, { size: 10, color: COLORS.muted });
+        text(g, `Mút cơ thể ≈ ${extrem.toFixed(0)} °C, thân ≈ ${body.toFixed(0)} °C; enzyme tạo melanin chỉ hoạt động ở chỗ da lạnh`, bx, by + 228, { size: 10, color: COLORS.muted });
         // cẩm tú cầu
         const fx = Math.min(w * 0.5, bx + 340), fy = 90;
         text(g, 'Cẩm tú cầu theo pH đất', fx, 40, { size: 12.5, weight: '700' });

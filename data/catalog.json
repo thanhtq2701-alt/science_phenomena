@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:33:15.519Z",
+  "generatedAt": "2026-12-21T11:11:28.579Z",
   "count": 81,
   "subjects": [
     {
@@ -1007,7 +1007,8 @@
               "equation": [
                 "Dây thẳng dài: B = 2·10⁻⁷ · I / r",
                 "Vòng dây tròn (tâm): B = 2π·10⁻⁷ · N·I / R",
-                "Ống dây: B = 4π·10⁻⁷ · n·I  (n = số vòng/mét)"
+                "Ống dây: B = 4π·10⁻⁷ · n·I  (n = số vòng/mét)",
+                "Ba công thức trên để tham khảo, chương trình Vật lí 12 không yêu cầu tính"
               ],
               "keywords": [
                 "từ trường",
@@ -1080,8 +1081,8 @@
               "title": "Cảm ứng điện từ: nam châm chuyển động qua ống dây",
               "summary": "Đưa nam châm vào/ra ống dây: từ thông biến thiên sinh ra suất điện động cảm ứng, điện kế lệch. Nam châm đứng yên thì không có dòng. Định luật Faraday và Lenz.",
               "equation": [
-                "Φ = N·B·S·cosα",
-                "e = −ΔΦ/Δt  (định luật Faraday)",
+                "Φ = B·S·cosα  (từ thông qua một vòng dây)",
+                "e = −N·ΔΦ/Δt  (định luật Faraday, cuộn dây N vòng)",
                 "Định luật Lenz: dòng cảm ứng có chiều chống lại sự biến thiên từ thông sinh ra nó"
               ],
               "keywords": [
@@ -1106,7 +1107,7 @@
               "title": "Máy phát điện xoay chiều",
               "summary": "Khung dây quay đều trong từ trường: từ thông biến thiên điều hòa, suất điện động e = E0·sin(ωt). Xem đồ thị Φ(t), e(t) và giá trị hiệu dụng.",
               "equation": [
-                "Φ = N·B·S·cos(ωt)",
+                "Φ = N·B·S·cos(ωt)  (qua cả N vòng)",
                 "e = −dΦ/dt = N·B·S·ω·sin(ωt) = E0·sin(ωt)",
                 "E0 = N·B·S·ω ;  E = E0/√2 ;  f = ω/2π"
               ],
