@@ -125,7 +125,7 @@ Cột "Dự đoán trước" ghi tóm tắt câu hỏi và đáp án đúng. D�
 
 - Đáp án đúng của cả 81 câu "Dự đoán trước" đều đúng về kiến thức; không thấy câu nào đánh dấu nhầm đáp án.
 - Các hằng số chính đã khớp với giá trị chuẩn: E° kim loại, F = 96 485 C/mol, 24,79 L/mol, R, k, λ và L của nước, c của nước/đồng/dầu/ethanol, chu kì bán rã của 5 đồng vị, bước sóng màu ngọn lửa. Riêng năng lượng liên kết từ A > 16 dùng công thức gần đúng (xem #48).
-- Các nghi vấn về phạm vi chương trình (#38, #49, #50) cần đối chiếu với bộ SGK lớp 12 đang dùng; tài liệu này không kết luận thay.
+- Các nghi vấn về phạm vi chương trình (#38, #49, #50) lúc rà chưa kết luận; kết quả đối chiếu của #38 nằm ở phần cuối.
 
 ## Kết quả xử lí (18/12/2026)
 
@@ -152,17 +152,21 @@ Lượt kiểm tra thứ hai đọc thêm phần tóm tắt, nhãn thông số, 
 | 59 | bio-chromosome-mutation | Chuyển đoạn chỉ có giữa các NST không tương đồng | Thêm chuyển đoạn trên cùng một NST |
 | 80 | bio-carbon-cycle | "Năm 2000: 399 ppm, +1,53 °C" | Mốc năm 2015 (NOAA: 399,4 ppm); nhiệt độ 2·log2(ppm/280) cho +1,02 °C (WMO: khoảng 1 °C năm 2015). Diễn biến mô hình giữ nguyên |
 
-### Không sửa
+### Đợt đầu không sửa, sửa bổ sung ngày 21/12/2026
 
-| # | Bài | Lí do |
-|---|---|---|
-| 38 | physics-magnetic-field | Công thức B đúng; tài liệu lớp 12 theo chương trình mới vẫn có bài tập dùng chúng. Chưa đủ căn cứ nói ngoài chương trình |
-| 41 | physics-faraday-induction | Φ = NBScosα là cách viết thường gặp cho cuộn N vòng; cách tính e trong bài nhất quán |
-| 65 | bio-reaction-norm | Bài ghi "khoảng 33 °C"; các nguồn ghi từ 30 tới 35 °C. Bài đã nằm trong danh sách nhờ giáo viên xem |
-| 75 | bio-population-traits | "Mật độ là đặc trưng quan trọng nhất" khớp cách nói quen dùng trong đề thi |
-| 31 | physics-thermal-equilibrium | Mới thấy: chọn "Nước" làm vật nóng vẫn kéo được tới 300 °C (nước lỏng trên 100 °C). Trường hợp hiếm, ghi lại để xử lí sau |
+Ngày 18/12, năm mục này được giữ nguyên; lí do của #41, #65, #75 khi đó viết theo trí nhớ, chưa tra nguồn. Tra lại thì cả năm đều cần sửa.
 
-### Kiểm tra sau khi sửa
+| # | Bài | Nguồn cho thấy | Đã sửa thành |
+|---|---|---|---|
+| 31 | physics-thermal-equilibrium | Nước lỏng không quá 100 °C ở áp suất thường | Vật nóng là nước thì tính tối đa 100 °C, có ghi chú ở thanh trượt |
+| 38 | physics-magnetic-field | Chương trình Vật lí 2018 (Thông tư 32/2018) lớp 12 không yêu cầu tính B của dây thẳng, vòng dây, ống dây | Công thức ghi là để tham khảo; liên hệ bài thi chuyển sang chiều và hình dạng đường sức từ |
+| 41 | physics-faraday-induction | Vật lí 12 KNTT, bài 16: Φ = BScosα; khung N vòng: e = −N·ΔΦ/Δt, Φ qua một vòng | Viết theo SGK; số liệu và đồ thị Φ tính cho một vòng, e không đổi |
+| 65 | bio-reaction-norm | Không tìm được nguồn cho ngưỡng 33 °C; các nguồn ghi số rất khác nhau | Chỉ ghi "chỗ da lạnh hơn thân"; ngưỡng trong mã là số minh họa. Sửa thêm: ở 35 °C, mút cơ thể từng bị tính nóng hơn thân |
+| 75 | bio-population-traits | Các trang lí thuyết Sinh 12 đã xem không gọi mật độ là "quan trọng nhất" | "một đặc trưng cơ bản" |
+
+Bài máy phát điện (#42) giữ Φ = NBScos(ωt), chỉ ghi thêm là qua cả N vòng. E0 = NBSω khớp sách.
+
+### Kiểm tra sau khi sửa (18/12/2026)
 
 - `npm test`: 46/46, trong đó có test mới cho Pb trong HCl, vi sóng 2,4 GHz, NST ở kì trung gian, mốc năm 2015 của chu trình carbon, và sai số ±0,01 MeV cho Fe-56, U-238.
 - Chụp lại các bài đã sửa bằng Chrome chạy ẩn: dãy điện hóa (Pb, HCl), sóng điện từ (2,4 GHz), cellulose, chu trình carbon, nguyên phân, năng lượng liên kết.

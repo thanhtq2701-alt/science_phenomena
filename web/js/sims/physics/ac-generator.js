@@ -7,7 +7,7 @@ export default {
   chapter: 'magnetism',
   title: 'Máy phát điện xoay chiều',
   summary: 'Khung dây quay đều trong từ trường: từ thông biến thiên điều hòa, suất điện động e = E0·sin(ωt). Xem đồ thị Φ(t), e(t) và giá trị hiệu dụng.',
-  equation: ['Φ = N·B·S·cos(ωt)', 'e = −dΦ/dt = N·B·S·ω·sin(ωt) = E0·sin(ωt)', 'E0 = N·B·S·ω ;  E = E0/√2 ;  f = ω/2π'],
+  equation: ['Φ = N·B·S·cos(ωt)  (qua cả N vòng)', 'e = −dΦ/dt = N·B·S·ω·sin(ωt) = E0·sin(ωt)', 'E0 = N·B·S·ω ;  E = E0/√2 ;  f = ω/2π'],
   keywords: ['máy phát điện', 'dòng điện xoay chiều', 'suất điện động', 'giá trị hiệu dụng', 'tần số', 'khung dây quay'],
   theory: [
     'Máy phát điện xoay chiều gồm **khung dây (phần ứng)** quay đều trong từ trường của **nam châm (phần cảm)**. Góc giữa pháp tuyến khung và B thay đổi → **từ thông biến thiên điều hòa** → suất điện động cảm ứng **hình sin**.',

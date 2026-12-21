@@ -16,7 +16,7 @@ export default {
   equation: ['Mật độ = số cá thể / diện tích (hoặc thể tích)', 'Tháp tuổi: trước sinh sản – đang sinh sản – sau sinh sản', 'Phân bố: theo nhóm (phổ biến nhất), đồng đều (cạnh tranh gay gắt), ngẫu nhiên (môi trường đồng nhất)'],
   keywords: ['đặc trưng quần thể', 'mật độ', 'kiểu phân bố', 'tháp tuổi', 'cấu trúc tuổi', 'tỉ lệ giới tính', 'kích thước quần thể'],
   theory: [
-    '**Mật độ cá thể** là số cá thể trên một đơn vị diện tích/thể tích; là đặc trưng quan trọng nhất vì ảnh hưởng tới mức sử dụng nguồn sống, tần số gặp nhau giữa đực và cái, sinh sản và tử vong.',
+    '**Mật độ cá thể** là số cá thể trên một đơn vị diện tích/thể tích; là một đặc trưng cơ bản, ảnh hưởng tới mức sử dụng nguồn sống, tần số gặp nhau giữa đực và cái, sinh sản và tử vong.',
     '**Kiểu phân bố**: **theo nhóm** (phổ biến nhất, nguồn sống tập trung, hỗ trợ nhau – đàn trâu, bụi tre); **đồng đều** (nguồn sống phân bố đều, cạnh tranh gay gắt – chim cánh cụt làm tổ, cây thông); **ngẫu nhiên** (nguồn sống đều, không cạnh tranh gay gắt – sâu trên tán cây).',
     '**Cấu trúc tuổi** biểu diễn bằng **tháp tuổi**, cho biết xu hướng phát triển của quần thể. **Tỉ lệ giới tính** thay đổi theo loài, mùa, điều kiện sống (vd muỗi đực/cái, rùa phụ thuộc nhiệt độ ấp trứng).'
   ],
