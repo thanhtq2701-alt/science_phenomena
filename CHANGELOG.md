@@ -6,6 +6,8 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 
 ## 24/12/2026
 
+- Đo nhiệt hóa hơi riêng: đổi công suất giữa chừng vẫn ra đúng giá trị L. Trước đây kết quả có thể lệch tới khoảng 24%.
+- Trình đọc màn hình đọc đúng thứ tự tiêu đề và tên của từng thanh điều hướng trên mọi trang.
 - Trình đọc màn hình đọc được tên và giá trị kèm đơn vị của mọi thanh trượt, ô chọn trong cả 81 bài.
 - Dao động tắt dần: vật rất nhẹ và lực cản lớn không còn làm hình vỡ hay hiện "NaN", kể cả khi chạy nhanh ×4.
 - Hardy – Weinberg: khi cả quần thể là aa và chọn lọc loại hết aa, bài báo không có thế hệ sau thay vì hiện "NaN".

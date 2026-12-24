@@ -155,3 +155,13 @@ test('mọi thanh trượt, ô chọn và nút bật/tắt đều có tên cho t
     }
   } finally { globalThis.document = before; }
 });
+
+test('trang web: thanh điều hướng nào cũng có tên, tiêu đề không nhảy cấp', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'web', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'web', 'js', 'app.js'), 'utf8');
+  const navs = [...html.matchAll(/<nav[^>]*>/g), ...app.matchAll(/el\('nav', \{[^}]*\}/g)].map((m) => m[0]);
+  assert.equal(navs.length, 3);
+  for (const nav of navs) assert.match(nav, /aria-label/, nav);
+  // Every page has one h1, then h2 sections; only the cards inside a section use h3
+  assert.deepEqual([...app.matchAll(/el\('(h[3-6])'/g)].map((m) => m[0]), [], 'tiêu đề phần phải là h2');
+});

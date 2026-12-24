@@ -50,7 +50,7 @@ Cần [Node.js](https://nodejs.org/) 22 trở lên.
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 89 kiểm tra tự động
+npm test           # 91 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
@@ -58,7 +58,7 @@ npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 
 `npm test` chạy tự động trên GitHub Actions khi push lên `main` và ở mỗi pull request:
 - chạy mọi bài ở giá trị mặc định, min, max của từng thanh trượt và mọi lựa chọn, bắt lỗi chạy và tọa độ vẽ NaN;
-- đối chiếu 71 nhóm đáp số với giá trị chuẩn (SGK, tính tay): hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
+- đối chiếu 72 nhóm đáp số với giá trị chuẩn (SGK, tính tay): hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
 
 ## 🧩 Cấu trúc
 

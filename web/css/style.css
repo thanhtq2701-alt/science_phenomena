@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.2; }
 h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
 h1::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--c); margin-top: 8px; }
-h3 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.section-title { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
 .muted { color: var(--muted); }
 .lead { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
 code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
@@ -86,7 +86,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
   transition: transform .15s, border-color .15s;
 }
 .sim-card:hover { transform: translateY(-2px); border-color: var(--c); }
-.sim-card h4 { font-size: 1.05rem; font-weight: 700; }
+.sim-card-title { font-size: 1.05rem; font-weight: 700; }
 .sim-card p { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; }
 .sim-card-top { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--c); color: #0b1020; }
@@ -104,7 +104,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
 .chapter { margin: 24px 0; scroll-margin-top: 80px; }
 /* Chương cuối đủ cao để bấm vào vẫn cuộn được lên sát thanh tiêu đề */
 .subject-main .chapter:last-child { min-height: calc(100vh - 110px); }
-.chapter h3 { margin-bottom: 12px; }
+.chapter .section-title { margin-bottom: 12px; }
 
 /* Sim page */
 .crumbs { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
@@ -116,7 +116,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
 .stage { display: block; width: 100%; min-width: 700px; height: 520px; }
 .stage-hint { display: none; margin: 6px 0 0; font-size: .82rem; text-align: center; color: var(--muted); }
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.panel h3 { font-size: .8rem; margin: 4px 0; }
+.panel .section-title { font-size: .8rem; margin: 4px 0; }
 .controls { display: flex; flex-direction: column; gap: 10px; }
 .ctl label { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 600; margin-bottom: 2px; }
 .ctl-val { color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -175,7 +175,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
   .stage { height: 420px; }
   .layout-side { grid-template-columns: 1fr; }
   .sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
-  .sidebar h3 { width: 100%; }
+  .sidebar .section-title { width: 100%; }
 }
 @media (max-width: 760px) {
   .stage-hint { display: block; }
