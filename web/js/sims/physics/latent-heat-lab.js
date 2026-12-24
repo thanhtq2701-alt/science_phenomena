@@ -70,7 +70,7 @@ export default {
           const pts = p.mode === 'L' ? st.data.filter((d) => d[2] >= 100) : st.data;
           const ys = pts.map((d) => p.mode === 'L' ? d[1] : d[1] - (p.correct ? d[3] : 0));
           const Emax = Math.max(10000, st.E);
-          const P = plot(g, px, 60, pw, ph, { xmin: 0, xmax: Emax / 1000, ymin: 0, ymax: p.mode === 'L' ? 320 : Math.max(60, ...ys, 0) * 1.1, xlabel: 'Q (kJ)', ylabel: p.mode === 'L' ? 'm nước (g)' : 'm nước tan (g)', title: p.mode === 'L' ? 'Khối lượng nước khi đang sôi' : 'Khối lượng đá tan (đã trừ đối chứng)' });
+          const P = plot(g, px, 60, pw, ph, { xmin: 0, xmax: Emax / 1000, ymin: 0, ymax: p.mode === 'L' ? 320 : Math.max(60, ...ys, 0) * 1.1, xlabel: 'Q (kJ)', ylabel: p.mode === 'L' ? 'm nước (g)' : 'm nước tan (g)', title: p.mode === 'L' ? 'Khối lượng nước khi đang sôi' : `Khối lượng đá tan (${p.correct ? 'đã' : 'chưa'} trừ đối chứng)` });
           pts.forEach((d, i) => circle(g, P.X(d[0] / 1000), P.Y(ys[i]), 3.5, '#fbbf24'));
           if (pts.length >= 3) {
             const n = pts.length, xs = pts.map((d) => d[0]);

@@ -35,7 +35,7 @@ export default {
     init(ctx.params);
     const step = (p) => {
       const N = st.bn > 0 ? 8 : p.N;
-      for (const q of st.pops) { if (q.p <= 0 || q.p >= 1) { q.hist.push(q.p); continue; } let cnt = 0; for (let i = 0; i < 2 * N; i++) if (Math.random() < q.p) cnt++; q.p = cnt / (2 * N); q.hist.push(q.p); if (q.hist.length > 300) q.hist.shift(); }
+      for (const q of st.pops) { if (q.p > 0 && q.p < 1) { let cnt = 0; for (let i = 0; i < 2 * N; i++) if (Math.random() < q.p) cnt++; q.p = cnt / (2 * N); } q.hist.push(q.p); if (q.hist.length > 300) q.hist.shift(); }
       st.gen++; if (st.bn > 0) st.bn--;
     };
     return {

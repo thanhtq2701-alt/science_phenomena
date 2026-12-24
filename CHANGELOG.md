@@ -22,6 +22,14 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 - Lưới thức ăn: một loài đứng riêng không còn được tính là một chuỗi thức ăn.
 - Diễn thế: nút "Cháy rừng" chỉ có tác dụng khi đã có rừng.
 - Chọn lọc tự nhiên: trục đồ thị ghi đúng số thế hệ sau thế hệ 80.
+- Định luật Boyle: nén khí thì số va chạm vào pit-tông mỗi giây tăng theo. Trước đây con số này không đổi khi thay đổi thể tích.
+- Định luật Charles và đẳng tích: khí chiếm hết bình kín, pit-tông đi đúng tới 400 °C.
+- Đo nhiệt dung riêng: nước dừng ở 100 °C, ethanol dừng ở 78 °C rồi bài đo lại từ đầu.
+- Đun nước đá: tới 150 °C thì dừng, đổi khối lượng thì đun lại từ đầu.
+- Các loại tia phóng xạ: tia β ra khỏi vùng từ trường thì đi thẳng.
+- Đo nhiệt nóng chảy riêng: tên đồ thị ghi đúng đã trừ đối chứng hay chưa.
+- Áp suất chất khí: áp kế có thang tới 1000 kPa, đủ cho áp suất lớn nhất của bài.
+- Phiêu bạt di truyền: các đường không còn chạy ra ngoài đồ thị sau 300 thế hệ.
 
 ## 21/12/2026
 

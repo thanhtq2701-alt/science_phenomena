@@ -457,3 +457,96 @@ test('Sinh: chọn lọc tự nhiên – trục thế hệ của đồ thị ch�
   const late = axis(150);
   assert.ok(late.includes('71') && late.includes('150'), 'giữ 80 thế hệ gần nhất: 71 đến 150');
 });
+
+/** Runs an existing simulation for some more seconds, at 60 steps per second */
+const advance = (inst, p, seconds, each = () => {}) => { for (let i = 0; i < seconds * 60; i++) { inst.update(1 / 60, p, i / 60); each(); } };
+const metric = (inst, p, name) => Object.fromEntries(inst.metrics(p, 0).map((r) => [r[0], r[1]]))[name];
+
+test('Lí: định luật Boyle – thể tích giảm 5 lần thì va chạm vào pit-tông mỗi giây tăng khoảng 5 lần', () => {
+  const { inst, p } = run('physics-boyle');
+  const rate = (V) => {
+    p.V = V; advance(inst, p, 4);
+    let sum = 0;
+    for (let k = 0; k < 60; k++) { advance(inst, p, 2); sum += inst.metrics(p).find((r) => /^Va chạm/.test(r[0]))[1]; }
+    return sum / 60;
+  };
+  near(rate(1) / rate(5), 5, 0.6, 'tỉ số va chạm khi V = 1 L và V = 5 L');
+});
+
+test('Lí: định luật Boyle – đường đẳng nhiệt không có đoạn nằm ngang ở mép trên đồ thị', () => {
+  for (const T of [200, 350, 500]) {
+    const { inst, p } = run('physics-boyle', { T });
+    const calls = drawCalls(inst, p), top = 60;
+    const flat = calls.filter((c, i) => i && c[0] === 'lineTo' && calls[i - 1][0] === 'lineTo' && Math.abs(c[2] - top) < 0.01 && Math.abs(calls[i - 1][2] - top) < 0.01);
+    assert.equal(flat.length, 0, `T = ${T} K: ${flat.length} đoạn nằm ngang ở p = 500 kPa`);
+  }
+});
+
+test('Lí: đẳng tích thì khí chiếm cả bình kín; đẳng áp thì cột khí tỉ lệ với T tới 400 °C', () => {
+  const rects = (mode, t) => { const { inst, p } = run('physics-charles', { mode, t }); return drawCalls(inst, p).filter((c) => c[0] === 'fillRect').slice(0, 2); };
+  const [box, gas] = rects('isochoric', 100);
+  assert.deepEqual(gas, box, 'khí phải chiếm hết bình');
+  const height = (t) => rects('isobaric', t)[1][4];
+  near(height(400) / height(27), 673 / 300, 0.001, 'cột khí ở 400 °C so với 27 °C');
+  assert.ok(height(400) <= rects('isobaric', 400)[0][4], 'pit-tông còn nằm trong xi lanh');
+});
+
+test('Lí: đo nhiệt dung riêng – chất lỏng không vượt nhiệt độ sôi, sôi thì đo lại từ đầu', () => {
+  for (const [liq, boil] of [['water', 100], ['alcohol', 78]]) {
+    const { inst, p } = run('physics-specific-heat-lab', { liq, m: 0.1, U: 12 });
+    let max = 0, last = 0, restarted = false;
+    advance(inst, p, 45, () => { const T = num(metric(inst, p, 'Nhiệt độ')); max = Math.max(max, T); if (T < last - 20) restarted = true; last = T; });
+    near(max, boil, 0.1, `${liq}: nhiệt độ cao nhất`);
+    assert.ok(restarted, `${liq}: đo lại từ đầu sau khi sôi`);
+  }
+});
+
+test('Lí: đun nước đá – hết đồ thị thì dừng ở 150 °C, đổi khối lượng thì đun lại từ đầu', () => {
+  const { inst, p } = run('physics-heating-curve', { mass: 0.2, power: 3000, scale: 60 }, { seconds: 60 });
+  const total = 0.2 * (2100 * 20 + 334000 + 4200 * 100 + 2260000 + 2000 * 50) / 1000;
+  near(num(metric(inst, p, 'Q đã cấp')), total, 0.1, 'tổng nhiệt lượng tới 150 °C');
+  const point = drawCalls(inst, p).filter((c) => c[0] === 'arc' && c[3] === 5).pop();
+  assert.ok(point[1] <= 870.01, `điểm nằm ngoài đồ thị: x = ${point[1]}`);
+  p.mass = 1; inst.onParam('mass', p);
+  assert.equal(metric(inst, p, 'Q đã cấp'), '0.0 kJ');
+  assert.equal(num(metric(inst, p, 'Nhiệt độ')), -20);
+});
+
+test('Lí: tia phóng xạ – β chỉ cong trong vùng từ trường, ra ngoài thì đi thẳng', () => {
+  const { inst, p } = run('physics-radiation-types', { B: 0.3, show: 'beta' }, { seconds: 5 });
+  const field = drawCalls(inst, p).filter((c) => c[0] === 'fillText' && /^B = /.test(c[1]));
+  assert.equal(field.length, 1);
+  const dots = () => drawCalls(inst, p).filter((c) => c[0] === 'arc' && c[3] === 2.5);
+  const frames = [dots()];
+  for (let i = 0; i < 2; i++) { inst.update(1 / 60, p, 0); frames.push(dots()); }
+  const next = (d, list) => list.find((c) => Math.hypot(c[1] - d[1], c[2] - d[2]) < 15);
+  let inside = 0, outside = 0;
+  for (const a of frames[0]) {
+    const b = next(a, frames[1]), c = b && next(b, frames[2]);
+    if (!c) continue;
+    const turn = Math.abs(Math.atan2(c[2] - b[2], c[1] - b[1]) - Math.atan2(b[2] - a[2], b[1] - a[1]));
+    if (a[1] > 530 && a[1] < 800) { outside++; assert.ok(turn < 1e-6, `β vẫn cong ở x = ${a[1]}, ngoài vùng từ trường`); }
+    if (a[1] > 120 && a[1] < 500) { inside++; assert.ok(turn > 1e-4, 'β phải cong trong từ trường'); }
+  }
+  assert.ok(inside >= 3 && outside >= 2, `đủ hạt để kiểm: ${inside} trong, ${outside} ngoài`);
+});
+
+test('Lí: đo nhiệt nóng chảy riêng – tên đồ thị nói đúng đã trừ đối chứng hay chưa', () => {
+  const title = (correct) => { const { inst, p } = run('physics-latent-heat-lab', { mode: 'lambda', correct }); return texts(inst, p).find((c) => /^Khối lượng đá tan/.test(c.s)).s; };
+  assert.match(title(true), /đã trừ đối chứng/);
+  assert.match(title(false), /chưa trừ đối chứng/);
+});
+
+test('Lí: áp suất chất khí – áp kế đủ thang cho áp suất lớn nhất', () => {
+  const { inst, m, p } = run('physics-gas-pressure', { N: 150, T: 600, V: 1 });
+  const marks = texts(inst, p).filter((c) => /^\d+$/.test(c.s)).map((c) => Number(c.s));
+  assert.ok(Math.max(...marks) >= num(m['p = nRT/V']), `áp suất ${m['p = nRT/V']} vượt thang ${Math.max(...marks)} kPa`);
+});
+
+test('Sinh: phiêu bạt di truyền – các đường không chạy ra ngoài đồ thị sau 600 thế hệ', () => {
+  for (let k = 0; k < 20; k++) {
+    const { inst, p } = run('bio-genetic-drift', { N: 100, speed: 10 }, { seconds: 60 });
+    const left = Math.min(...drawCalls(inst, p).filter((c) => c[0] === 'moveTo' || c[0] === 'lineTo').map((c) => c[1]));
+    assert.ok(left >= 59.99, `lần chạy ${k + 1}: đường vẽ tới x = ${left}, đồ thị bắt đầu ở 60`);
+  }
+});

@@ -38,7 +38,7 @@ You do not need to read Vietnamese for this one.
 ## Worth a look
 
 - **Some results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
-- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 32 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese) lists each error and fix, and some sources. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
+- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 39 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese) lists each error and fix, and some sources. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
 - **One file per simulation, one shared engine:** [`web/js/sims/`](web/js/sims) and [`web/js/core/engine.js`](web/js/core/engine.js). The site uses plain JavaScript and Canvas, with no framework.
 
 ## How it was built
@@ -67,9 +67,9 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Checks
 
-`npm test` runs 63 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 72 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
-- 46 tests check the science that students see: numbers, equations and directions. They cover 40 simulations. The other 41 are only checked for crashes and broken numbers, so they may still contain errors.
+- 55 tests check the science that students see: numbers, equations and directions. They cover 48 simulations. The other 33 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
 - The rest check the simulation files, formula display, share links and the optional server.
 

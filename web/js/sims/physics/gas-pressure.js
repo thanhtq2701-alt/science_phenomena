@@ -63,8 +63,8 @@ export default {
         const pr = n * R * p.T / (p.V / 1000) / 1000;
         const gx = Math.max(bx + bs + 90, w * 0.62), gy = 150;
         circle(g, gx, gy, 60, '#0f172a', '#e2e8f0', 3);
-        for (let i = 0; i <= 10; i++) { const a = -Math.PI * 0.75 + i / 10 * Math.PI * 1.5; const x1 = gx + Math.cos(a) * 50, y1 = gy + Math.sin(a) * 50; circle(g, x1, y1, 1.5, '#94a3b8'); if (i % 5 === 0) text(g, `${i * 60}`, gx + Math.cos(a) * 38, gy + Math.sin(a) * 38 + 4, { size: 9, align: 'center', color: COLORS.muted }); }
-        const ang = -Math.PI * 0.75 + clamp(pr / 600, 0, 1) * Math.PI * 1.5;
+        for (let i = 0; i <= 10; i++) { const a = -Math.PI * 0.75 + i / 10 * Math.PI * 1.5; const x1 = gx + Math.cos(a) * 50, y1 = gy + Math.sin(a) * 50; circle(g, x1, y1, 1.5, '#94a3b8'); if (i % 5 === 0) text(g, `${i * 100}`, gx + Math.cos(a) * 38, gy + Math.sin(a) * 38 + 4, { size: 9, align: 'center', color: COLORS.muted }); }
+        const ang = -Math.PI * 0.75 + clamp(pr / 1000, 0, 1) * Math.PI * 1.5;
         arrow(g, gx, gy, gx + Math.cos(ang) * 46, gy + Math.sin(ang) * 46, '#f87171', 2.5, 8);
         circle(g, gx, gy, 5, '#e2e8f0');
         text(g, `p = ${pr.toFixed(0)} kPa`, gx, gy + 85, { size: 14, align: 'center', weight: '700', color: COLORS.warn });
@@ -73,7 +73,7 @@ export default {
         const rx = gx - 100, rw = 200;
         bar(g, rx, gy + 150, rw, 10, clamp(st.rate / 800, 0, 1), '#38bdf8', `Va chạm lên thành / giây: ${st.rate.toFixed(0)}`);
         bar(g, rx, gy + 195, rw, 10, clamp(st.impulse / 600, 0, 1), '#fbbf24', `Tổng xung lực / giây (mô hình): ${st.impulse.toFixed(0)}`);
-        bar(g, rx, gy + 240, rw, 10, clamp(pr / 600, 0, 1), '#f87171', `Áp suất theo pV = nRT: ${pr.toFixed(0)} kPa`);
+        bar(g, rx, gy + 240, rw, 10, clamp(pr / 1000, 0, 1), '#f87171', `Áp suất theo pV = nRT: ${pr.toFixed(0)} kPa`);
         text(g, 'Ba thanh tăng/giảm cùng nhau: áp suất chính là va chạm!', rx, gy + 280, { size: 11, color: COLORS.muted });
       },
       metrics(p) { const n = p.N / 60 * 0.08; const pr = n * R * p.T / (p.V / 1000) / 1000; return [['n (mol tương ứng)', n, 3], ['p = nRT/V', `${pr.toFixed(1)} kPa`], ['Va chạm/giây (mô hình)', st.rate, 0], ['Tốc độ phân tử tương đối', Math.sqrt(p.T / 300), 2]]; }

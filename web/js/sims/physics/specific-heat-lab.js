@@ -1,7 +1,7 @@
 import { COLORS, text, label, beaker, roundRect, line, plot, polyline, circle } from '../../core/draw.js';
 import { clamp, gauss } from '../../core/engine.js';
 
-const LIQ = { water: ['Nước', 4200], oil: ['Dầu ăn', 2000], alcohol: ['Ethanol', 2500] };
+const LIQ = { water: ['Nước', 4200, 100], oil: ['Dầu ăn', 2000, Infinity], alcohol: ['Ethanol', 2500, 78] }; // name, c (J/kg·K), boiling point (°C)
 
 export default {
   id: 'physics-specific-heat-lab',
@@ -33,12 +33,13 @@ export default {
   actions: [{ key: 'rec', label: '📝 Ghi số liệu' }],
   create() {
     const R = 2; // Ω
-    const st = { T: 25, time: 0, E: 0, data: [], trace: [] };
-    const reset = () => { st.T = 25; st.time = 0; st.E = 0; st.data = []; st.trace = []; };
+    const st = { T: 25, time: 0, E: 0, data: [], trace: [], hold: 0 };
+    const reset = () => { st.T = 25; st.time = 0; st.E = 0; st.data = []; st.trace = []; st.hold = 0; };
     return {
       onParam() { reset(); },
-      action(key) { if (key === 'rec') st.data.push([st.time, st.T + gauss() * 0.15]); },
+      action(key) { if (key === 'rec' && !st.hold) st.data.push([st.time, st.T + gauss() * 0.15]); },
       update(dt, p) {
+        if (st.hold > 0) { st.hold -= dt; if (st.hold <= 0) reset(); return; }
         const sim = dt * 20; // tăng tốc thời gian
         const P = p.U * p.U / R;
         const c = LIQ[p.liq][1];
@@ -46,6 +47,7 @@ export default {
         st.T += (P - loss) * sim / (p.m * c + 80); // 80 J/K: nhiệt dung nhiệt lượng kế
         st.time += sim; st.E += P * sim;
         if (!st.trace.length || st.time - st.trace[st.trace.length - 1][0] > 5) st.trace.push([st.time, st.T]);
+        if (st.T >= LIQ[p.liq][2]) { st.T = LIQ[p.liq][2]; st.hold = 3; return; } // boiling: T stays constant, so Q = mcΔT no longer applies
         if (st.time > 900) reset();
         if (st.data.length === 0 || st.time - st.data[st.data.length - 1][0] > 60) { if (Math.floor(st.time / 60) > st.data.length) st.data.push([st.time, st.T + gauss() * 0.15]); }
       },
@@ -54,6 +56,7 @@ export default {
         const bx = 40, by = 102, bw = 170, bh = 210;
         g.fillStyle = p.insul ? 'rgba(148,163,184,0.25)' : 'rgba(148,163,184,0.06)'; roundRect(g, bx - 12, by - 6, bw + 24, bh + 18, 14); g.fill();
         beaker(g, bx, by, bw, bh, 0.75, p.liq === 'oil' ? 'rgba(250,204,21,0.45)' : p.liq === 'alcohol' ? 'rgba(226,232,240,0.3)' : 'rgba(96,165,250,0.35)', { title: `${LIQ[p.liq][0]} ${p.m} kg` });
+        if (st.hold > 0) label(g, 'Đã sôi, sắp đo lại', bx + bw / 2, by + bh - 20, { size: 11, color: COLORS.warn });
         // dây đun
         g.strokeStyle = `rgb(${Math.round(150 + Math.min(105, P * 2))},80,60)`; g.lineWidth = 3; g.beginPath(); g.moveTo(bx + 50, by - 30); g.lineTo(bx + 50, by + bh - 40); for (let i = 0; i < 6; i++) g.lineTo(bx + 50 + (i % 2 ? 30 : 0), by + bh - 40 - i * 8); g.stroke();
         // nhiệt kế
