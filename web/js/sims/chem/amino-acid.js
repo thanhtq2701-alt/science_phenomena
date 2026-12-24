@@ -51,7 +51,7 @@ export default {
         text(g, 'cathode (−)', ex + ew - 17, ey + eh - 6, { size: 10, align: 'center', color: COLORS.muted });
         line(g, ex + ew / 2, ey + 10, ex + ew / 2, ey + eh - 10, COLORS.grid, 1, [4, 4]);
         // phân tử glycine
-        const mx = ex + ew / 2 - st.pos * (ew / 400), my = ey + eh / 2;
+        const mx = ex + ew / 2 + st.pos * (ew / 400), my = ey + eh / 2;
         const form = q > 0.5 ? 'cation' : q < -0.5 ? 'anion' : 'zwitterion';
         const col = form === 'cation' ? '#f87171' : form === 'anion' ? '#60a5fa' : '#a3e635';
         g.fillStyle = col; roundRect(g, mx - 70, my - 22, 140, 44, 10); g.fill();

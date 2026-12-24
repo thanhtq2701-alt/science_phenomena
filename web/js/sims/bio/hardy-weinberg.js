@@ -50,7 +50,9 @@ export default {
       update() {},
       draw(g, w, h, p) {
         const f = st.f; const pA = f.AA + f.Aa / 2, q = 1 - pA;
-        const eq = Math.abs(f.AA - pA * pA) < 0.005 && Math.abs(f.aa - q * q) < 0.005;
+        // One round of random mating always restores p² : 2pq : q², so matching ratios are not enough: p, q must also stay constant
+        const selecting = p.sel > 0 && pA > 0 && q > 0;
+        const eq = !selecting && Math.abs(f.AA - pA * pA) < 0.005 && Math.abs(f.aa - q * q) < 0.005;
         text(g, `Thế hệ ${st.gen}`, 30, 36, { size: 14, weight: '700' });
         // quần thể: 200 cá thể
         const bx = 30, by = 60, bw = Math.min(360, w * 0.42), bh = 200;
@@ -62,7 +64,7 @@ export default {
         const rx = bx, ry = by + bh + 40, rw = bw;
         [['AA', f.AA, '#f87171', pA * pA], ['Aa', f.Aa, '#fb923c', 2 * pA * q], ['aa', f.aa, '#60a5fa', q * q]].forEach((r, i) => { const y = ry + i * 34; bar(g, rx, y + 8, rw, 10, r[1], r[2], `${r[0]} = ${r[1].toFixed(3)}  (H–W kì vọng ${r[3].toFixed(3)})`); });
         if (noSurvivors(f, p)) label(g, 'Mọi cá thể aa đều bị loại: không có thế hệ sau', rx + rw / 2, ry + 110, { size: 11.5, color: '#f87171' });
-        else label(g, eq ? 'Quần thể CÂN BẰNG Hardy–Weinberg' : 'Chưa cân bằng', rx + rw / 2, ry + 110, { size: 11.5, color: eq ? '#4ade80' : '#fbbf24' });
+        else label(g, eq ? 'Quần thể CÂN BẰNG Hardy–Weinberg' : selecting ? 'Không cân bằng: chọn lọc đang làm p và q thay đổi' : 'Chưa cân bằng', rx + rw / 2, ry + 110, { size: 11.5, color: eq ? '#4ade80' : '#fbbf24' });
         // đồ thị tần số allele theo thế hệ
         const px = bx + bw + 60, py = 60, pw = w - px - 30, ph = h - py - 70;
         if (pw > 150) {

@@ -67,9 +67,9 @@ It began in February 2026 as a small Streamlit app about vibration, kept in [`ol
 
 ## Checks
 
-`npm test` runs 50 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 55 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
-- 33 tests check the science: numbers, equations and directions that students see.
+- 38 tests check the science: numbers, equations and directions that students see.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
 - The rest check the simulation files, formula display, share links and the optional server.
 

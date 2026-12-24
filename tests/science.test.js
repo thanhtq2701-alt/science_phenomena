@@ -24,12 +24,45 @@ function run(id, override = {}, { seconds = 0, actions = [] } = {}) {
   return { inst, m, p };
 }
 const num = (v) => parseFloat(String(v).replace(',', '.'));
+/** Draws once on a fake canvas and records every call as [method, ...args], to check where things are drawn */
+function drawCalls(inst, p) {
+  const calls = [];
+  const g = new Proxy({}, { get: (_, k) => (k === 'measureText' ? () => ({ width: 10 }) : (...a) => { calls.push([k, ...a]); return { addColorStop() {} }; }), set: () => true });
+  inst.draw(g, 900, 520, p, 0);
+  return calls;
+}
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} ≠ ${b} (±${tol})`);
 
 test('Hóa: ester hóa K = 4, tỉ lệ 1:1 → hiệu suất cân bằng 2/3', () => {
   near(num(run('chem-esterification', { ratio: 1 }).m['Hiệu suất cân bằng (theo acid)']), 66.7, 0.1, 'H%');
   // dư ethanol 3:1 → hiệu suất ≈ 90,2 %
   near(num(run('chem-esterification', { ratio: 3 }).m['Hiệu suất cân bằng (theo acid)']), 90.2, 0.3, 'H% dư alcohol');
+});
+
+test('Hóa: ester hóa – chưng cất ester làm tăng độ chuyển hóa nhưng không quá 100 %', () => {
+  const after = (ratio, times) => {
+    const { inst, p } = run('chem-esterification', { ratio });
+    const settle = () => { for (let i = 1; i <= 1200; i++) inst.update(0.05, p, i * 0.05); };
+    settle();
+    for (let i = 0; i < times; i++) { inst.action('distill', p); settle(); }
+    return num(inst.metrics(p).find((r) => r[0] === 'Độ chuyển hóa hiện tại')[1]);
+  };
+  near(after(1, 0), 66.7, 0.1, 'chưa chưng cất');
+  near(after(1, 1), 74.6, 0.1, 'lấy ra 0,4 mol: (T − 0,4)·T = 4(1 − T)²');
+  assert.ok(after(1, 5) > 80 && after(1, 5) <= 100, 'tỉ lệ 1:1 tối đa 100 %');
+  assert.ok(after(0.5, 5) <= 50, 'thiếu ethanol một nửa thì tối đa 50 % acid');
+});
+
+test('Hóa: điện di glycine – cation trôi về cathode (−), anion trôi về anode (+)', () => {
+  const at = (ph) => {
+    const { inst, p } = run('chem-amino-acid', { ph, field: true }, { seconds: 5 });
+    const texts = drawCalls(inst, p).filter((c) => c[0] === 'fillText');
+    const x = (ok) => texts.find((c) => ok(String(c[1])))[2];
+    return { molecule: x((s) => /COO/.test(s)), plus: x((s) => s === '+'), minus: x((s) => s === '−') };
+  };
+  const acid = at(2), base = at(12);
+  assert.ok(Math.abs(acid.molecule - acid.minus) < Math.abs(acid.molecule - acid.plus), 'pH 2: gần cực âm hơn');
+  assert.ok(Math.abs(base.molecule - base.plus) < Math.abs(base.molecule - base.minus), 'pH 12: gần cực dương hơn');
 });
 
 test('Hóa: E° pin Zn–Cu = 1,10 V; Mg–Ag = 3,17 V', () => {
@@ -133,6 +166,19 @@ test('Lí: dao động tắt dần – khớp nghiệm chính xác khi vật r�
   near(num(free.inst.metrics(free.p).find((r) => r[0] === 'Cơ năng')[1]), 100, 1, 'cơ năng sau 10 s');
 });
 
+test('Lí: máy phát điện – khung vuông góc B thì e = 0, khung song song B thì e = E0', () => {
+  const at = (angle) => {
+    const { inst, p } = run('physics-ac-generator');
+    inst.update(angle / p.omega, p, angle / p.omega);
+    const ends = drawCalls(inst, p).filter((c) => c[0] === 'arc' && c[3] === 7); // hai cạnh khung dây; B nằm ngang
+    const m = Object.fromEntries(inst.metrics(p).map((r) => [r[0], r[1]]));
+    return { dx: Math.abs(ends[0][1] - ends[1][1]), dy: Math.abs(ends[0][2] - ends[1][2]), e: Math.abs(num(m['e tức thời'])) };
+  };
+  const start = at(0), quarter = at(Math.PI / 2);
+  near(start.e, 0, 0.01, 'α = 0'); near(start.dx, 0, 1e-6, 'α = 0: khung vuông góc B');
+  near(quarter.e, 2.4, 0.01, 'α = 90°'); near(quarter.dy, 0, 1e-6, 'α = 90°: khung song song B');
+});
+
 test('Lí: thang nhiệt độ 0 °C = 273,15 K; −40 °C = −40 °F', () => {
   assert.equal(run('physics-temperature-scales', { t: 0 }).m.Kelvin, '273.15 K');
   assert.equal(run('physics-temperature-scales', { t: -40 }).m.Fahrenheit, '-40.0 °F');
@@ -154,6 +200,16 @@ test('Sinh: Hardy–Weinberg – toàn aa và chọn lọc loại hết aa thì 
     assert.equal(m['AA / Aa / aa'], '0.000 / 0.000 / 1.000');
     assert.equal(m['Thế hệ'], 0);
   }
+});
+
+test('Sinh: Hardy–Weinberg – đang có chọn lọc thì không báo cân bằng', () => {
+  const balanced = (override) => {
+    const { inst, p } = run('bio-hardy-weinberg', override, { actions: ['gen', 'gen'] });
+    return drawCalls(inst, p).some((c) => c[0] === 'fillText' && /CÂN BẰNG/.test(c[1]));
+  };
+  assert.equal(balanced({ sel: 0 }), true);
+  assert.equal(balanced({ sel: 0.5 }), false);
+  assert.equal(balanced({ AA: 1, aa: 0, sel: 0.5 }), true, 'không có allele a thì chọn lọc không tác động');
 });
 
 test('Sinh: liên kết X – XᴬXᵃ × XᴬY → 50 % con trai bệnh, 0 % con gái bệnh', () => {
@@ -206,6 +262,21 @@ test('Sinh: kì trung gian – NST đơn trước khi nhân đôi, NST kép sau 
 
 test('Sinh: tăng trưởng logistic tiến về K', () => {
   near(num(run('bio-population-growth', { mode: 'logistic', r: 0.5, K: 500, N0: 20 }, { seconds: 25 }).m['N hiện tại']), 500, 5, 'N → K');
+});
+
+test('Sinh: tăng trưởng không giới hạn – N = N0·e^(rt), không có đoạn đi ngang', () => {
+  const { inst, p } = run('bio-population-growth', { mode: 'exp', r: 0.3, N0: 20 });
+  const read = () => { const m = Object.fromEntries(inst.metrics(p).map((r) => [r[0], num(r[1])])); return [m['Thời gian'], m['N hiện tại']]; };
+  let [t0, n0] = read(), restarted = false;
+  for (let i = 1; i <= 60 * 40; i++) {
+    inst.update(1 / 60, p, i / 60);
+    const [t, n] = read();
+    if (t < t0) { restarted = true; assert.ok(n < 25, 'chạy lại từ N0'); }
+    else if (t > t0) assert.ok(n > n0 || n < 100, `t = ${t}: N đứng yên ở ${n}`);
+    if (n > 1000 && n < 4500) near(n / (20 * Math.exp(0.3 * t)), 1, 0.03, `N(${t})`);
+    [t0, n0] = [t, n];
+  }
+  assert.ok(restarted, 'tới mép đồ thị thì chạy lại');
 });
 
 test('Công thức: điện tích ion viết lên trên, chỉ số viết xuống dưới', () => {
