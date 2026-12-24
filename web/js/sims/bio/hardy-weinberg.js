@@ -33,7 +33,10 @@ export default {
     const st = { gen: 0, hist: [] };
     const init = (p) => { const AA = clamp(p.AA, 0, 1), aa = clamp(p.aa, 0, 1 - AA); st.f = { AA, Aa: 1 - AA - aa, aa }; st.gen = 0; st.hist = [{ ...st.f }]; };
     init(ctx.params);
+    // Only aa left and selection removes every aa: nobody reproduces, so there is no next generation (W would be 0)
+    const noSurvivors = (f, p) => f.AA + f.Aa + f.aa * (1 - p.sel) === 0;
     const step = (p) => {
+      if (noSurvivors(st.f, p)) return;
       let { AA, Aa, aa } = st.f;
       // chọn lọc trước sinh sản
       const wAA = 1, wAa = 1, waa = 1 - p.sel; const W = AA * wAA + Aa * wAa + aa * waa; AA = AA * wAA / W; Aa = Aa * wAa / W; aa = aa * waa / W;
@@ -58,7 +61,8 @@ export default {
         // thanh tần số
         const rx = bx, ry = by + bh + 40, rw = bw;
         [['AA', f.AA, '#f87171', pA * pA], ['Aa', f.Aa, '#fb923c', 2 * pA * q], ['aa', f.aa, '#60a5fa', q * q]].forEach((r, i) => { const y = ry + i * 34; bar(g, rx, y + 8, rw, 10, r[1], r[2], `${r[0]} = ${r[1].toFixed(3)}  (H–W kì vọng ${r[3].toFixed(3)})`); });
-        label(g, eq ? 'Quần thể CÂN BẰNG Hardy–Weinberg' : 'Chưa cân bằng', rx + rw / 2, ry + 110, { size: 11.5, color: eq ? '#4ade80' : '#fbbf24' });
+        if (noSurvivors(f, p)) label(g, 'Mọi cá thể aa đều bị loại: không có thế hệ sau', rx + rw / 2, ry + 110, { size: 11.5, color: '#f87171' });
+        else label(g, eq ? 'Quần thể CÂN BẰNG Hardy–Weinberg' : 'Chưa cân bằng', rx + rw / 2, ry + 110, { size: 11.5, color: eq ? '#4ade80' : '#fbbf24' });
         // đồ thị tần số allele theo thế hệ
         const px = bx + bw + 60, py = 60, pw = w - px - 30, ph = h - py - 70;
         if (pw > 150) {

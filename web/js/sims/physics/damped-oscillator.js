@@ -35,8 +35,9 @@ export default {
       onParam(k, p) { if (k === 'x0') { st.x = p.x0; st.v = 0; st.t = 0; st.hist = []; } },
       action() {},
       update(dt, p) {
-        // RK4 với bước con để ổn định
-        const n = 4, hh = dt / n;
+        // RK4 với bước con để ổn định. A light mass with strong damping changes very fast (rate c/m), so take more, smaller steps
+        const rate = p.c / p.m + Math.sqrt(p.k / p.m);
+        const n = Math.max(4, Math.ceil(dt * rate / 0.2)), hh = dt / n;
         for (let i = 0; i < n; i++) {
           const [k1x, k1v] = deriv(st.x, st.v, p);
           const [k2x, k2v] = deriv(st.x + hh / 2 * k1x, st.v + hh / 2 * k1v, p);
