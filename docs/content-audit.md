@@ -190,4 +190,19 @@ Lượt này do AI thực hiện, tập trung vào hình vẽ, thông số ở m
 
 Câu "Dự đoán trước" của #38 (physics-magnetic-field) không còn cần B ~ 1/r, mà hỏi chiều kim nam châm khi đổi chiều dòng điện.
 
+## Soát 49 bài chưa có test kiến thức (24/12/2026)
+
+Lượt này do AI thực hiện: đọc mã của 49 bài chưa có test đối chiếu kiến thức, chạy lại số liệu và xem hình ở những bài nghi có lỗi. Chưa có giáo viên xem lại. Bảng dưới là 8 bài Sinh đã sửa, mỗi bài có thêm một test. Lượt này cũng tìm thấy lỗi ở 7 bài Lí và 15 bài Hóa, chưa sửa trong đợt này.
+
+| # | Bài | Lỗi | Căn cứ | Đã sửa thành |
+|---|---|---|---|---|
+| 51 | bio-dna-replication | Bấm nhân đôi tiếp thì số lần nhân đôi tăng hai lần; đổi độ dài gene vẫn giữ số đếm cũ | n lần nhân đôi cho 2ⁿ phân tử | Chỉ đếm khi nhân đôi xong; gene mới đếm lại từ 0 |
+| 53 | bio-translation | tRNA đậu trên codon kế tiếp, anticodon không khớp với codon bên dưới | A–U, G–C giữa anticodon và codon; lí thuyết của chính bài | tRNA đậu đúng codon; tRNA đầu tiên vào vị trí P, các tRNA sau vào vị trí A |
+| 56 | bio-gene-mutation | Thay một nucleotide bằng chính nó vẫn báo "đột biến đồng nghĩa" | Trình tự không đổi thì không có đột biến | Báo "Không có đột biến"; gene mới luôn khác nucleotide đang chọn |
+| 59 | bio-chromosome-mutation | Chuyển đoạn làm gene M, N xuất hiện hai lần | Chuyển đoạn tương hỗ: hai NST đổi đoạn, tổng số gene không đổi | E–F–G đổi chỗ với O–P–Q |
+| 66 | bio-pedigree | Chú thích ghi "tô đen" nhưng hình tô màu sáng | Hình vẽ của chính bài | "Tô kín màu sáng: bị bệnh" |
+| 69 | bio-natural-selection | Sau thế hệ 80, trục đồ thị vẫn ghi 0 đến 79 | Số thế hệ hiện trên cùng màn hình | Trục chạy theo số thế hệ thật |
+| 78 | bio-food-web | Bỏ một loài thì sinh vật sản xuất đứng riêng vẫn tính là một chuỗi | Chuỗi thức ăn cần ít nhất hai mắt xích | Chỉ đếm chuỗi có từ hai loài |
+| 79 | bio-succession | Đá trần cũng cháy rừng được, rồi thành diễn thế thứ sinh | Diễn thế thứ sinh bắt đầu ở nơi từng có quần xã | Chỉ cháy khi đã có cây gỗ; nếu chưa thì báo "Chưa có rừng để cháy" |
+
 Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.

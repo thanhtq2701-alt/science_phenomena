@@ -371,3 +371,89 @@ test('Sinh: hình thành loài – chỉ phân hóa khi có chướng ngại đ�
   assert.ok(run('bio-speciation', { barrier: true }, { seconds: 15 }).m['Sai khác'] > 0.25);
   assert.ok(run('bio-speciation', { barrier: false }, { seconds: 15 }).m['Sai khác'] < 0.1);
 });
+
+const texts = (inst, p) => drawCalls(inst, p).filter((c) => c[0] === 'fillText').map((c) => ({ s: c[1], x: c[2], y: c[3] }));
+
+test('Sinh: dịch mã – anticodon của tRNA nằm đúng trên codon bổ sung', () => {
+  const pair = { A: 'U', U: 'A', G: 'C', C: 'G' };
+  for (const n of [5, 8, 14]) {
+    for (let done = 0; done < n - 1; done++) {
+      const { inst, p } = run('bio-translation', { n, speed: 1 }, { seconds: done + 0.8 });
+      const drawn = texts(inst, p), bases = drawn.filter((c) => /^[AUGC]$/.test(c.s) && c.y > 300);
+      const low = Math.max(...bases.map((c) => c.y));
+      const mrna = bases.filter((c) => c.y === low), anti = bases.filter((c) => c.y > low - 36 && c.y < low - 20);
+      assert.equal(anti.length, 3, 'tRNA có ba base anticodon');
+      for (const b of anti) {
+        const below = mrna.find((c) => Math.abs(c.x - b.x) < 1);
+        assert.ok(below, `n = ${n}, codon ${done + 1}: không có base mRNA nào ngay dưới anticodon`);
+        assert.equal(below.s, pair[b.s], `n = ${n}, codon ${done + 1}: ${b.s} đứng trên ${below.s}`);
+      }
+    }
+  }
+});
+
+test('Sinh: chuyển đoạn – các gene chỉ đổi chỗ, không gene nào xuất hiện hai lần', () => {
+  const { inst, p } = run('bio-chromosome-mutation', { group: 'struct', stype: 'translocation' });
+  const genes = texts(inst, p).filter((c) => /^[A-Z]$/.test(c.s));
+  const row = (y, from, to) => genes.filter((c) => Math.abs(c.y - y) < 5 && c.x >= from && c.x < to).map((c) => c.s);
+  const before = [...row(110, 0, 900), ...row(320, 0, 340)], after = [...row(240, 0, 900), ...row(320, 340, 900)];
+  assert.equal(new Set(after).size, after.length, `gene bị lặp: ${after.join('')}`);
+  assert.deepEqual([...after].sort(), [...before].sort());
+});
+
+test('Sinh: nhân đôi DNA – mỗi lần nhân đôi chỉ đếm một lần, đổi gene thì đếm lại từ đầu', () => {
+  const { inst, p } = run('bio-dna-replication', { len: 12, speed: 4 });
+  const read = () => { const m = Object.fromEntries(inst.metrics(p)); return [m['Số lần nhân đôi'], m['Số phân tử DNA']]; };
+  const finish = () => { for (let i = 0; i < 60 * 5; i++) inst.update(1 / 60, p, 0); };
+  finish();
+  assert.deepEqual(read(), [1, 2]);
+  inst.action('again', p);
+  assert.deepEqual(read(), [1, 2], 'lần hai chưa xong');
+  finish();
+  assert.deepEqual(read(), [2, 4]);
+  p.len = 14; inst.onParam('len', p);
+  assert.deepEqual(read(), [0, 1]);
+});
+
+test('Sinh: phả hệ – chú thích khớp với hình (người bệnh tô kín màu sáng, không phải màu đen)', () => {
+  const key = sims['bio-pedigree'].equation[0];
+  assert.doesNotMatch(key, /tô đen/);
+  assert.match(key, /tô kín màu sáng: bị bệnh/);
+});
+
+test('Sinh: đột biến gene – thay một nucleotide bằng chính nó không phải là đột biến', () => {
+  const same = /thay (.) → \1/, none = /Không có đột biến/, silent = /ĐỒNG NGHĨA/;
+  for (let i = 0; i < 100; i++) {
+    const { inst, p } = run('bio-gene-mutation');
+    inst.action('new', p);
+    assert.ok(!texts(inst, p).some((c) => none.test(c.s) || same.test(c.s)), 'gene mới phải có đột biến thật');
+    let unchanged = 0;
+    for (const b of 'AUGC') {
+      p.newBase = b;
+      const drawn = texts(inst, p);
+      assert.ok(!drawn.some((c) => same.test(c.s)));
+      if (drawn.some((c) => none.test(c.s))) { unchanged++; assert.ok(!drawn.some((c) => silent.test(c.s))); }
+    }
+    assert.equal(unchanged, 1, 'đúng một trong bốn base trùng với base cũ');
+  }
+});
+
+test('Sinh: lưới thức ăn – một loài đứng riêng không phải là chuỗi thức ăn', () => {
+  assert.equal(run('bio-food-web', { focus: 'mouse', remove: false }).m['Số chuỗi thức ăn'], 7);
+  assert.equal(run('bio-food-web', { focus: 'mouse', remove: true }).m['Số chuỗi thức ăn'], 3);
+});
+
+test('Sinh: diễn thế – chỉ cháy rừng khi đã có rừng', () => {
+  const fire = (type, seconds) => run('bio-succession', { type, speed: 10 }, { seconds, actions: ['fire'] }).m;
+  assert.deepEqual(fire('primary', 0), { 'Năm': 0, 'Loại diễn thế': 'nguyên sinh' }, 'đá trần không cháy');
+  assert.deepEqual(fire('primary', 12), { 'Năm': 0, 'Loại diễn thế': 'thứ sinh' });
+  assert.ok(fire('secondary', 1.5)['Năm'] > 10, 'mới có cỏ và cây bụi');
+  assert.equal(fire('secondary', 5)['Năm'], 0);
+});
+
+test('Sinh: chọn lọc tự nhiên – trục thế hệ của đồ thị chạy theo số thế hệ thật', () => {
+  const axis = (count) => { const { inst, p } = run('bio-natural-selection', { auto: false }, { actions: Array(count).fill('gen') }); return texts(inst, p).map((c) => c.s); };
+  assert.ok(axis(20).includes('20'));
+  const late = axis(150);
+  assert.ok(late.includes('71') && late.includes('150'), 'giữ 80 thế hệ gần nhất: 71 đến 150');
+});

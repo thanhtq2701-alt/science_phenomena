@@ -33,11 +33,13 @@ export default {
     { key: 'newBase', label: 'Nucleotide thay thế / thêm', type: 'select', value: 'A', options: BASES.map((b) => [b, b]) }
   ],
   actions: [{ key: 'new', label: '🎲 Gene mới' }],
-  create() {
-    const st = { wt: wildMRNA(8), flash: 0 };
+  create(ctx) {
+    // A new gene always differs from the chosen base at the chosen position, so it starts with a real mutation
+    const fresh = (p) => { let s; do s = wildMRNA(8); while (p.type === 'sub' && s[p.pos - 1] === p.newBase); return s; };
+    const st = { wt: fresh(ctx.params), flash: 0 };
     const mutate = (p) => { const i = Math.min(p.pos - 1, st.wt.length - 1); if (p.type === 'sub') return st.wt.slice(0, i) + p.newBase + st.wt.slice(i + 1); if (p.type === 'ins') return st.wt.slice(0, i) + p.newBase + st.wt.slice(i); return st.wt.slice(0, i) + st.wt.slice(i + 1); };
     return {
-      action(key) { if (key === 'new') st.wt = wildMRNA(8); },
+      action(key, p) { if (key === 'new') st.wt = fresh(p); },
       update(dt) { st.flash = (st.flash + dt) % 1; },
       draw(g, w, h, p) {
         const mut = mutate(p);
@@ -59,7 +61,7 @@ export default {
         // mũi tên đột biến
         const ax = x0 + i0 * step + step / 2;
         arrow(g, ax, 140, ax, 168, '#f87171', 2.5);
-        label(g, p.type === 'sub' ? `thay ${st.wt[i0]} → ${p.newBase}` : p.type === 'ins' ? `thêm ${p.newBase}` : `mất ${st.wt[i0]}`, ax + 70, 154, { size: 10.5, color: '#f87171' });
+        label(g, p.type === 'sub' ? st.wt[i0] === p.newBase ? `vẫn là ${p.newBase}` : `thay ${st.wt[i0]} → ${p.newBase}` : p.type === 'ins' ? `thêm ${p.newBase}` : `mất ${st.wt[i0]}`, ax + 70, 154, { size: 10.5, color: '#f87171' });
         text(g, 'Gene đột biến → protein', 20, 196, { size: 13, weight: '700' });
         drawRow(mut, 226, 'mRNA đột biến', (i) => p.type === 'sub' ? i === i0 : p.type === 'ins' ? i >= i0 : i >= i0, '#fff');
         drawAA(muAA, 268, 'protein đột biến', wtAA);
@@ -67,7 +69,8 @@ export default {
         let kind, note;
         if (p.type === 'sub') {
           const ci = Math.floor(i0 / 3);
-          if (wtAA[ci] === muAA[ci]) { kind = 'Đột biến ĐỒNG NGHĨA (câm)'; note = 'codon mới mã hóa cùng amino acid nhờ tính thoái hóa của mã di truyền → protein không đổi.'; }
+          if (st.wt[i0] === p.newBase) { kind = 'Không có đột biến'; note = `vị trí ${p.pos} vốn đã là ${p.newBase}. Hãy chọn nucleotide khác để tạo đột biến.`; }
+          else if (wtAA[ci] === muAA[ci]) { kind = 'Đột biến ĐỒNG NGHĨA (câm)'; note = 'codon mới mã hóa cùng amino acid nhờ tính thoái hóa của mã di truyền → protein không đổi.'; }
           else if (muAA[ci] === 'STOP') { kind = 'Đột biến VÔ NGHĨA'; note = 'codon mới là codon kết thúc → chuỗi polypeptide ngắn lại, thường mất chức năng.'; }
           else if (ci === 0) { kind = 'Mất codon mở đầu'; note = 'không còn AUG → dịch mã không khởi đầu được tại vị trí này.'; }
           else { kind = 'Đột biến SAI NGHĨA'; note = 'một amino acid bị thay bằng amino acid khác (ví dụ Glu → Val gây hồng cầu hình liềm).'; }

@@ -5,7 +5,7 @@ const STRUCT = {
   deletion: { name: 'Mất đoạn', wt: 'ABCDEFG', mut: 'ABCFG', wtHi: [3, 4], mutHi: [], note: 'Mất đoạn D–E → mất gene, thường gây chết hoặc giảm sức sống (hội chứng tiếng mèo kêu: mất đoạn NST 5). Ứng dụng: loại bỏ gene không mong muốn.' },
   duplication: { name: 'Lặp đoạn', wt: 'ABCDEFG', mut: 'ABCDEDEFG', wtHi: [3, 4], mutHi: [5, 6], note: 'Đoạn D–E lặp lại → tăng/giảm biểu hiện tính trạng (lặp đoạn ở lúa mạch làm tăng hoạt tính amylase).' },
   inversion: { name: 'Đảo đoạn', wt: 'ABCDEFG', mut: 'ABEDCFG', wtHi: [2, 3, 4], mutHi: [2, 3, 4], note: 'Đoạn C–D–E đứt ra, quay 180° rồi nối lại → trật tự gene thay đổi, ít ảnh hưởng sức sống nhưng giảm khả năng sinh sản.' },
-  translocation: { name: 'Chuyển đoạn', wt: 'ABCDEFG', mut: 'ABCDMN', wtHi: [4, 5, 6], mutHi: [4, 5], note: 'Đoạn E–F–G chuyển sang NST khác (nhận M–N). Chuyển đoạn lớn thường gây chết; chuyển đoạn nhỏ có thể có lợi (chuyển gene).' }
+  translocation: { name: 'Chuyển đoạn', wt: 'ABCDEFG', mut: 'ABCDOPQ', wtHi: [4, 5, 6], mutHi: [4, 5, 6], note: 'Đoạn E–F–G đổi chỗ với đoạn O–P–Q của một NST không tương đồng (chuyển đoạn tương hỗ). Chuyển đoạn lớn thường gây chết; chuyển đoạn nhỏ có thể có lợi (chuyển gene).' }
 };
 const NUM = {
   trisomy: { name: 'Thể ba (2n + 1)', desc: 'Một cặp NST có 3 chiếc. Hội chứng Down: 3 NST số 21.', extra: 1, all: false },
@@ -52,7 +52,7 @@ export default {
           drawChromosome(g, 60, 110, s.wt, 'NST bình thường', s.wtHi);
           arrow(g, 200, 150, 200, 190, '#fbbf24', 3);
           drawChromosome(g, 60, 240, s.mut, 'NST đột biến', s.mutHi);
-          if (p.stype === 'translocation') { drawChromosome(g, 60, 320, 'MN', 'NST khác (trước)', null); drawChromosome(g, 360, 320, 'MNEFG', 'NST khác (sau)', [2, 3, 4]); }
+          if (p.stype === 'translocation') { drawChromosome(g, 60, 320, 'MNOPQ', 'NST khác (trước)', [2, 3, 4]); drawChromosome(g, 360, 320, 'MNEFG', 'NST khác (sau)', [2, 3, 4]); }
           g.fillStyle = 'rgba(30,41,59,0.7)'; roundRect(g, 30, h - 120, w - 60, 90, 10); g.fill();
           wrap(g, s.note, 46, h - 92, w - 92, 12, COLORS.muted);
           text(g, `Số gene: ${s.wt.length} → ${s.mut.length}`, 46, h - 42, { size: 11.5, color: COLORS.text });
@@ -94,7 +94,7 @@ function rod(g, x, y, color, len, hi = false) { g.strokeStyle = color; g.lineWid
 function drawChromosome(g, x, y, genes, title, hi) {
   const unit = 40; text(g, title, x, y - 26, { size: 11.5, color: COLORS.muted });
   line(g, x - 10, y, x + genes.length * unit + 10, y, '#94a3b8', 10);
-  const cols = { A: '#f87171', B: '#fb923c', C: '#fbbf24', D: '#4ade80', E: '#38bdf8', F: '#818cf8', G: '#c084fc', M: '#f472b6', N: '#2dd4bf' };
+  const cols = { A: '#f87171', B: '#fb923c', C: '#fbbf24', D: '#4ade80', E: '#38bdf8', F: '#818cf8', G: '#c084fc', M: '#f472b6', N: '#2dd4bf', O: '#a3e635', P: '#facc15', Q: '#fda4af' };
   for (let i = 0; i < genes.length; i++) { const gx = x + i * unit; g.fillStyle = cols[genes[i]] || '#94a3b8'; roundRect(g, gx + 4, y - 12, unit - 8, 24, 5); g.fill(); text(g, genes[i], gx + unit / 2, y + 1, { size: 12, align: 'center', baseline: 'middle', color: '#0b1020', weight: '800' }); if (hi && hi.includes(i)) { g.strokeStyle = '#fff'; g.lineWidth = 2; roundRect(g, gx + 2, y - 14, unit - 4, 28, 6); g.stroke(); } }
   circle(g, x + (genes.startsWith('M') ? 1 : 2) * unit, y, 5, '#0b1020', '#e2e8f0'); // centromere sits between two genes
 }

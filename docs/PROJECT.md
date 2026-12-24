@@ -74,7 +74,7 @@ Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì s
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 41 test. 38 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
+- `tests/science.test.js`: 49 test. 46 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai

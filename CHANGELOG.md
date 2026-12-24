@@ -14,6 +14,14 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 - Tăng trưởng quần thể: đường cong không giới hạn (chữ J) không còn đi ngang ở 5000 cá thể.
 - Ester hóa: chưng cất ester nhiều lần, độ chuyển hóa tăng dần nhưng không vượt quá 100%.
 - Từ trường của dòng điện: câu "Dự đoán trước" mới, đúng phạm vi lớp 12.
+- Dịch mã: tRNA đậu đúng trên codon của nó, ribosome phủ vị trí P và vị trí A. Trước đây tRNA nằm lệch sang codon kế tiếp.
+- Đột biến nhiễm sắc thể: hình chuyển đoạn cho thấy hai đoạn đổi chỗ cho nhau, không gene nào bị lặp.
+- Nhân đôi DNA: mỗi lần nhân đôi chỉ được đếm một lần.
+- Phả hệ: chú thích ghi đúng kí hiệu người bệnh trên hình (tô kín màu sáng).
+- Đột biến gene: chọn đúng nucleotide đang có thì bài báo "Không có đột biến" thay vì "đồng nghĩa".
+- Lưới thức ăn: một loài đứng riêng không còn được tính là một chuỗi thức ăn.
+- Diễn thế: nút "Cháy rừng" chỉ có tác dụng khi đã có rừng.
+- Chọn lọc tự nhiên: trục đồ thị ghi đúng số thế hệ sau thế hệ 80.
 
 ## 21/12/2026
 

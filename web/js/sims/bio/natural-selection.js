@@ -64,8 +64,9 @@ export default {
           bar(g, rx, 96, rw, 12, pD, '#1c1917', `p(D) = ${pD.toFixed(3)}`); bar(g, rx, 130, rw, 12, 1 - pD, '#e7e5e4', `q(d) = ${(1 - pD).toFixed(3)}`);
           text(g, `Kiểu hình: ${nDark} tối / ${st.pop.length - nDark} sáng`, rx, 170, { size: 11.5, color: COLORS.muted });
           const px = rx, py = 200, pw = rw, ph = h - py - 60;
-          const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: Math.max(10, st.hist.length - 1), ymin: 0, ymax: 1, xlabel: 'thế hệ', ylabel: 'p(D)', title: 'Tần số allele qua các thế hệ' });
-          polyline(g, st.hist.map((v, i) => [P.X(i), P.Y(v)]), '#4ade80', 2.5);
+          const g0 = st.gen - st.hist.length + 1;
+          const P = plot(g, px, py, pw, ph, { xmin: g0, xmax: Math.max(g0 + 10, st.gen), ymin: 0, ymax: 1, xlabel: 'thế hệ', ylabel: 'p(D)', title: 'Tần số allele qua các thế hệ' });
+          polyline(g, st.hist.map((v, i) => [P.X(g0 + i), P.Y(v)]), '#4ade80', 2.5);
           text(g, `Độ thích nghi: dạng tối w = ${Math.max(0, 1 - p.pred * (1 - p.bg) * 2).toFixed(2)}, dạng sáng w = ${Math.max(0, 1 - p.pred * p.bg * 2).toFixed(2)}`, rx, h - 20, { size: 10.5, color: COLORS.muted });
         }
       },

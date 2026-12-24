@@ -25,7 +25,7 @@ export default {
   chapter: 'mendel',
   title: 'Phân tích phả hệ và di truyền học người',
   summary: 'Đọc sơ đồ phả hệ 3 thế hệ cho bệnh bạch tạng (lặn NST thường), tật ngón ngắn (trội) và máu khó đông (lặn trên X). Bật "hiện kiểu gene" để kiểm tra suy luận và tính xác suất con cặp vợ chồng thế hệ II bị bệnh.',
-  equation: ['Kí hiệu: □ nam, ○ nữ, tô đen: bị bệnh, chấm giữa: mang gene', 'Bố mẹ bình thường sinh con bệnh → bệnh do gene lặn', 'Gene lặn trên X: con trai bệnh nhận Xᵃ từ mẹ'],
+  equation: ['Kí hiệu: □ nam, ○ nữ, tô kín màu sáng: bị bệnh, chấm giữa: mang gene', 'Bố mẹ bình thường sinh con bệnh → bệnh do gene lặn', 'Gene lặn trên X: con trai bệnh nhận Xᵃ từ mẹ'],
   keywords: ['phả hệ', 'di truyền người', 'bạch tạng', 'máu khó đông', 'gene trội', 'gene lặn', 'tư vấn di truyền', 'xác suất'],
   theory: [
     'Ở người khó lai thí nghiệm, nên dùng **phương pháp phả hệ**: theo dõi sự di truyền một tính trạng qua nhiều thế hệ của một gia đình để xác định tính trạng **trội hay lặn**, do gene trên **NST thường hay NST giới tính**.',
