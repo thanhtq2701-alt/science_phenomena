@@ -2,6 +2,8 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duyệt cách sửa. Chưa có giáo viên xem lại.
+
 ## 24/12/2026
 
 - Dao động tắt dần: vật rất nhẹ và lực cản lớn không còn làm hình vỡ hay hiện "NaN", kể cả khi chạy nhanh ×4.
@@ -23,7 +25,7 @@ Những thay đổi người xem thấy được trên https://science-phenomeno
 **Soát lại kiến thức cả 81 bài, sửa các chỗ chưa đúng**
 
 - Phức chất: phương trình Cu2+ tác dụng với NH3 được viết cân bằng đầy đủ.
-- Ester hóa: mùi của ester ghi đúng như SGK (isoamyl acetate mùi chuối chín, ethyl butyrate mùi dứa).
+- Ester hóa: sửa mùi của ester (isoamyl acetate mùi chuối chín, ethyl butyrate mùi dứa).
 - Sóng điện từ: tần số 2,4 GHz của Wi-Fi và lò vi sóng nay nằm đúng trong vùng vi sóng (1 mm – 1 m).
 - Dãy điện hóa: thanh Pb nhúng vào HCl loãng gần như không phản ứng, vì PbCl2 ít tan phủ kín bề mặt.
 - Năng lượng liên kết của Fe-56, Ni-62, U-235, U-238 dùng số liệu đo.

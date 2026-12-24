@@ -1,5 +1,7 @@
 # 🌐 Interactive Vibration Lab (Streamlit)
 
+> Archived first version (February 2026), replaced by the site in `web/`. The "Live Physics Metrics" described below (natural frequency, damping ratio, system state) were never built in this version. Known problems are listed in `docs/LEGACY_REVIEW.md` (in Vietnamese).
+
 This web application transforms the theoretical mass-spring-damper model into an interactive dashboard. It allows engineers and students to visualize mechanical vibrations in real-time without modifying Python code.
 
 ## 🚀 Web Interface Usage

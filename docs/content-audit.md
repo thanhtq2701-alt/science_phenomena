@@ -2,6 +2,8 @@
 
 Ngày rà: 17/12/2026, trên bản `main` sau PR #8. Các phần từ đầu tới hết "Bảng chi tiết" ghi nghi vấn đúng như lúc rà, chưa sửa gì. Kết quả sau khi người duyệt cho sửa (18/12/2026) nằm ở phần cuối, [Kết quả xử lí](#kết-quả-xử-lí-18122026).
 
+Người rà: AI (Claude) tìm lỗi, Thanh duyệt cách sửa. Chưa có giáo viên xem lại.
+
 **Cách rà**
 
 - Đọc từng file trong `web/js/sims/`: phương trình (`equation`), lí thuyết (`theory`), gợi ý quan sát (`observe`), liên hệ bài thi (`exam`), câu "Dự đoán trước" (`quiz`) cùng đáp án, và các bảng hằng số trong mã.

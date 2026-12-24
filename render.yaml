@@ -16,4 +16,4 @@ services:
         name: Cache-Control
         value: public, max-age=3600
 # Muốn có form góp ý thì đổi sang Web Service: runtime node, buildCommand "npm ci --omit=dev && npm run catalog",
-# startCommand "npm start", healthCheckPath /healthz (xem README).
+# startCommand "npm start", healthCheckPath /healthz (xem README.vi.md).

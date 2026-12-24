@@ -1,86 +1,100 @@
-# 🔬 Science Lab – Phòng thí nghiệm ảo Hóa · Lí · Sinh lớp 12
+# Science Lab
 
 [![CI](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml)
-![Mô phỏng](https://img.shields.io/badge/m%C3%B4%20ph%E1%BB%8Fng-81-4ade80)
-![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Canvas-f7df1e?logo=javascript&logoColor=black)
+![Node 22 or later](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**Bước vào phòng thí nghiệm không giới hạn.** Phản ứng hóa học bùng lên, từ trường hiện hình, DNA tự nhân đôi, ngay trên trình duyệt. Kéo thanh trượt, bấm nút và nhìn khoa học vận hành trước mắt bạn.
+Science Lab is a free website with 81 interactive chemistry, physics and biology simulations for Grade 12 students in Vietnam.
 
-81 mô phỏng tương tác cho chương trình Hóa – Lí – Sinh lớp 12. JavaScript thuần + Canvas, không cần cài đặt.
+**Open it: https://science-phenomenons.onrender.com** (the site is in Vietnamese; no account needed)
 
-Một công trình của Thanh's City: [Trường học](https://thanhcity.onrender.com/#truong-hoc).
+![Simulation of a ribosome moving along a strand of mRNA, with sliders and a prediction question on the right](docs/images/bio-translation.png)
 
-## 🌐 Dùng thử
+*Translation, one of the biology simulations. The ribosome moves along the mRNA, tRNA brings amino acids, and the protein chain grows. The panel on the right has the controls, then the prediction question.*
 
-| Link | Ghi chú |
-|---|---|
-| **https://science-phenomenons.onrender.com** | Đầy đủ 81 mô phỏng. Render Static Site: mở nhanh, không bị ngủ. |
+## Try this first
 
-## 📸 Hình ảnh
+You do not need to read Vietnamese for this one.
 
-**Dịch mã**: ribosome trượt trên mRNA, tRNA mang amino acid tới, chuỗi polypeptide dài dần.
+1. Open the [zinc–copper battery](https://science-phenomenons.onrender.com/#/sim/chem-galvanic-cell). A question covers the drawing; press the lower button, **"Bỏ qua, xem luôn"** (skip and watch).
+2. Electrons flow from zinc (Zn) to copper (Cu). The voltmeter shows **1,10 V**. Vietnamese uses a decimal comma, so this is 1.10 V.
+3. In the second dropdown, change **Cu** to **Ag** (silver). The voltage rises to **1,56 V**.
 
-![Mô phỏng dịch mã: ribosome, tRNA và chuỗi polypeptide](docs/images/bio-translation.png)
+On a phone, swipe the drawing sideways to see all of it.
 
-**Mô hình động học phân tử**: kéo nhiệt độ để thấy chất rắn chuyển sang lỏng rồi khí.
+## What is inside
 
-![Mô phỏng mô hình động học phân tử ở thể khí](docs/images/physics-kinetic-model.png)
-
-**Lên men glucose**: ở 70 °C enzyme của nấm men bị biến tính, quá trình lên men dừng lại.
-
-![Mô phỏng lên men glucose thành ethanol](docs/images/chem-fermentation.png)
-
-## ✨ Có gì bên trong
-
-| Môn | Số bài | Ví dụ |
+| Subject | Simulations | Examples |
 |---|---|---|
-| ⚗️ Hóa học 12 | 26 | ester hóa, tráng bạc, xà phòng hóa, pin Galvani, điện phân, ăn mòn, nước cứng, phức chất, **chuẩn độ KMnO4** |
-| 🧲 Vật lí 12 | 24 | mô hình động học phân tử, định luật chất khí, định luật I, cảm ứng điện từ, máy biến áp, phóng xạ, **3 bài thực hành đo đại lượng** |
-| 🧬 Sinh học 12 | 31 | nhân đôi DNA, phiên mã, dịch mã, operon Lac, Mendel, phả hệ, Hardy–Weinberg, chọn lọc tự nhiên, Miller–Urey, sinh thái |
+| Chemistry | 26 | batteries, electrolysis, esters, metals, titration |
+| Physics | 24 | heat, gas laws, magnetic fields, induction, radioactivity |
+| Biology | 31 | DNA, protein synthesis, Mendel's crosses, evolution, ecology |
 
-Mỗi bài có: câu hỏi "Dự đoán trước", hình động, bảng điều khiển, số liệu tức thời, phương trình/công thức, giải thích, gợi ý "Hãy thử & quan sát" và "Liên hệ bài thi". Bảng đối chiếu từng chương SGK với từng bài: [docs/PROJECT.md](docs/PROJECT.md).
+79 follow Vietnam's 2018 national curriculum for Grade 12. Two physics simulations, a damped spring and a thin lens, are extras. Every simulation has a prediction question, controls, live numbers, the formulas, a short explanation and exam notes.
 
-## 🏃 Chạy trên máy
+| Molecules in a gas | Glucose fermentation |
+|---|---|
+| ![Gas molecules spread out in a box at 610 K](docs/images/physics-kinetic-model.png) | ![Flask of glucose and yeast at 70 °C with an empty product graph](docs/images/chem-fermentation.png) |
+| *Raising the temperature turns the solid into a liquid, then a gas.* | *At 70 °C the yeast enzymes are destroyed, so fermentation stops.* |
 
-Cần [Node.js](https://nodejs.org/) 22 trở lên.
+## Worth a look
+
+- **Results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
+- **The accuracy review is public.** Its first pass questioned 18 of the 81 simulations. Later checks found more, and 22 were corrected. Errors, sources and fixes are listed in [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese).
+- **One file per simulation, one shared engine:** [`web/js/sims/`](web/js/sims) and [`web/js/core/engine.js`](web/js/core/engine.js). The site uses plain JavaScript and Canvas, with no framework.
+
+## How it was built
+
+It began in February 2026 as a small Streamlit app about vibration, kept in [`old/streamlit/`](old/streamlit). In November 2026 it was rebuilt in JavaScript as this site.
+
+**What AI did**
+
+- Claude (through Claude Code) wrote most of the code and searched the content for errors. GitHub Copilot helped with small changes, such as [PR #10](https://github.com/thanhtq2701-alt/science_phenomena/pull/10).
+- Gemini helped with the first version, the Streamlit app.
+- 12 commits from November 2026 name Claude as co-author. Later commits do not carry that line, although AI was still used.
+
+**What I did**
+
+- Chose the topics and compiled the content from textbooks.
+- Came up with the interface ideas, then developed them with AI: the prediction question that covers each simulation ([PR #2](https://github.com/thanhtq2701-alt/science_phenomena/pull/2)) and the phone layout ([PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5)).
+- Reviewed the errors AI found and approved the fixes ([PR #9](https://github.com/thanhtq2701-alt/science_phenomena/pull/9), [PR #11](https://github.com/thanhtq2701-alt/science_phenomena/pull/11)).
+- Opened the site on iPhone, Samsung, Oppo and Bphone phones.
+
+**What nobody has checked yet**
+
+- No teacher has reviewed the science or the wording of the questions.
+- No class or teacher has used it yet.
+
+## Checks
+
+`npm test` runs 50 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+
+- 33 tests check the science: numbers, equations and directions that students see.
+- One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
+- The rest check the simulation files, formula display, share links and the optional server.
+
+## Limits
+
+- The site is only in Vietnamese.
+- The simulations are simplified models for learning, not research tools.
+- The tests do not name the book or page behind each standard value.
+- Sliders and dropdowns have no names for screen readers yet.
+- The site sets no cookies and has no analytics. It loads one font from Google.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 22 or later.
 
 ```bash
+git clone https://github.com/thanhtq2701-alt/science_phenomena.git
+cd science_phenomena
 npm install
-npm start          # mở http://localhost:3000
-npm test           # 50 kiểm tra tự động
-npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
+npm test
+npm start          # then open http://localhost:3000
 ```
 
-## ✅ Kiểm tra chất lượng
+## Author and licence
 
-`npm test` chạy tự động trên GitHub Actions khi push lên `main` và ở mỗi pull request:
-- chạy mọi bài ở giá trị mặc định, min, max của từng thanh trượt và mọi lựa chọn, bắt lỗi chạy và tọa độ vẽ NaN;
-- đối chiếu 33 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
+Made by Tran Quoc Thanh ([GitHub](https://github.com/thanhtq2701-alt)), a Grade 12 student. [MIT licence](LICENSE).
 
-## 🧩 Cấu trúc
-
-```text
-science_phenomena/
-├── web/            # Giao diện: index.html, css/, js/app.js (router), js/core/, js/sims/<môn>/
-├── data/           # curriculum.json (môn → chương), catalog.json (sinh tự động)
-├── server/         # Express: phục vụ web, /api/health, /api/feedback, /api/stats
-├── tests/          # node --test
-├── tools/          # build-catalog.js, build-static.js
-├── docs/           # PROJECT.md (kiến trúc, danh sách bài), LEGACY_REVIEW.md
-└── old/            # Bản Streamlit (Python) đầu tiên, giữ để tham chiếu
-```
-
-**Thêm một bài**: tạo `web/js/sims/<chem|physics|bio>/<ten-bai>.js` theo mẫu trong [docs/PROJECT.md](docs/PROJECT.md), thêm đường dẫn vào `web/js/core/registry.js`, chạy `npm test`.
-
-## 🚀 Deploy trên Render
-
-**Static Site** (đang dùng, cấu hình trong `render.yaml`): New → Blueprint → chọn repo. Build `npm run build`, Publish directory `dist`. Không ngủ, mở nhanh; form góp ý tự ẩn vì không có server.
-
-**Web Service** (nếu muốn có form góp ý và thống kê lượt mở bài): Build `npm ci --omit=dev && npm run catalog`, Start `npm start`, Health Check `/healthz`. Dữ liệu lưu file tạm trong `var/`, mất khi Render khởi động lại.
-
-Upstash Redis là tùy chọn: đặt `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` cho Web Service nếu muốn góp ý không bị mất.
-
-## 👤 Tác giả
-
-Trần Quốc Thành · [GitHub](https://github.com/thanhtq2701-alt)
+Vietnamese version, with deployment notes: [README.vi.md](README.vi.md).
