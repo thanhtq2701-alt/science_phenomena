@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSims } from '../tools/build-catalog.js';
+import { buildControls, fmtVal } from '../web/js/core/ui.js';
+import { formula } from '../web/js/core/draw.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const curriculum = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'curriculum.json'), 'utf8'));
@@ -118,4 +120,38 @@ test('create/update/draw/metrics chạy không lỗi (mọi tổ hợp select)',
       inst.draw(g, 900, 520, params, t);
     }
   }
+});
+
+test('mọi thanh trượt, ô chọn và nút bật/tắt đều có tên cho trình đọc màn hình', () => {
+  // Just enough of the DOM for buildControls
+  class FakeNode {
+    constructor(tag) { this.nodeType = 1; this.tag = tag; this.attrs = {}; this.children = []; this.on = {}; }
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'value') this.value = String(v); }
+    addEventListener(name, fn) { this.on[name] = fn; }
+    append(...nodes) { for (const n of nodes) { n.parent = this; this.children.push(n); } }
+    set textContent(s) { this.children = [{ nodeType: 3, text: s }]; }
+    get textContent() { return this.children.map((c) => c.text ?? c.textContent).join(''); }
+    all() { return [this, ...this.children.flatMap((c) => (c.all ? c.all() : []))]; }
+  }
+  const before = globalThis.document;
+  globalThis.document = { createElement: (tag) => new FakeNode(tag), createTextNode: (text) => ({ nodeType: 3, text }) };
+  try {
+    for (const s of sims) {
+      const params = Object.fromEntries((s.params || []).map((p) => [p.key, p.value]));
+      const nodes = buildControls(s, params, () => {}).all();
+      const fields = nodes.filter((n) => n.tag === 'input' || n.tag === 'select');
+      assert.equal(fields.length, (s.params || []).length, s.id);
+      const ids = fields.map((f) => f.attrs.id).filter(Boolean);
+      assert.equal(new Set(ids).size, ids.length, `${s.id}: id bị trùng`);
+      fields.forEach((f, i) => {
+        const p = s.params[i], own = nodes.find((n) => n.tag === 'label' && f.attrs.id && n.attrs.for === f.attrs.id);
+        const name = f.attrs['aria-label'] ?? own?.textContent ?? (f.parent.tag === 'label' ? f.parent.textContent : '');
+        assert.equal(name, formula(p.label), `${s.id}.${p.key}: thiếu tên`);
+        if (f.attrs.type !== 'range') return;
+        assert.equal(f.attrs['aria-valuetext'], fmtVal(p.value, p), `${s.id}.${p.key}: giá trị đọc lên phải có đơn vị`);
+        f.value = String(p.max); f.on.input();
+        assert.equal(f.attrs['aria-valuetext'], fmtVal(p.max, p), `${s.id}.${p.key}: giá trị đọc lên phải đổi theo thanh trượt`);
+      });
+    }
+  } finally { globalThis.document = before; }
 });

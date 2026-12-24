@@ -17,25 +17,27 @@ export function buildControls(sim, params, onChange) {
   const box = el('div', { class: 'controls' });
   for (const s of sim.params || []) {
     const type = s.type || 'range';
+    const id = 'ctl-' + s.key; // ties each visible label to its control, also for screen readers
     const row = el('div', { class: 'ctl' });
     if (type === 'range') {
       const val = el('span', { class: 'ctl-val' }, fmtVal(params[s.key], s));
-      const input = el('input', { type: 'range', min: s.min, max: s.max, step: s.step ?? 1, value: params[s.key] });
+      const input = el('input', { type: 'range', min: s.min, max: s.max, step: s.step ?? 1, value: params[s.key], id, 'aria-label': formula(s.label), 'aria-valuetext': fmtVal(params[s.key], s) });
       input.addEventListener('input', () => {
         const v = parseFloat(input.value);
         val.textContent = fmtVal(v, s);
+        input.setAttribute('aria-valuetext', fmtVal(v, s));
         onChange(s.key, v);
       });
-      row.append(el('label', {}, el('span', {}, formula(s.label)), val), input);
+      row.append(el('label', { for: id }, el('span', {}, formula(s.label)), val), input);
       if (s.help) row.append(el('div', { class: 'ctl-help' }, formula(s.help)));
     } else if (type === 'select') {
-      const sel = el('select', {});
+      const sel = el('select', { id });
       for (const [v, lbl] of s.options) sel.append(el('option', { value: v, selected: String(v) === String(params[s.key]) ? '' : undefined }, formula(lbl)));
       sel.addEventListener('change', () => {
         const opt = s.options.find((o) => String(o[0]) === sel.value);
         onChange(s.key, opt ? opt[0] : sel.value);
       });
-      row.append(el('label', {}, el('span', {}, formula(s.label))), sel);
+      row.append(el('label', { for: id }, el('span', {}, formula(s.label))), sel);
       if (s.help) row.append(el('div', { class: 'ctl-help' }, formula(s.help)));
     } else if (type === 'toggle') {
       const input = el('input', { type: 'checkbox' });
