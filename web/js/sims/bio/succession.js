@@ -1,10 +1,14 @@
 import { COLORS, text, label, circle, roundRect, bar, mixColor } from '../../core/draw.js';
 import { clamp } from '../../core/engine.js';
 
-// name, first year, biomass (index into BIOMASS: words only, because no source was found for t/ha values)
-const STAGES_PRIMARY = [['Đá trần / dung nham', 0, 0], ['Địa y, rêu', 5, 1], ['Cỏ, cây thân thảo', 20, 2], ['Cây bụi', 50, 3], ['Cây gỗ ưa sáng', 100, 4], ['Rừng ổn định (đỉnh cực)', 200, 4]];
-const STAGES_SECONDARY = [['Đất trống sau cháy/khai thác', 0, 0], ['Cỏ dại', 2, 2], ['Cây bụi', 10, 3], ['Cây gỗ ưa sáng', 30, 4], ['Rừng thứ sinh', 80, 4], ['Rừng ổn định (đỉnh cực)', 150, 4]];
-const BIOMASS = ['gần như không có', 'rất ít', 'ít', 'vừa', 'lớn'];
+// name, first year, then biomass, species and soil as indexes into WORDS (words only, because no source was found for numbers)
+const STAGES_PRIMARY = [['Đá trần / dung nham', 0, 0, 0, 0], ['Địa y, rêu', 5, 1, 1, 1], ['Cỏ, cây thân thảo', 20, 2, 2, 2], ['Cây bụi', 50, 3, 3, 3], ['Cây gỗ ưa sáng', 100, 4, 4, 4], ['Rừng ổn định (đỉnh cực)', 200, 4, 4, 4]];
+const STAGES_SECONDARY = [['Đất trống sau cháy/khai thác', 0, 0, 1, 2], ['Cỏ dại', 2, 2, 2, 2], ['Cây bụi', 10, 3, 3, 3], ['Cây gỗ ưa sáng', 30, 4, 4, 3], ['Rừng thứ sinh', 80, 4, 4, 4], ['Rừng ổn định (đỉnh cực)', 150, 4, 4, 4]];
+const WORDS = {
+  biomass: ['gần như không có', 'rất ít', 'ít', 'vừa', 'lớn'],
+  species: ['chưa có', 'rất ít', 'ít', 'vừa', 'nhiều'],
+  soil: ['chưa có đất', 'rất mỏng', 'mỏng', 'vừa', 'dày']
+};
 const FOREST_YEAR = { primary: 100, secondary: 30 }; // first stage with trees in each list above
 
 export default {
@@ -49,8 +53,8 @@ export default {
         const gx = 30, gy = 60, gw = w - 60, gh = h - 200;
         g.fillStyle = mixColor('#0c4a6e', '#38bdf8', 0.3); roundRect(g, gx, gy, gw, gh, 10); g.fill();
         const groundY = gy + gh - 40;
-        const soil = st.type === 'primary' ? level * 30 : 10 + level * 25;
-        g.fillStyle = '#57534e'; g.fillRect(gx, groundY, gw, 40); g.fillStyle = '#78350f'; g.fillRect(gx, groundY - soil * 0.3, gw, soil * 0.3 + 4);
+        const soil = st.type === 'primary' ? level * 30 : 10 + level * 25; // drawing only
+        g.fillStyle = '#57534e'; g.fillRect(gx, groundY, gw, 40); g.fillStyle = '#78350f'; g.fillRect(gx, groundY - soil * 0.3, gw, soil * 0.3);
         const rnd = (i) => ((i * 9301 + 49297) % 233280) / 233280;
         for (let i = 0; i < 60; i++) {
           const x = gx + 10 + rnd(i) * (gw - 20);
@@ -66,10 +70,10 @@ export default {
         const ty = h - 120, tw = w - 80;
         stages.forEach(([nm, y], i) => { const x = 40 + i * tw / (stages.length - 1); circle(g, x, ty, i === idx ? 9 : 5, i <= idx ? '#4ade80' : '#475569'); const align = i === 0 ? 'left' : i === stages.length - 1 ? 'right' : 'center', tx = x + (i === 0 ? -10 : i === stages.length - 1 ? 10 : 0); text(g, nm, tx, ty + 22, { size: 9.5, align, color: i === idx ? COLORS.text : COLORS.muted }); text(g, `~${y} năm`, tx, ty + 36, { size: 9, align, color: COLORS.muted }); });
         // chỉ số
-        const by = h - 50, bw = (w - 100) / 3;
-        bar(g, 40, by, bw - 20, 9, level, '#a3e635', `Số loài: ${Math.round(5 + level * 95)}`);
-        bar(g, 40 + bw, by, bw - 20, 9, stages[idx][2] / 4, '#16a34a', `Sinh khối: ${BIOMASS[stages[idx][2]]}`);
-        bar(g, 40 + 2 * bw, by, bw - 20, 9, soil / 35, '#b45309', `Độ dày đất: ${soil.toFixed(0)} cm`);
+        const by = h - 50, bw = (w - 100) / 3, [, , biomass, species, depth] = stages[idx];
+        bar(g, 40, by, bw - 20, 9, species / 4, '#a3e635', `Số loài: ${WORDS.species[species]}`);
+        bar(g, 40 + bw, by, bw - 20, 9, biomass / 4, '#16a34a', `Sinh khối: ${WORDS.biomass[biomass]}`);
+        bar(g, 40 + 2 * bw, by, bw - 20, 9, depth / 4, '#b45309', `Độ dày đất: ${WORDS.soil[depth]}`);
       },
       metrics() { return [['Năm', Math.floor(st.year)], ['Loại diễn thế', st.type === 'primary' ? 'nguyên sinh' : 'thứ sinh']]; }
     };
