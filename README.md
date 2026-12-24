@@ -17,10 +17,8 @@ Science Lab is a free website with 81 interactive chemistry, physics and biology
 You do not need to read Vietnamese for this one.
 
 1. Open the [zinc–copper battery](https://science-phenomenons.onrender.com/#/sim/chem-galvanic-cell). A question covers the drawing; press the lower button, **"Bỏ qua, xem luôn"** (skip and watch).
-2. Electrons flow from zinc (Zn) to copper (Cu). The voltmeter shows **1,10 V**. Vietnamese uses a decimal comma, so this is 1.10 V.
-3. In the second dropdown, change **Cu** to **Ag** (silver). The voltage rises to **1,56 V**.
-
-On a phone, swipe the drawing sideways to see all of it.
+2. On a phone, swipe the drawing sideways to see all of it. Electrons flow from zinc (Zn) to copper (Cu). The voltmeter at the top shows **1,10 V**. Vietnamese uses a decimal comma, so this is 1.10 V.
+3. In the second dropdown, change **Cu** to **Ag** (silver). The voltage rises to **1,56 V**. On a phone, the dropdown is below the drawing, so scroll back up to see the voltmeter.
 
 ## What is inside
 
@@ -39,8 +37,8 @@ On a phone, swipe the drawing sideways to see all of it.
 
 ## Worth a look
 
-- **Results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
-- **The accuracy review is public.** Its first pass questioned 18 of the 81 simulations. Later checks found more, and 22 were corrected. Errors, sources and fixes are listed in [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese).
+- **Some results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
+- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 26 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese) lists each error and fix, and some sources. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
 - **One file per simulation, one shared engine:** [`web/js/sims/`](web/js/sims) and [`web/js/core/engine.js`](web/js/core/engine.js). The site uses plain JavaScript and Canvas, with no framework.
 
 ## How it was built
@@ -51,13 +49,15 @@ It began in February 2026 as a small Streamlit app about vibration, kept in [`ol
 
 - Claude (through Claude Code) wrote most of the code and searched the content for errors. GitHub Copilot helped with small changes, such as [PR #10](https://github.com/thanhtq2701-alt/science_phenomena/pull/10).
 - Gemini helped with the first version, the Streamlit app.
-- 12 commits from November 2026 name Claude as co-author. Later commits do not carry that line, although AI was still used.
+- 12 commits from November 2026 name Claude as co-author. The commit of 22 November and all commits from December do not carry that line, although AI was used for them too.
 
 **What I did**
 
-- Chose the topics and compiled the content from textbooks.
-- Came up with the interface ideas, then developed them with AI: the prediction question that covers each simulation ([PR #2](https://github.com/thanhtq2701-alt/science_phenomena/pull/2)) and the phone layout ([PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5)).
-- Reviewed the errors AI found and approved the fixes ([PR #9](https://github.com/thanhtq2701-alt/science_phenomena/pull/9), [PR #11](https://github.com/thanhtq2701-alt/science_phenomena/pull/11)).
+The commit history does not record my part separately, so this list is my own account.
+
+- Chose the topics, and read through all the theory and formulas.
+- Came up with the interface ideas, then developed them with AI: the prediction question before each simulation ([PR #1](https://github.com/thanhtq2701-alt/science_phenomena/pull/1), [PR #2](https://github.com/thanhtq2701-alt/science_phenomena/pull/2)) and the phone layout ([PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5)).
+- Reviewed the errors AI found and approved the fixes ([PR #9](https://github.com/thanhtq2701-alt/science_phenomena/pull/9), [PR #11](https://github.com/thanhtq2701-alt/science_phenomena/pull/11), [PR #15](https://github.com/thanhtq2701-alt/science_phenomena/pull/15)).
 - Opened the site on iPhone, Samsung, Oppo and Bphone phones.
 
 **What nobody has checked yet**
@@ -69,7 +69,7 @@ It began in February 2026 as a small Streamlit app about vibration, kept in [`ol
 
 `npm test` runs 55 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
-- 38 tests check the science: numbers, equations and directions that students see.
+- 38 tests check the science that students see: numbers, equations and directions. They cover 32 simulations. The other 49 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
 - The rest check the simulation files, formula display, share links and the optional server.
 
