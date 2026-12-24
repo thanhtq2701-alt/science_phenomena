@@ -218,7 +218,7 @@ Bảy bài Lí đã sửa, cùng bài Phiêu bạt di truyền (#72) tìm thấy
 | 46 | physics-radiation-types | Tia β vẫn cong khi đã ra khỏi vùng từ trường | Không có từ trường thì không có lực từ, hạt đi thẳng | Chỉ cong trong vùng từ trường |
 | 72 | bio-genetic-drift | Sau khoảng 300 thế hệ, có lúc các đường chạy ra ngoài mép trái đồ thị | Hình vẽ của chính bài | Mọi quần thể cùng giữ 300 thế hệ gần nhất |
 
-Mười lăm bài Hóa đã sửa, cùng số sinh khối của bài Diễn thế (#79). Mỗi bài có một test mới:
+Mười lăm bài Hóa đã sửa, cùng các con số chưa có nguồn của bài Diễn thế (#79). Mỗi bài có một test mới:
 
 | # | Bài | Lỗi | Căn cứ | Đã sửa thành |
 |---|---|---|---|---|
@@ -237,6 +237,6 @@ Mười lăm bài Hóa đã sửa, cùng số sinh khối của bài Diễn th�
 | 21 | chem-na-water | Mẩu Na nhỏ nhất vẫn bốc cháy; ghi phải ngâm dầu hỏa vì nhẹ hơn nước | Chú thích của chính bài: "ngọn lửa vàng nếu mẩu to"; Na, K phản ứng với nước và O2 trong không khí | Chỉ cỡ 4 và 5 mới cháy; sửa lí do bảo quản |
 | 22 | chem-hard-water | Cột trao đổi ion vẫn có kết tủa trắng rơi | 2R–Na + Ca2+ → R2Ca + 2Na+, không tạo kết tủa | Không vẽ kết tủa |
 | 24 | chem-flame-test | Khoảng cách hai mức năng lượng như nhau ở mọi nguyên tố | ΔE = hc/λ | Vẽ tỉ lệ với ΔE |
-| 79 | bio-succession | Sinh khối tăng đều nên mới có địa y, rêu đã ghi khoảng 80 t/ha | Không tìm được nguồn cho các con số | Ghi bằng chữ theo giai đoạn: gần như không có, rất ít, ít, vừa, lớn |
+| 79 | bio-succession | Mới có địa y, rêu đã ghi khoảng 80 t/ha; năm 0 trên đá trần đã ghi 5 loài | Không tìm được nguồn cho các con số; lí thuyết của chính bài: đá trần chưa có sinh vật | Sinh khối, số loài, độ dày đất ghi bằng chữ theo giai đoạn. Các mốc năm ("~5 năm", "~20 năm"…) vẫn là số ước chừng, chưa có nguồn |
 
 Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.

@@ -719,10 +719,18 @@ test('Hóa: nhận biết glucose – phản ứng xong thì hết kết tủa r
   assert.ok(!says(r.inst, r.p, /GƯƠNG BẠC/), 'Ag đã thành bột đen thì hạ nhiệt không tạo ra gương');
 });
 
-test('Sinh: diễn thế – sinh khối ghi bằng chữ theo giai đoạn, không ghi số không có nguồn', () => {
-  const biomass = (type, year) => { const { inst, p } = run('bio-succession', { type, speed: 1 }, { seconds: year }); const all = texts(inst, p); assert.ok(!all.some((c) => /t\/ha/.test(c.s))); return all.find((c) => /^Sinh khối/.test(c.s)).s; };
-  assert.match(biomass('primary', 9), /rất ít/);
-  assert.match(biomass('primary', 30), /: ít/);
-  assert.match(biomass('secondary', 15), /vừa/);
-  assert.match(biomass('primary', 210), /lớn/);
+test('Sinh: diễn thế – sinh khối, số loài, độ dày đất ghi bằng chữ theo giai đoạn, không ghi số không có nguồn', () => {
+  const at = (type, year) => {
+    const { inst, p } = run('bio-succession', { type, speed: 1 }, { seconds: year });
+    const all = texts(inst, p).map((c) => c.s), get = (name) => all.find((s) => s.startsWith(name + ': ')).slice(name.length + 2);
+    const row = [get('Sinh khối'), get('Số loài'), get('Độ dày đất')];
+    for (const s of row) assert.doesNotMatch(s, /\d/, `${type}, năm ${year}: còn ghi số`);
+    return row;
+  };
+  assert.deepEqual(at('primary', 0), ['gần như không có', 'chưa có', 'chưa có đất'], 'đá trần chưa có sinh vật, chưa có đất');
+  assert.deepEqual(at('primary', 9), ['rất ít', 'rất ít', 'rất mỏng']);
+  assert.deepEqual(at('primary', 30), ['ít', 'ít', 'mỏng']);
+  assert.deepEqual(at('primary', 210), ['lớn', 'nhiều', 'dày']);
+  assert.deepEqual(at('secondary', 0), ['gần như không có', 'rất ít', 'mỏng'], 'đất bỏ hoang vẫn còn đất và mầm sống');
+  assert.deepEqual(at('secondary', 15), ['vừa', 'vừa', 'vừa']);
 });

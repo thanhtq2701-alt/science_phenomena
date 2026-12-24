@@ -42,7 +42,7 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 - Amine, hồ tinh bột với iodine, xà phòng: kéo lượng chất về 0 thì không còn báo hiện tượng hay vẽ phân tử. Methylamine vẽ đủ 5 nguyên tử H.
 - Kim loại kiềm với nước: chỉ mẩu Na to mới bốc cháy; sửa lí do bảo quản Na, K trong dầu hỏa.
 - Nhận biết glucose: phản ứng xong thì hết kết tủa rơi, lớp gương bạc đã bám không biến mất khi đun mạnh.
-- Diễn thế: sinh khối ghi bằng chữ, từ "rất ít" tới "lớn", thay cho con số chưa có nguồn.
+- Diễn thế: sinh khối, số loài và độ dày đất ghi bằng chữ theo từng giai đoạn, thay cho các con số chưa có nguồn.
 
 ## 21/12/2026
 
