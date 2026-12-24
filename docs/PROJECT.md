@@ -34,7 +34,7 @@ export default {
 
 ## Danh sách bài (81) – đối chiếu chương trình GDPT 2018
 
-Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
+Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì sửa cả bảng này.
 
 ### Hóa học 12 (26 bài)
 
@@ -74,16 +74,16 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 34 nhóm đối chiếu với SGK: đáp số, phương trình ion, chiều lực từ và từ trường, cách hiển thị công thức.
+- `tests/science.test.js`: 36 test. 33 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai
 
 - Đang chạy: **https://science-phenomenons.onrender.com** (Render Static Site, cấu hình trong `render.yaml`, build `npm run build` → `dist/`). Mỗi lần push lên `main`, Render tự build lại.
-- Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README), thêm Upstash nếu cần lưu lâu dài.
+- Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README.vi.md), thêm Upstash nếu cần lưu lâu dài.
 - Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định.
 - Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa, số liệu bị ẩn và mô phỏng đứng chờ cho tới khi học sinh trả lời hoặc bấm "Bỏ qua, xem luôn", rồi chạy từ đầu. Cả 81 bài đều có, test báo lỗi nếu bài mới thiếu.
-- Đã kiểm tra trên máy tính (Chrome) và điện thoại.
+- Đã kiểm tra trên máy tính (Chrome). Thanh đã mở trang trên điện thoại iPhone, Samsung, Oppo và Bphone.
 
 ## Thanh's City
 
@@ -101,4 +101,5 @@ Bảng sinh tự động từ data/catalog.json (chạy `npm run catalog`).
 
 ## Việc có thể làm tiếp
 
+- Bài Từ trường của dòng điện: câu "Dự đoán trước" hiện cần B ~ 1/r, chương trình lớp 12 không yêu cầu. Có thể thay bằng câu: đổi chiều dòng điện trong dây thẳng thì kim nam châm đặt cạnh dây quay ngược lại 180° (bỏ qua từ trường Trái Đất).
 - Mở rộng sang lớp 10–11: cân bằng hóa học, khúc xạ – giao thoa ánh sáng, quang hợp – hô hấp.
