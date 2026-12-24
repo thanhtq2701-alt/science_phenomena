@@ -7,6 +7,7 @@ const RAYS = {
   betaP: { name: 'β⁺ (positron, +e)', q: 1, m: 0.02, speed: 0.9, color: '#2dd4bf', stop: 'al', range: 'như β⁻, rồi hủy cặp với electron' },
   gamma: { name: 'γ (photon năng lượng cao)', q: 0, m: 0, speed: 1, color: '#c084fc', stop: 'pb', range: 'xuyên qua vài cm chì' }
 };
+const FIELD = [0.05, 0.6]; // left and right edge of the magnetic field, as a fraction of the drawing width
 const BARRIERS = [['none', 'Không có vật cản'], ['paper', 'Tờ giấy'], ['al', 'Lá nhôm 3 mm'], ['pb', 'Tấm chì 5 cm']];
 
 export default {
@@ -48,7 +49,7 @@ export default {
         }
         for (const q of st.parts) {
           const r = RAYS[q.k];
-          if (r.q !== 0 && p.B > 0) { // lực Lorentz: v × B (B vào màn hình) → q>0 lệch lên trên
+          if (r.q !== 0 && p.B > 0 && q.x > FIELD[0] && q.x < FIELD[1] && Math.abs(q.y) < 0.5) { // lực Lorentz: v × B (B vào màn hình) → q>0 lệch lên trên
             const k = r.q / (r.m * 40 + 1) * p.B * 2.2; const ax = k * q.vy, ay = -k * q.vx; q.vx += ax * dt; q.vy += ay * dt;
             const sp = Math.hypot(q.vx, q.vy); q.vx *= r.speed / sp; q.vy *= r.speed / sp;
           }
@@ -65,7 +66,7 @@ export default {
       draw(g, w, h, p) {
         const ox = 60, oy = h / 2, W = w - 120, H = h - 80;
         // vùng từ trường
-        if (p.B > 0) { g.fillStyle = `rgba(56,189,248,${0.04 + p.B * 0.08})`; roundRect(g, ox + 40, oy - H / 2, W * 0.55, H, 10); g.fill(); for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const x = ox + 60 + i * W * 0.55 / 7, y = oy - H / 2 + 30 + j * (H - 60) / 4; line(g, x - 4, y - 4, x + 4, y + 4, 'rgba(56,189,248,0.5)', 1.2); line(g, x - 4, y + 4, x + 4, y - 4, 'rgba(56,189,248,0.5)', 1.2); } text(g, `B = ${p.B} (× hướng vào)`, ox + 50, oy - H / 2 + 16, { size: 10.5, color: '#7dd3fc' }); }
+        if (p.B > 0) { g.fillStyle = `rgba(56,189,248,${0.04 + p.B * 0.08})`; roundRect(g, ox + FIELD[0] * W, oy - H / 2, W * (FIELD[1] - FIELD[0]), H, 10); g.fill(); for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const x = ox + 60 + i * W * 0.55 / 7, y = oy - H / 2 + 30 + j * (H - 60) / 4; line(g, x - 4, y - 4, x + 4, y + 4, 'rgba(56,189,248,0.5)', 1.2); line(g, x - 4, y + 4, x + 4, y - 4, 'rgba(56,189,248,0.5)', 1.2); } text(g, `B = ${p.B} (× hướng vào)`, ox + 50, oy - H / 2 + 16, { size: 10.5, color: '#7dd3fc' }); }
         // nguồn
         g.fillStyle = '#475569'; roundRect(g, ox - 40, oy - 24, 50, 48, 6); g.fill(); text(g, '☢', ox - 15, oy + 7, { size: 20, align: 'center', color: '#fbbf24' }); text(g, 'nguồn', ox - 15, oy + 40, { size: 10, align: 'center', color: COLORS.muted });
         // vật cản

@@ -41,7 +41,7 @@ export default {
         const V = isoP ? 3 * T / T0 : 3; // L
         const pr = isoP ? 100 : 100 * T / T0; // kPa
         const cx = 60, cy = 70, cw = 150, chMax = 330;
-        const gasH = clamp(chMax * V / 6.5, 20, chMax);
+        const gasH = isoP ? chMax * V / 6.8 : chMax; // 6.8 L is just above the largest volume (400 °C); a closed container is always full
         g.fillStyle = 'rgba(148,163,184,0.1)'; g.fillRect(cx, cy, cw, chMax);
         g.strokeStyle = COLORS.glass; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + chMax); g.lineTo(cx + cw, cy + chMax); g.lineTo(cx + cw, cy); if (!isoP) g.lineTo(cx, cy); g.stroke();
         const pistonY = cy + chMax - gasH;

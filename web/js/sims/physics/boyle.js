@@ -33,14 +33,15 @@ export default {
     return {
       update(dt, p) {
         const sp = 0.4 * Math.sqrt(p.T / 300);
+        const spY = sp * 3 / p.V; // y is a fraction of the gas height, so the same speed crosses a shorter column sooner
         let hits = 0;
         for (const m of st.mols) {
-          m.x += m.vx * sp * dt; m.y += m.vy * sp * dt;
-          if (m.x < 0) { m.x = 0; m.vx *= -1; hits++; } if (m.x > 1) { m.x = 1; m.vx *= -1; hits++; }
-          if (m.y < 0) { m.y = 0; m.vy *= -1; hits++; } if (m.y > 1) { m.y = 1; m.vy *= -1; hits++; }
+          m.x += m.vx * sp * dt; m.y += m.vy * spY * dt;
+          if (m.x < 0) { m.x = 0; m.vx *= -1; } if (m.x > 1) { m.x = 1; m.vx *= -1; }
+          if (m.y < 0) { m.y = 0; m.vy *= -1; hits++; } if (m.y > 1) { m.y = 1; m.vy *= -1; } // y = 0 is the piston
         }
         st.hits += hits; st.acc += dt;
-        if (st.acc > 0.5) { st.hitRate = st.hits / st.acc; st.hits = 0; st.acc = 0; }
+        if (st.acc > 2) { st.hitRate = st.hits / st.acc; st.hits = 0; st.acc = 0; }
       },
       draw(g, w, h, p) {
         const pressure = n * 8.314 * p.T / (p.V / 1000) / 1000; // kPa
@@ -60,17 +61,18 @@ export default {
         // đồ thị p-V
         const px = 290, py = 60, pw = w - px - 30, ph = h - py - 70;
         const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: 5.5, ymin: 0, ymax: 500, xlabel: 'V (L)', ylabel: 'p (kPa)', title: 'Đường đẳng nhiệt p–V' });
+        const vTop = (T) => n * 8.314 * T / 500; // volume (L) where the isotherm reaches the top of the chart, 500 kPa
         for (const T of [200, 300, 400, 500]) {
-          const pts = []; for (let V = 0.45; V <= 5.5; V += 0.1) pts.push([P.X(V), P.Y(clamp(n * 8.314 * T / (V / 1000) / 1000, 0, 500))]);
+          const pts = []; for (let V = vTop(T); V <= 5.5; V += 0.1) pts.push([P.X(V), P.Y(clamp(n * 8.314 * T / (V / 1000) / 1000, 0, 500))]);
           polyline(g, pts, T === p.T ? COLORS.physics : 'rgba(148,163,184,0.25)', T === p.T ? 2.5 : 1.2);
           text(g, `${T} K`, P.X(5.3), P.Y(clamp(n * 8.314 * T / 5.3 * 1000 / 1000, 0, 500)) - 4, { size: 9.5, align: 'right', color: T === p.T ? COLORS.physics : COLORS.muted });
         }
-        if (p.T !== 200 && p.T !== 300 && p.T !== 400 && p.T !== 500) { const pts = []; for (let V = 0.45; V <= 5.5; V += 0.1) pts.push([P.X(V), P.Y(clamp(n * 8.314 * p.T / (V / 1000) / 1000, 0, 500))]); polyline(g, pts, COLORS.physics, 2.5); }
+        if (p.T !== 200 && p.T !== 300 && p.T !== 400 && p.T !== 500) { const pts = []; for (let V = vTop(p.T); V <= 5.5; V += 0.1) pts.push([P.X(V), P.Y(clamp(n * 8.314 * p.T / (V / 1000) / 1000, 0, 500))]); polyline(g, pts, COLORS.physics, 2.5); }
         circle(g, P.X(p.V), P.Y(clamp(pressure, 0, 500)), 6, '#fbbf24', '#0b1020');
         polyline(g, [[P.X(p.V), P.Y(0)], [P.X(p.V), P.Y(clamp(pressure, 0, 500))], [P.X(0), P.Y(clamp(pressure, 0, 500))]], 'rgba(251,191,36,0.4)', 1);
         text(g, `p·V = ${(pressure * p.V).toFixed(0)} kPa·L = nRT = hằng số`, px, h - 20, { size: 12, color: COLORS.muted });
       },
-      metrics(p) { const pressure = n * 8.314 * p.T / (p.V / 1000) / 1000; return [['Áp suất p', `${pressure.toFixed(1)} kPa`], ['p·V', `${(pressure * p.V).toFixed(0)} kPa·L`], ['Va chạm thành/giây (mô hình)', st.hitRate, 0], ['Số mol', n]]; }
+      metrics(p) { const pressure = n * 8.314 * p.T / (p.V / 1000) / 1000; return [['Áp suất p', `${pressure.toFixed(1)} kPa`], ['p·V', `${(pressure * p.V).toFixed(0)} kPa·L`], ['Va chạm vào pit-tông/giây (mô hình)', st.hitRate, 0], ['Số mol', n]]; }
     };
   }
 };

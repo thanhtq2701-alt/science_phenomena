@@ -30,11 +30,12 @@ export default {
     { key: 'scale', label: 'Tốc độ thời gian', min: 1, max: 60, step: 1, value: 20, unit: '×' }
   ],
   create() {
-    const st = { Q: 0, T: -20, phase: 'ice', melt: 0, vap: 0, hist: [[0, -20]], time: 0 };
+    const start = () => ({ Q: 0, T: -20, phase: 'ice', melt: 0, vap: 0, hist: [[0, -20]], time: 0 });
+    const st = start();
     return {
+      onParam(k) { if (k === 'mass') Object.assign(st, start()); }, // Q already supplied belongs to the old mass
       update(dt, p) {
         const dQ = p.power * dt * p.scale;
-        st.time += dt * p.scale;
         let rem = dQ;
         const m = p.mass;
         while (rem > 1e-6) {
@@ -42,9 +43,9 @@ export default {
           else if (st.phase === 'melting') { const need = m * L_F * (1 - st.melt); if (rem < need) { st.melt += rem / (m * L_F); rem = 0; } else { rem -= need; st.melt = 1; st.phase = 'water'; } }
           else if (st.phase === 'water') { const need = m * C_WATER * (100 - st.T); if (rem < need) { st.T += rem / (m * C_WATER); rem = 0; } else { rem -= need; st.T = 100; st.phase = 'boiling'; } }
           else if (st.phase === 'boiling') { const need = m * L_V * (1 - st.vap); if (rem < need) { st.vap += rem / (m * L_V); rem = 0; } else { rem -= need; st.vap = 1; st.phase = 'steam'; } }
-          else { st.T = Math.min(150, st.T + rem / (m * C_STEAM)); rem = 0; }
+          else { const need = m * C_STEAM * (150 - st.T); if (rem < need) { st.T += rem / (m * C_STEAM); rem = 0; } else { rem -= need; st.T = 150; break; } } // end of the chart
         }
-        st.Q += dQ;
+        st.Q += dQ - rem; st.time += (dQ - rem) / p.power;
         const last = st.hist[st.hist.length - 1];
         if (st.Q - last[0] > p.mass * 8000) { st.hist.push([st.Q, st.T]); }
       },
