@@ -3,6 +3,7 @@ import { clamp } from '../../core/engine.js';
 
 const STAGES_PRIMARY = [['Đá trần / dung nham', 0], ['Địa y, rêu', 5], ['Cỏ, cây thân thảo', 20], ['Cây bụi', 50], ['Cây gỗ ưa sáng', 100], ['Rừng ổn định (đỉnh cực)', 200]];
 const STAGES_SECONDARY = [['Đất trống sau cháy/khai thác', 0], ['Cỏ dại', 2], ['Cây bụi', 10], ['Cây gỗ ưa sáng', 30], ['Rừng thứ sinh', 80], ['Rừng ổn định (đỉnh cực)', 150]];
+const FOREST_YEAR = { primary: 100, secondary: 30 }; // first stage with trees in each list above
 
 export default {
   id: 'bio-succession',
@@ -31,11 +32,11 @@ export default {
   ],
   actions: [{ key: 'fire', label: '🔥 Cháy rừng' }],
   create(ctx) {
-    const st = { year: 0, type: ctx.params.type };
+    const st = { year: 0, type: ctx.params.type, note: 0 };
     return {
       onParam(k, p) { if (k === 'type') { st.year = 0; st.type = p.type; } },
-      action(key) { if (key === 'fire') { st.type = 'secondary'; st.year = 0; } },
-      update(dt, p) { st.year = Math.min(260, st.year + dt * p.speed); },
+      action(key) { if (key !== 'fire') return; if (st.year < FOREST_YEAR[st.type]) { st.note = 2.5; return; } st.type = 'secondary'; st.year = 0; },
+      update(dt, p) { st.year = Math.min(260, st.year + dt * p.speed); st.note = Math.max(0, st.note - dt); },
       draw(g, w, h, p, t) {
         const stages = st.type === 'primary' ? STAGES_PRIMARY : STAGES_SECONDARY;
         let idx = 0; for (let i = 0; i < stages.length; i++) if (st.year >= stages[i][1]) idx = i;
@@ -58,6 +59,7 @@ export default {
           if (level > 0.7 && r < 0.22) { const th = 90 * clamp((level - 0.7) * 3.3, 0, 1); g.fillStyle = '#78350f'; g.fillRect(x - 3, groundY - th, 6, th); circle(g, x, groundY - th, 26 * clamp((level - 0.7) * 3.3, 0, 1), '#15803d'); }
         }
         label(g, `Năm ${Math.floor(st.year)}: ${stages[idx][0]}`, w / 2, gy + 20, { size: 12.5 });
+        if (st.note > 0) label(g, 'Chưa có rừng để cháy', w / 2, gy + 48, { size: 11.5, color: COLORS.warn });
         // timeline giai đoạn
         const ty = h - 120, tw = w - 80;
         stages.forEach(([nm, y], i) => { const x = 40 + i * tw / (stages.length - 1); circle(g, x, ty, i === idx ? 9 : 5, i <= idx ? '#4ade80' : '#475569'); const align = i === 0 ? 'left' : i === stages.length - 1 ? 'right' : 'center', tx = x + (i === 0 ? -10 : i === stages.length - 1 ? 10 : 0); text(g, nm, tx, ty + 22, { size: 9.5, align, color: i === idx ? COLORS.text : COLORS.muted }); text(g, `~${y} năm`, tx, ty + 36, { size: 9, align, color: COLORS.muted }); });

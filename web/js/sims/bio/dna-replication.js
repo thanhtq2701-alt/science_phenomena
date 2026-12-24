@@ -34,8 +34,8 @@ export default {
   create(ctx) {
     const st = { seq: randomSeq(ctx.params.len), fork: 0, done: false, rounds: 0, okazaki: [] };
     return {
-      onParam(k, p) { if (k === 'len') { st.seq = randomSeq(p.len); st.fork = 0; st.done = false; st.okazaki = []; } },
-      action(key, p) { if (key === 'again' && st.done) { st.rounds++; st.fork = 0; st.done = false; st.okazaki = []; } },
+      onParam(k, p) { if (k === 'len') { st.seq = randomSeq(p.len); st.fork = 0; st.done = false; st.rounds = 0; st.okazaki = []; } },
+      action(key, p) { if (key === 'again' && st.done) { st.fork = 0; st.done = false; st.okazaki = []; } },
       update(dt, p) {
         if (st.done) return;
         st.fork += dt * p.speed * 1.2;

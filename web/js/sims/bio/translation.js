@@ -70,18 +70,20 @@ export default {
         text(g, "5′", x0 - 30, my + 16, { size: 11, color: '#c084fc' }); text(g, "3′", x0 + codons.length * step + 26, my + 16, { size: 11, color: '#c084fc' });
         codons.forEach((c, i) => { for (let k = 0; k < 3; k++) nuc(g, x0 + i * step + 12 + k * 16, my, c[k], 1); text(g, CODON[c] === 'STOP' ? 'stop' : CODON[c], x0 + i * step + 28, my + 32, { size: 9.5, align: 'center', color: i < st.idx ? AA_COLOR[CODON[c]] : COLORS.muted }); });
         // ribosome
-        const ri = Math.min(st.idx, codons.length - 1);
-        const rx = x0 + ri * step + 28 + (st.done ? 0 : st.phase * 0);
+        // The first tRNA (Met) lands in the P site. After that the P site holds the last codon read and the A site the next one.
+        const codonX = (i) => x0 + i * step + 28;
+        const ri = Math.min(st.idx, codons.length - 1), pSite = Math.max(0, ri - 1);
+        const rx = codonX(pSite) + step / 2;
         g.fillStyle = 'rgba(148,163,184,0.25)'; g.beginPath(); g.ellipse(rx, my - 60, step * 1.1, 46, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = 'rgba(148,163,184,0.35)'; g.beginPath(); g.ellipse(rx, my - 14, step * 1.05, 20, 0, 0, Math.PI * 2); g.fill();
         text(g, 'ribosome', rx, my - 96, { size: 10, align: 'center', color: COLORS.muted });
-        text(g, 'P', rx - step / 2, my - 40, { size: 10, align: 'center', color: COLORS.muted }); text(g, 'A', rx + step / 2 - 10, my - 40, { size: 10, align: 'center', color: COLORS.muted });
-        // tRNA bay đến vị trí A
+        text(g, 'vị trí P', codonX(pSite), my + 50, { size: 10, align: 'center', color: COLORS.muted }); text(g, 'vị trí A', codonX(pSite + 1), my + 50, { size: 10, align: 'center', color: COLORS.muted });
+        // tRNA bay đến đúng codon của nó
         if (!st.done) {
           const c = codons[st.idx]; const aa = CODON[c];
           if (aa !== 'STOP') {
             const u = clamp(st.phase / 0.6, 0, 1);
-            const tx = rx + 60 + (1 - u) * 200, ty = my - 70 - (1 - u) * 120;
+            const tx = codonX(ri) + (1 - u) * 200, ty = my - 70 - (1 - u) * 120;
             drawTRNA(g, tx, ty, c, aa);
           } else label(g, 'codon kết thúc – không có tRNA tương ứng → giải phóng chuỗi', rx, my - 120, { size: 11, color: '#f87171' });
         } else label(g, `Hoàn tất: chuỗi polypeptide ${st.chain.length} amino acid`, rx, my - 120, { size: 11, color: '#4ade80' });

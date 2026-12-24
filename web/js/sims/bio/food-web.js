@@ -59,7 +59,7 @@ export default {
         for (const n of nodes) { const [x, y] = pos[n.id]; const isF = n.id === p.focus; const gone = p.remove && isF; const st2 = starving.has(n.id); circle(g, x, y, 22, gone ? 'rgba(239,68,68,0.15)' : isF ? 'rgba(251,191,36,0.3)' : inChain.has(n.id) ? 'rgba(251,191,36,0.12)' : 'rgba(30,41,59,0.8)', isF ? '#fbbf24' : st2 ? '#f87171' : 'rgba(148,163,184,0.5)', isF ? 2.5 : 1.2); g.globalAlpha = gone ? 0.3 : 1; text(g, n.icon, x, y + 7, { size: 20, align: 'center' }); g.globalAlpha = 1; text(g, n.name + (st2 ? ' (mất thức ăn!)' : ''), x, y + 38, { size: 10, align: 'center', color: st2 ? '#f87171' : COLORS.muted }); if (gone) { line(g, x - 16, y - 16, x + 16, y + 16, '#ef4444', 3); line(g, x - 16, y + 16, x + 16, y - 16, '#ef4444', 3); } }
         levels.forEach((lv) => text(g, ['SV sản xuất', 'SV tiêu thụ bậc 1', 'SV tiêu thụ bậc 2', 'SV tiêu thụ bậc 3'][lv - 1], x0, h - 60 - (lv - 1) * (h - 130) / 3 - 30, { size: 9.5, color: COLORS.muted }));
         // đếm chuỗi
-        const chains = []; const walk = (id, path) => { const outs = links.filter(([a]) => a === id); if (!outs.length) { chains.push(path); return; } for (const [, b] of outs) walk(b, [...path, b]); };
+        const chains = []; const walk = (id, path) => { const outs = links.filter(([a]) => a === id); if (!outs.length) { if (path.length > 1) chains.push(path); return; } for (const [, b] of outs) walk(b, [...path, b]); };
         for (const n of nodes.filter((n) => n.level === 1)) if (!(p.remove && n.id === p.focus)) walk(n.id, [n.id]);
         const focusChains = chains.filter((c) => c.includes(p.focus));
         // tháp năng lượng
@@ -75,7 +75,7 @@ export default {
           if (p.remove && starving.size) text(g, `Loài mất nguồn thức ăn: ${[...starving].map((id) => nodes.find((n) => n.id === id).name).join(', ')}`, rx, h - 20, { size: 11, color: '#f87171' });
         }
       },
-      metrics(p) { const nodes = WEB.nodes; const links = WEB.links.filter(([a, b]) => !(p.remove && (a === p.focus || b === p.focus))); const chains = []; const walk = (id, path) => { const outs = links.filter(([a]) => a === id); if (!outs.length) { chains.push(path); return; } for (const [, b] of outs) walk(b, [...path, b]); }; for (const n of nodes.filter((n) => n.level === 1)) if (!(p.remove && n.id === p.focus)) walk(n.id, [n.id]); return [['Số chuỗi thức ăn', chains.length], ['Chuỗi qua loài đang xét', p.remove ? 0 : chains.filter((c) => c.includes(p.focus)).length], ['Năng lượng bậc 4', `${(p.E1 * 0.001).toFixed(1)} kcal`]]; }
+      metrics(p) { const nodes = WEB.nodes; const links = WEB.links.filter(([a, b]) => !(p.remove && (a === p.focus || b === p.focus))); const chains = []; const walk = (id, path) => { const outs = links.filter(([a]) => a === id); if (!outs.length) { if (path.length > 1) chains.push(path); return; } for (const [, b] of outs) walk(b, [...path, b]); }; for (const n of nodes.filter((n) => n.level === 1)) if (!(p.remove && n.id === p.focus)) walk(n.id, [n.id]); return [['Số chuỗi thức ăn', chains.length], ['Chuỗi qua loài đang xét', p.remove ? 0 : chains.filter((c) => c.includes(p.focus)).length], ['Năng lượng bậc 4', `${(p.E1 * 0.001).toFixed(1)} kcal`]]; }
     };
   }
 };
