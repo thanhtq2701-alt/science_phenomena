@@ -40,14 +40,14 @@ export default {
           if (reducing && p.temp >= 60 && st.dissolve > 0.9) {
             const rate = 0.08 * (p.temp - 50) / 50;
             st.prog = clamp(st.prog + rate * dt, 0, 1);
-            if (Math.random() < 0.5) st.fall.spawn(240, 190, 1, '#b91c1c', 2.2);
+            if (st.prog < 1 && Math.random() < 0.5) st.fall.spawn(240, 190, 1, '#b91c1c', 2.2);
           }
         } else {
           if (reducing && p.temp >= 50) {
             const rate = 0.08 * (p.temp - 40) / 50;
             st.prog = clamp(st.prog + rate * dt, 0, 1);
             if (p.temp <= 80) st.mirror = clamp(st.mirror + rate * dt, 0, 1);
-            else if (Math.random() < 0.6) st.fall.spawn(240, 190, 1, '#1f2937', 2);
+            else if (st.prog < 1 && Math.random() < 0.6) st.fall.spawn(240, 190, 1, '#1f2937', 2);
           }
         }
         st.fall.update(dt, 330);
@@ -55,6 +55,7 @@ export default {
       draw(g, w, h, p, t) {
         const tx = 200, ty = 80, tw = 80, th = 260;
         const reducing = p.sugar === 'glucose' || p.sugar === 'fructose';
+        const powder = p.test === 'ag' ? Math.max(0, st.prog - st.mirror) : 0; // silver that came out as black powder instead of a mirror
         let liquid, precip = null;
         if (p.test === 'cuoh2') {
           // chưa tan: huyền phù xanh nhạt (Cu(OH)2 kết tủa); tan: xanh lam trong; đun: đỏ gạch
@@ -64,9 +65,9 @@ export default {
           if (st.prog > 0.05) precip = '#b91c1c';
         } else {
           liquid = 'rgba(226,232,240,0.35)';
-          if (st.prog > 0.5 && p.temp > 80) precip = '#111827';
+          if (powder > 0.05) precip = '#111827';
         }
-        const r = testTube(g, tx, ty, tw, th, 0.65, liquid, { precipitate: precip, precipHeight: 6 + 20 * st.prog, title: p.test === 'cuoh2' ? 'Cu(OH)2/NaOH + ' + nameOf(p.sugar) : '[Ag(NH3)2]OH + ' + nameOf(p.sugar) });
+        const r = testTube(g, tx, ty, tw, th, 0.65, liquid, { precipitate: precip, precipHeight: 6 + 20 * (p.test === 'ag' ? powder : st.prog), title: p.test === 'cuoh2' ? 'Cu(OH)2/NaOH + ' + nameOf(p.sugar) : '[Ag(NH3)2]OH + ' + nameOf(p.sugar) });
         // gương bạc
         if (st.mirror > 0) {
           g.save();
@@ -90,12 +91,13 @@ export default {
           if (p.sugar === 'starch') msg = ['Tinh bột không hòa tan Cu(OH)2:', 'vẫn là huyền phù xanh nhạt.'];
           else if (st.dissolve < 0.9) msg = ['Kết tủa Cu(OH)2 đang tan dần…'];
           else if (!reducing) msg = ['Dung dịch xanh lam trong suốt (phức poly-alcohol).', 'Đun nóng: KHÔNG có kết tủa đỏ gạch', '→ saccharose không có nhóm –CHO.'];
-          else if (p.temp < 60) msg = ['Dung dịch xanh lam trong suốt', '→ có nhiều –OH kề nhau.', 'Hãy đun nóng để thử tính khử!'];
+          else if (p.temp < 60 && st.prog < 0.05) msg = ['Dung dịch xanh lam trong suốt', '→ có nhiều –OH kề nhau.', 'Hãy đun nóng để thử tính khử!'];
           else msg = ['Đun nóng: xuất hiện kết tủa ĐỎ GẠCH Cu2O', '→ có nhóm –CHO (tính khử).', `Tiến độ: ${Math.round(st.prog * 100)}%`];
         } else {
           if (!reducing) msg = ['Không có hiện tượng.', p.sugar === 'saccharose' ? 'Saccharose không có –CHO và không chuyển hóa trong NH3.' : 'Tinh bột không có nhóm –CHO tự do.'];
+          else if (st.prog >= 1) msg = powder < 0.05 ? ['Phản ứng đã xong: Ag bám thành ống → GƯƠNG BẠC.'] : st.mirror < 0.05 ? ['Phản ứng đã xong: Ag thành bột đen lắng xuống,', 'không bám gương. Lần sau hãy đun nhẹ 60–70 °C.'] : ['Phản ứng đã xong: một phần Ag bám thành gương,', 'phần còn lại là bột đen do đun quá mạnh.'];
           else if (p.temp < 50) msg = ['Cần đun nhẹ (60–70 °C) để phản ứng xảy ra.'];
-          else if (p.temp > 80) msg = ['Đun quá mạnh: Ag tạo thành bột đen lắng xuống,', 'không bám gương.'];
+          else if (p.temp > 80) msg = st.mirror > 0.05 ? ['Đun quá mạnh: phần Ag tạo thêm là bột đen lắng xuống.', 'Lớp gương đã bám trước đó vẫn còn.'] : ['Đun quá mạnh: Ag tạo thành bột đen lắng xuống,', 'không bám gương.'];
           else msg = ['Ag kim loại bám thành ống → GƯƠNG BẠC.', p.sugar === 'fructose' ? 'Fructose chuyển hóa thành glucose trong môi trường kiềm.' : 'Glucose khử Ag+ → Ag.', `Tiến độ: ${Math.round(st.prog * 100)}%`];
         }
         msg.forEach((m, i) => text(g, m, bx, by + 28 + i * 22, { size: 13, color: i === 0 ? COLORS.text : COLORS.muted }));

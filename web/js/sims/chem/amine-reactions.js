@@ -5,8 +5,8 @@ const ANILINE = [{ s: 'C', x: 0, y: -22 }, { s: 'C', x: 19, y: -11 }, { s: 'C', 
 const ANILINE_B = [[0, 1, 2], [1, 2], [2, 3, 2], [3, 4], [4, 5, 2], [5, 0], [0, 6], [6, 7], [6, 8]];
 const TRIBROMO = [...ANILINE, { s: 'Br', x: 36, y: -22 }, { s: 'Br', x: 0, y: 46 }, { s: 'Br', x: -36, y: -22 }];
 const TRIBROMO_B = [...ANILINE_B, [1, 9], [3, 10], [5, 11]];
-const METHYLAMINE = [{ s: 'C', x: -14, y: 0 }, { s: 'N', x: 14, y: 0 }, { s: 'H', x: 28, y: -14 }, { s: 'H', x: 28, y: 14 }];
-const METHYLAMINE_B = [[0, 1], [1, 2], [1, 3]];
+const METHYLAMINE = [{ s: 'C', x: -14, y: 0 }, { s: 'N', x: 14, y: 0 }, { s: 'H', x: 28, y: -14 }, { s: 'H', x: 28, y: 14 }, { s: 'H', x: -36, y: 0 }, { s: 'H', x: -20, y: -21 }, { s: 'H', x: -20, y: 21 }];
+const METHYLAMINE_B = [[0, 1], [1, 2], [1, 3], [0, 4], [0, 5], [0, 6]];
 
 export default {
   id: 'chem-amine-reactions',
@@ -46,7 +46,7 @@ export default {
           st.fall.update(dt, 330);
         }
         if (p.test === 'hcl') {
-          const rate = p.amine === 'methyl' ? 0.5 * p.drops / 5 : 0.05;
+          const rate = p.amine === 'methyl' ? 0.5 * p.drops / 5 : p.drops ? 0.05 : 0;
           if (Math.random() < rate) st.smoke.push({ x: 255 + (Math.random() - .5) * 30, y: 180, r: 3, life: 1 });
           for (const s of st.smoke) { s.y -= 25 * dt; s.r += 8 * dt; s.life -= dt * 0.5; s.x += (Math.random() - .5); }
           st.smoke = st.smoke.filter((s) => s.life > 0);
@@ -59,8 +59,8 @@ export default {
           const base = isAn ? '#a78bfa' : mixColor('#a78bfa', '#2563eb', clamp(p.drops / 3, 0, 1));
           testTube(g, tx, ty, tw, th, 0.6, 'rgba(226,232,240,0.25)', { title: nameOf(p) + ' + quỳ tím' });
           // mẩu quỳ
-          g.fillStyle = base; roundRect(g, tx + tw / 2 - 10, ty + 90, 20, 70, 3); g.fill();
-          label(g, isAn ? 'quỳ tím KHÔNG đổi màu' : 'quỳ tím hóa XANH', tx + tw / 2, ty - 16, { size: 11, color: isAn ? COLORS.muted : '#60a5fa' });
+          if (p.drops) { g.fillStyle = base; roundRect(g, tx + tw / 2 - 10, ty + 90, 20, 70, 3); g.fill(); }
+          label(g, !p.drops ? 'chưa cho quỳ tím vào' : isAn ? 'quỳ tím KHÔNG đổi màu' : 'quỳ tím hóa XANH', tx + tw / 2, ty - 16, { size: 11, color: isAn || !p.drops ? COLORS.muted : '#60a5fa' });
         } else if (p.test === 'hcl') {
           // hai đũa thủy tinh
           text(g, 'Đũa nhúng ' + nameOf(p), 120, 120, { size: 12, color: COLORS.muted });
@@ -71,13 +71,13 @@ export default {
           g.lineCap = 'butt';
           for (const s of st.smoke) { g.globalAlpha = s.life * 0.8; circle(g, s.x, s.y, s.r, '#f1f5f9'); }
           g.globalAlpha = 1;
-          label(g, isAn ? 'rất ít khói (aniline base yếu, ít bay hơi)' : 'KHÓI TRẮNG CH3NH3Cl', 255, 330, { size: 11, color: isAn ? COLORS.muted : COLORS.text });
+          label(g, !p.drops ? 'chưa có HCl nên chưa có khói' : isAn ? 'rất ít khói (aniline base yếu, ít bay hơi)' : 'KHÓI TRẮNG CH3NH3Cl', 255, 330, { size: 11, color: isAn ? COLORS.muted : COLORS.text });
         } else {
           const br = clamp(p.drops / 6, 0, 1);
           const liquid = isAn ? mixColor('#fef9c3', '#fde68a', Math.max(0, br - st.reacted) * 2) : mixColor('#fef9c3', '#f59e0b', br);
           testTube(g, tx, ty, tw, th, 0.6, liquid, { precipitate: st.reacted > 0.05 ? '#f8fafc' : null, precipHeight: 4 + 24 * st.reacted, title: nameOf(p) + ' + nước Br2' });
           st.fall.draw(g);
-          label(g, isAn ? (st.reacted > 0.1 ? 'KẾT TỦA TRẮNG, Br2 mất màu' : 'nhỏ Br2 vào…') : 'không có kết tủa (vẫn màu vàng Br2)', tx + tw / 2, ty - 16, { size: 11, color: isAn && st.reacted > 0.1 ? COLORS.text : COLORS.muted });
+          label(g, isAn ? (st.reacted > 0.1 ? 'KẾT TỦA TRẮNG, Br2 mất màu' : 'nhỏ Br2 vào…') : !p.drops ? 'nhỏ Br2 vào…' : 'không có kết tủa (vẫn màu vàng Br2)', tx + tw / 2, ty - 16, { size: 11, color: isAn && st.reacted > 0.1 ? COLORS.text : COLORS.muted });
         }
         // Mô hình phân tử bên phải
         const cx = Math.max(560, w * 0.68), cy = 200;

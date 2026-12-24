@@ -1,8 +1,10 @@
 import { COLORS, text, label, circle, roundRect, bar, mixColor } from '../../core/draw.js';
 import { clamp } from '../../core/engine.js';
 
-const STAGES_PRIMARY = [['Đá trần / dung nham', 0], ['Địa y, rêu', 5], ['Cỏ, cây thân thảo', 20], ['Cây bụi', 50], ['Cây gỗ ưa sáng', 100], ['Rừng ổn định (đỉnh cực)', 200]];
-const STAGES_SECONDARY = [['Đất trống sau cháy/khai thác', 0], ['Cỏ dại', 2], ['Cây bụi', 10], ['Cây gỗ ưa sáng', 30], ['Rừng thứ sinh', 80], ['Rừng ổn định (đỉnh cực)', 150]];
+// name, first year, biomass (index into BIOMASS: words only, because no source was found for t/ha values)
+const STAGES_PRIMARY = [['Đá trần / dung nham', 0, 0], ['Địa y, rêu', 5, 1], ['Cỏ, cây thân thảo', 20, 2], ['Cây bụi', 50, 3], ['Cây gỗ ưa sáng', 100, 4], ['Rừng ổn định (đỉnh cực)', 200, 4]];
+const STAGES_SECONDARY = [['Đất trống sau cháy/khai thác', 0, 0], ['Cỏ dại', 2, 2], ['Cây bụi', 10, 3], ['Cây gỗ ưa sáng', 30, 4], ['Rừng thứ sinh', 80, 4], ['Rừng ổn định (đỉnh cực)', 150, 4]];
+const BIOMASS = ['gần như không có', 'rất ít', 'ít', 'vừa', 'lớn'];
 const FOREST_YEAR = { primary: 100, secondary: 30 }; // first stage with trees in each list above
 
 export default {
@@ -66,7 +68,7 @@ export default {
         // chỉ số
         const by = h - 50, bw = (w - 100) / 3;
         bar(g, 40, by, bw - 20, 9, level, '#a3e635', `Số loài: ${Math.round(5 + level * 95)}`);
-        bar(g, 40 + bw, by, bw - 20, 9, level, '#16a34a', `Sinh khối: ${Math.round(level * 300)} t/ha`);
+        bar(g, 40 + bw, by, bw - 20, 9, stages[idx][2] / 4, '#16a34a', `Sinh khối: ${BIOMASS[stages[idx][2]]}`);
         bar(g, 40 + 2 * bw, by, bw - 20, 9, soil / 35, '#b45309', `Độ dày đất: ${soil.toFixed(0)} cm`);
       },
       metrics() { return [['Năm', Math.floor(st.year)], ['Loại diễn thế', st.type === 'primary' ? 'nguyên sinh' : 'thứ sinh']]; }

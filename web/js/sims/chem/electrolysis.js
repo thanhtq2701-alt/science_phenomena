@@ -85,9 +85,9 @@ export default {
         st.geo = { cx, ax, yTop: topE + 60, yBot: topE + eh - 10, surf: by + bh - 0.78 * (bh - 10) };
         st.bub.draw(g);
         // electron trên dây
-        if (p.I > 0) { const u = (t * 0.5 * p.I) % 1; const pts = [[ax, topE + (sy - topE) * (1 - u)], [sx + 18 + (ax - sx - 18) * (1 - u), sy], [cx, sy + (topE - sy) * u]]; for (const q of pts) circle(g, q[0], q[1], 3.5, '#fbbf24'); }
+        if (p.I > 0) { const u = (t * 0.5 * p.I) % 1; const pts = [[ax, topE + (sy - topE) * u], [sx + 18 + (ax - sx - 18) * (1 - u), sy], [cx, sy + (topE - sy) * u]]; for (const q of pts) circle(g, q[0], q[1], 3.5, '#fbbf24'); }
         // ion trong dung dịch
-        if (m.deposit) for (let i = 0; i < 6; i++) { const u = (t * 0.15 * (1 + p.I / 5) + i / 6) % 1; const x = ax - (ax - cx) * u; const y = by + 90 + Math.sin(i * 2 + t) * 50; circle(g, x, y, 5, '#60a5fa'); text(g, 'Cu²⁺', x, y - 9, { size: 8, align: 'center', color: '#93c5fd' }); }
+        if (m.deposit) for (let i = 0; i < 6; i++) { const u = (t * 0.1 * p.I + i / 6) % 1; const x = ax - (ax - cx) * u; const y = by + 90 + Math.sin(i * 2 + t) * 50; circle(g, x, y, 5, '#60a5fa'); text(g, 'Cu²⁺', x, y - 9, { size: 8, align: 'center', color: '#93c5fd' }); }
         // Bảng số liệu bên phải
         const rx = bx + bw + 40;
         if (w - rx > 200) {

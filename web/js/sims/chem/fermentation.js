@@ -28,12 +28,14 @@ export default {
     { key: 'yeast', label: 'Lượng nấm men', min: 0.2, max: 3, step: 0.1, value: 1, decimals: 1 }
   ],
   create(ctx) {
-    const st = { G: ctx.params.glucose, E: 0, cloud: 0, bub: new Bubbles(), hist: [], time: 0 };
+    const st = { G: ctx.params.glucose, E: 0, cloud: 0, bub: new Bubbles(), hist: [], time: 0, hot: 0 }; // hot: seconds spent above 48 °C
+    const dead = () => st.hot >= 1; // denatured for good; the 1 s margin lets the slider pass through
     return {
-      onParam(k, p) { if (k === 'glucose') { st.G = p.glucose; st.E = 0; st.cloud = 0; st.hist = []; st.time = 0; } },
+      onParam(k, p) { if (k === 'yeast') st.hot = 0; if (k === 'glucose') { st.hot = 0; st.G = p.glucose; st.E = 0; st.cloud = 0; st.hist = []; st.time = 0; } },
       update(dt, p) {
         const T = p.temp;
-        const fT = T > 48 ? 0 : Math.exp(-Math.pow((T - 33) / 9, 2));
+        if (T > 48) st.hot += dt;
+        const fT = T > 48 || dead() ? 0 : Math.exp(-Math.pow((T - 33) / 9, 2));
         const inhibit = clamp(1 - st.E / 120, 0, 1); // ức chế khi ethanol > ~120 g/L (≈15%)
         const rate = 12 * p.yeast * fT * inhibit * (st.G / p.glucose);
         const dG = Math.min(st.G, rate * dt);
@@ -56,8 +58,9 @@ export default {
         if (st.cloud > 0.05) { g.fillStyle = `rgba(241,245,249,${st.cloud * 0.9})`; g.fillRect(lx + 2, ly + lh - 0.7 * (lh - 10), lw - 4, 0.7 * (lh - 10) - 2); }
         label(g, st.cloud > 0.3 ? 'vẩn đục CaCO3' : st.cloud > 0.05 ? 'bắt đầu đục' : 'trong suốt', lx + lw / 2, ly - 14, { size: 11, color: st.cloud > 0.3 ? COLORS.text : COLORS.muted });
         if (st.bub.list.length > 3) { const u = (t * 1.5) % 1; circle(g, bx + bw - 20 + (lx + lw / 2 - bx - bw + 20) * u, by - 30, 3, '#e2e8f0'); text(g, 'CO₂', bx + bw / 2 + 60, by - 40, { size: 10, align: 'center', color: COLORS.muted }); }
-        const T = p.temp; const fT = T > 48 ? 0 : Math.exp(-Math.pow((T - 33) / 9, 2));
-        label(g, T > 48 ? 'enzyme bị biến tính – ngừng lên men' : T < 18 ? 'quá lạnh – lên men rất chậm' : `hoạt tính enzyme ${Math.round(fT * 100)}%`, bx + bw / 2, by + bh + 42, { size: 11, color: T > 48 ? COLORS.danger : COLORS.muted });
+        const T = p.temp; const fT = T > 48 || dead() ? 0 : Math.exp(-Math.pow((T - 33) / 9, 2));
+        label(g, dead() ? 'enzyme đã biến tính, không phục hồi' : T > 48 ? 'enzyme bị biến tính – ngừng lên men' : T < 18 ? 'quá lạnh – lên men rất chậm' : `hoạt tính enzyme ${Math.round(fT * 100)}%`, bx + bw / 2, by + bh + 42, { size: 11, color: T > 48 || dead() ? COLORS.danger : COLORS.muted });
+        if (dead()) label(g, 'bấm "Làm lại" để dùng nấm men mới', bx + bw / 2, by + bh + 68, { size: 11, color: COLORS.muted });
         // đồ thị
         const px = Math.max(lx + lw + 50, w * 0.52), py = 60, pw = w - px - 30, ph = h - py - 70;
         if (pw > 150) {

@@ -29,6 +29,7 @@ export default {
   create() {
     const st = { a: 1, b: 1, bub: new Bubbles(), foam: [] };
     return {
+      onParam(k) { if (k === 'sub') { st.a = 1; st.b = 1; st.bub.list = []; st.foam = []; } },
       update(dt, p, t) {
         const k = 0.05 * Math.exp((p.temp - 25) / 22) * (p.sub === 'fat' ? 0.6 : 1);
         // acid: tiến về cân bằng 0.35 ester còn lại; base: về 0

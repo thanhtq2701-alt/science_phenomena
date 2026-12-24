@@ -18,7 +18,7 @@ export default {
   theory: [
     'Kim loại kiềm (nhóm IA) có **1 electron hóa trị**, bán kính lớn, năng lượng ion hóa nhỏ → **tính khử rất mạnh**, phản ứng mãnh liệt với nước ngay nhiệt độ thường tạo **base mạnh và H2**.',
     'Tính khử **tăng từ Li → Cs**: Li phản ứng chậm, Na chạy trên mặt nước và nóng chảy (nhiệt độ nóng chảy thấp ~98 °C), K bốc cháy, Rb/Cs nổ.',
-    'Vì nhẹ hơn nước và phản ứng mạnh nên Na, K phải **bảo quản trong dầu hỏa**. Dung dịch sau phản ứng có môi trường base → phenolphthalein **hóa hồng**.'
+    'Vì phản ứng mạnh với nước và với O2 trong không khí nên Na, K phải **bảo quản trong dầu hỏa**. Dung dịch sau phản ứng có môi trường base → phenolphthalein **hóa hồng**.'
   ],
   observe: ['Bật phenolphthalein để thấy vệt hồng lan ra từ vị trí mẩu kim loại.', 'Đổi sang K: xuất hiện ngọn lửa tím; sang Li: chậm hơn nhiều.', 'Tăng kích thước mẩu: phản ứng kéo dài hơn và mạnh hơn.'],
   exam: ['Giải thích hiện tượng thí nghiệm Na + H2O; tính thể tích H2 và nồng độ NaOH thu được.', 'So sánh mức độ phản ứng của Li, Na, K với nước; cách bảo quản kim loại kiềm.'],
@@ -71,7 +71,7 @@ export default {
           circle(g, mx, my, R, m.color, 'rgba(0,0,0,0.3)');
           if (molten) circle(g, mx - R * 0.3, my - R * 0.3, R * 0.3, 'rgba(255,255,255,0.7)');
           text(g, p.metal, mx, my + 1, { size: 11, align: 'center', baseline: 'middle', color: '#0b1020', weight: '800' });
-          if (m.flame && (p.metal === 'K' || st.mass < 0.6)) flame(g, mx, my - R * 0.6, 0.6 + p.size * 0.15, m.flame, t);
+          if (m.flame && (p.metal === 'K' || (p.size >= 4 && st.mass < 0.6))) flame(g, mx, my - R * 0.6, 0.6 + p.size * 0.15, m.flame, t);
           label(g, m.note, bx + bw / 2, by - 16, { size: 11, color: COLORS.muted });
         } else label(g, 'kim loại đã tan hết', bx + bw / 2, by - 16, { size: 11, color: COLORS.muted });
         // Giải thích phải

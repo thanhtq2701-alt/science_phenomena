@@ -29,13 +29,16 @@ export default {
     { key: 'h2', label: 'Cấp H2 cho pin nhiên liệu', type: 'toggle', value: true }
   ],
   create() {
-    const st = { soc: 0.9, q: 0, bub: new Bubbles(), water: 0 };
+    const Q = 100; // C, charge of a full battery in this model
+    const start = () => ({ soc: 0.9, q: 0, bub: new Bubbles(), water: 0 });
+    const st = start();
     return {
+      onParam(k) { if (k === 'type') Object.assign(st, start()); },
       update(dt, p) {
         if (p.type === 'lead') {
-          const d = p.load * dt * 0.01;
+          const d = p.load * dt / Q;
+          if (p.mode === 'charge' || st.soc > 0) st.q += p.load * dt; // a flat battery gives no current
           st.soc = clamp(st.soc + (p.mode === 'charge' ? d : -d), 0, 1);
-          st.q += p.load * dt;
           if (p.mode === 'charge' && st.soc > 0.95 && st.geo && Math.random() < 0.5) st.bub.spawn(st.geo.x, st.geo.y, 1, { spread: 80 });
         } else if (p.h2) { st.q += p.load * dt; st.water = clamp(st.water + dt * 0.02 * p.load, 0, 1); }
         if (st.geo) st.bub.update(dt, st.geo.top);
@@ -54,17 +57,17 @@ export default {
           // mạch ngoài
           const wy = 50; line(g, ex[0], by - 20, ex[0], wy, '#e2e8f0', 2); line(g, ex[1], by - 20, ex[1], wy, '#e2e8f0', 2); line(g, ex[0], wy, ex[1], wy, '#e2e8f0', 2);
           const mid = (ex[0] + ex[1]) / 2;
-          if (p.mode === 'discharge') { circle(g, mid, wy, 16, `rgba(251,191,36,${0.2 + st.soc * 0.8})`, '#e2e8f0', 2); text(g, 'đèn', mid, wy + 30, { size: 10, align: 'center', color: COLORS.muted }); arrow(g, mid - 60, wy - 12, mid - 30, wy - 12, '#fbbf24', 2); text(g, 'e⁻', mid - 45, wy - 18, { size: 9, align: 'center', color: '#fde68a' }); }
-          else { g.fillStyle = '#0f172a'; roundRect(g, mid - 24, wy - 12, 48, 24, 5); g.fill(); g.strokeStyle = '#e2e8f0'; g.stroke(); text(g, 'bộ sạc', mid, wy + 4, { size: 9.5, align: 'center' }); arrow(g, mid + 30, wy - 12, mid + 60, wy - 12, '#60a5fa', 2); }
+          if (p.mode === 'discharge') { circle(g, mid, wy, 16, `rgba(251,191,36,${0.2 + st.soc * 0.8})`, '#e2e8f0', 2); text(g, 'đèn', mid, wy + 30, { size: 10, align: 'center', color: COLORS.muted }); if (st.soc > 0) { arrow(g, mid - 60, wy - 12, mid - 30, wy - 12, '#fbbf24', 2); text(g, 'e⁻', mid - 45, wy - 18, { size: 9, align: 'center', color: '#fde68a' }); } }
+          else { g.fillStyle = '#0f172a'; roundRect(g, mid - 24, wy - 12, 48, 24, 5); g.fill(); g.strokeStyle = '#e2e8f0'; g.stroke(); text(g, 'bộ sạc', mid, wy + 4, { size: 9.5, align: 'center' }); arrow(g, mid - 30, wy - 12, mid - 60, wy - 12, '#fbbf24', 2); text(g, 'e⁻', mid - 45, wy - 18, { size: 9, align: 'center', color: '#fde68a' }); } // the charger pushes electrons back to Pb
           label(g, p.mode === 'discharge' ? 'phóng: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O' : 'nạp: 2PbSO₄ + 2H₂O → Pb + PbO₂ + 2H₂SO₄', bx + bw / 2, by + bh + 40, { size: 10.5 });
-          if (p.mode === 'charge' && st.soc > 0.95) label(g, 'đầy: điện phân nước → sủi bọt H₂, O₂', bx + bw / 2, by - 50, { size: 10.5, color: COLORS.warn });
+          if (p.mode === 'charge' && st.soc > 0.95) label(g, 'đầy: điện phân nước → sủi bọt H₂, O₂', bx + bw / 2, by + bh + 66, { size: 10.5, color: COLORS.warn });
           const rx = bx + bw + 60, rw = w - rx - 30;
           if (rw > 160) {
             text(g, 'Trạng thái acquy', rx, 90, { size: 13, weight: '700' });
             bar(g, rx, 120, rw, 14, st.soc, st.soc > 0.3 ? '#4ade80' : '#f87171', `Mức sạc: ${Math.round(st.soc * 100)}%`);
             text(g, `Điện áp ≈ ${(1.8 + 0.3 * st.soc).toFixed(2)} V / ngăn  (×6 = ${((1.8 + 0.3 * st.soc) * 6).toFixed(1)} V)`, rx, 165, { size: 11.5 });
             text(g, `Điện lượng đã qua: ${st.q.toFixed(0)} C = ${(st.q / 3600).toFixed(3)} Ah`, rx, 190, { size: 11.5, color: COLORS.muted });
-            text(g, `Pb tiêu thụ (phóng): ${(st.q / (2 * 96485) * 207).toFixed(2)} g`, rx, 212, { size: 11.5, color: COLORS.muted });
+            text(g, `Pb đã thành PbSO₄: ${((1 - st.soc) * Q / (2 * 96485) * 207).toFixed(3)} g`, rx, 212, { size: 11.5, color: COLORS.muted });
             ['Phóng điện: pin Galvani (hóa → điện)', 'Nạp điện: bình điện phân (điện → hóa)', 'Thuận nghịch → pin thứ cấp'].forEach((s, i) => text(g, s, rx, 250 + i * 20, { size: 11, color: COLORS.muted }));
           }
         } else {

@@ -57,7 +57,7 @@ export default {
         const ox = bx + bw / 2, oy = by + bh - 60;
         if (st.oil > 0.02) { g.fillStyle = 'rgba(234,179,8,0.85)'; g.beginPath(); g.ellipse(ox, oy, oilR, oilR * 0.5, 0, 0, TAU); g.fill(); }
         // phân tử chất tẩy
-        for (const m of st.mols) {
+        for (const m of st.mols.slice(0, Math.round(p.amount / 10 * st.mols.length))) {
           if (m.attached && st.oil > 0.02) { const a = Math.PI + m.a / 2 * 0.9 + 0.05; const hx = ox + Math.cos(a) * (oilR + 18), hy = oy + Math.sin(a) * (oilR * 0.5 + 18); drawSurfactant(g, hx, hy, a, p.agent); }
           else { const x = bx + 20 + ((m.a / TAU) * (bw - 40)), y = r.top + 20 + m.r * (bh - 120) + Math.sin(t + m.ph) * 6; if (!(p.agent === 'soap' && p.hard && st.precip > 0.3 && m.r > 0.7)) drawSurfactant(g, x, y, m.ph + t * 0.3, p.agent); }
         }
