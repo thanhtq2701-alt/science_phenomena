@@ -67,7 +67,7 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Checks
 
-`npm test` runs 88 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 89 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
 - 71 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
