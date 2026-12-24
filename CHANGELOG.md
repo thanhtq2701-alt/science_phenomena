@@ -2,6 +2,11 @@
 
 Những thay đổi người xem thấy được trên https://science-phenomenons.onrender.com, mới nhất ở trên. PR nào có thay đổi như vậy thì thêm một mục ở đây.
 
+## 24/12/2026
+
+- Dao động tắt dần: vật rất nhẹ và lực cản lớn không còn làm hình vỡ hay hiện "NaN", kể cả khi chạy nhanh ×4.
+- Hardy – Weinberg: khi cả quần thể là aa và chọn lọc loại hết aa, bài báo không có thế hệ sau thay vì hiện "NaN".
+
 ## 21/12/2026
 
 - Cảm ứng điện từ: từ thông tính cho một vòng dây và e = −N·ΔΦ/Δt, viết đúng như SGK.

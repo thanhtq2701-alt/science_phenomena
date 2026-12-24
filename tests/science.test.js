@@ -117,6 +117,22 @@ test('Lí: định luật I – ΔU = A + Q trong mọi quá trình', () => {
   }
 });
 
+test('Lí: dao động tắt dần – khớp nghiệm chính xác khi vật rất nhẹ, cản mạnh, chạy nhanh ×4 hoặc máy chậm', () => {
+  const m = 0.1, k = 200, c = 50, x0 = 1; // góc thanh trượt khó tính nhất: c/m = 500 s⁻¹
+  const root = Math.sqrt(c * c - 4 * k * m), r1 = (-c + root) / (2 * m), r2 = (-c - root) / (2 * m);
+  const exact = (t) => x0 * (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
+  for (const dt of [1 / 60, 2 / 60, 4 / 60, 0.05, 0.2]) { // 0,2 s = khung hình dài nhất (0,05 s) × tốc độ 4
+    const { inst, p } = run('physics-damped-oscillator', { m, k, c, x0 });
+    const n = Math.round(0.4 / dt);
+    for (let i = 1; i <= n; i++) inst.update(dt, p, i * dt);
+    near(num(inst.metrics(p).find((r) => r[0] === 'x hiện tại')[1]), exact(n * dt), 0.001, `x(t) với dt = ${dt}`);
+  }
+  // Không có lực cản thì cơ năng ½kx0² = 100 J không đổi, kể cả khi chạy nhanh
+  const free = run('physics-damped-oscillator', { m, k, c: 0, x0 });
+  for (let i = 1; i <= 50; i++) free.inst.update(0.2, free.p, i * 0.2);
+  near(num(free.inst.metrics(free.p).find((r) => r[0] === 'Cơ năng')[1]), 100, 1, 'cơ năng sau 10 s');
+});
+
 test('Lí: thang nhiệt độ 0 °C = 273,15 K; −40 °C = −40 °F', () => {
   assert.equal(run('physics-temperature-scales', { t: 0 }).m.Kelvin, '273.15 K');
   assert.equal(run('physics-temperature-scales', { t: -40 }).m.Fahrenheit, '-40.0 °F');
@@ -130,6 +146,14 @@ test('Sinh: Hardy–Weinberg – một thế hệ ngẫu phối từ 0,5 AA + 0,
 test('Sinh: tự phối – dị hợp giảm một nửa mỗi thế hệ', () => {
   const { m } = run('bio-hardy-weinberg', { AA: 0, aa: 0, mating: 'self', sel: 0 }, { actions: ['gen', 'gen'] });
   assert.equal(m['AA / Aa / aa'], '0.375 / 0.250 / 0.375');
+});
+
+test('Sinh: Hardy–Weinberg – toàn aa và chọn lọc loại hết aa thì không có thế hệ sau, không hiện NaN', () => {
+  for (const mating of ['random', 'self']) {
+    const { m } = run('bio-hardy-weinberg', { AA: 0, aa: 1, mating, sel: 1 }, { actions: ['gen', 'reset10'] });
+    assert.equal(m['AA / Aa / aa'], '0.000 / 0.000 / 1.000');
+    assert.equal(m['Thế hệ'], 0);
+  }
 });
 
 test('Sinh: liên kết X – XᴬXᵃ × XᴬY → 50 % con trai bệnh, 0 % con gái bệnh', () => {
