@@ -122,8 +122,8 @@ function renderHome() {
     ),
     el('section', { class: 'subjects' }, cards),
     el('section', { class: 'featured' },
-      el('h3', {}, 'Bài nổi bật'),
-      el('div', { class: 'grid' }, pickFeatured().map(simCard))
+      el('h2', { class: 'section-title' }, 'Bài nổi bật'),
+      el('div', { class: 'grid' }, pickFeatured().map((s) => simCard(s)))
     )
   );
 }
@@ -133,12 +133,12 @@ function pickFeatured() {
   return ids.map((id) => state.sims.find((s) => s.id === id)).filter(Boolean);
 }
 
-function simCard(sim) {
+function simCard(sim, heading = 'h3') {
   const sub = subjectOf(sim.subject);
   const ch = chapterOf(sub, sim.chapter);
   return el('a', { class: 'sim-card', href: '#/sim/' + sim.id, style: `--c:${sub.color}` },
     el('div', { class: 'sim-card-top' }, el('span', { class: 'chip' }, sub.icon + ' ' + sub.short), el('span', { class: 'chip chip-muted' }, ch ? ch.title : sim.chapter)),
-    el('h4', { html: md(sim.title) }),
+    el(heading, { class: 'sim-card-title', html: md(sim.title) }),
     el('p', { html: md(sim.summary) }),
     sim.equation ? el('div', { class: 'eq', html: chem(Array.isArray(sim.equation) ? sim.equation[0] : sim.equation) }) : null
   );
@@ -147,7 +147,7 @@ function simCard(sim) {
 // ---------- Trang môn học ----------
 function renderSubject(sub) {
   const side = el('aside', { class: 'sidebar' },
-    el('h3', {}, sub.icon + ' ' + sub.name),
+    el('h2', { class: 'section-title' }, sub.icon + ' ' + sub.name),
     el('a', { class: 'side-link active', href: '#/' + sub.id, 'data-chap': '' }, 'Tất cả', el('span', { class: 'count' }, simsOf(sub.id).length)),
     ...sub.chapters.map((c) => el('a', { class: 'side-link', href: `#/${sub.id}/${c.id}`, 'data-chap': c.id }, `${c.order}. ${c.title}`, el('span', { class: 'count' }, simsOf(sub.id, c.id).length)))
   );
@@ -155,8 +155,8 @@ function renderSubject(sub) {
     const list = simsOf(sub.id, c.id);
     if (!list.length) return null;
     return el('section', { class: 'chapter', id: 'chap-' + c.id, 'data-chap': c.id },
-      el('h3', {}, `Chương ${c.order}. ${c.title}`),
-      el('div', { class: 'grid' }, list.map(simCard))
+      el('h2', { class: 'section-title' }, `Chương ${c.order}. ${c.title}`),
+      el('div', { class: 'grid' }, list.map((s) => simCard(s)))
     );
   }).filter(Boolean);
   const main = el('div', { class: 'subject-main' },
@@ -189,7 +189,7 @@ function renderSearch(q) {
   app.replaceChildren(
     el('h1', {}, `Kết quả cho "${q}"`),
     el('p', { class: 'lead' }, `${hits.length} mô phỏng`),
-    el('div', { class: 'grid' }, hits.map(simCard))
+    el('div', { class: 'grid' }, hits.map((s) => simCard(s, 'h2')))
   );
 }
 
@@ -206,7 +206,7 @@ function renderSim(id, query = new URLSearchParams()) {
   const params = applyQuery(sim, defaultParams(sim), query);
   const canvas = el('canvas', { class: 'stage' });
   const metricsBox = el('div', { class: 'metrics' });
-  const metricsPanel = el('div', { class: 'panel-group' }, el('h3', {}, 'Số liệu'), metricsBox);
+  const metricsPanel = el('div', { class: 'panel-group' }, el('h2', { class: 'section-title' }, 'Số liệu'), metricsBox);
   const controls = buildControls(sim, params, (k, v) => state.runner && state.runner.setParam(k, v));
   // Quiz: the drawing is covered, controls are locked and the simulation waits until the student answers or skips
   const quizLock = sim.quiz ? el('div', { class: 'quiz-lock' },
@@ -227,7 +227,7 @@ function renderSim(id, query = new URLSearchParams()) {
   metricsPanel.hidden = !!prediction;
 
   const panel = el('aside', { class: 'panel' },
-    el('h3', {}, 'Điều khiển'),
+    el('h2', { class: 'section-title' }, 'Điều khiển'),
     controls,
     el('div', { id: 'actions' }),
     prediction,
@@ -236,10 +236,10 @@ function renderSim(id, query = new URLSearchParams()) {
 
   const eqs = sim.equation ? (Array.isArray(sim.equation) ? sim.equation : [sim.equation]) : [];
   const theory = el('section', { class: 'theory' },
-    eqs.length ? el('div', { class: 'eq-block' }, el('h3', {}, 'Phương trình / Công thức'), ...eqs.map((e) => el('div', { class: 'eq', html: chem(e) }))) : null,
-    sim.theory ? el('div', {}, el('h3', {}, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { html: md(t) }))) : null,
-    sim.observe ? el('div', { class: 'observe' }, el('h3', {}, 'Hãy thử & quan sát'), el('ul', {}, ...sim.observe.map((t) => el('li', { html: md(t) })))) : null,
-    sim.exam ? el('div', { class: 'exam' }, el('h3', {}, 'Liên hệ bài thi'), el('ul', {}, ...sim.exam.map((t) => el('li', { html: md(t) })))) : null
+    eqs.length ? el('div', { class: 'eq-block' }, el('h2', { class: 'section-title' }, 'Phương trình / Công thức'), ...eqs.map((e) => el('div', { class: 'eq', html: chem(e) }))) : null,
+    sim.theory ? el('div', {}, el('h2', { class: 'section-title' }, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { html: md(t) }))) : null,
+    sim.observe ? el('div', { class: 'observe' }, el('h2', { class: 'section-title' }, 'Hãy thử & quan sát'), el('ul', {}, ...sim.observe.map((t) => el('li', { html: md(t) })))) : null,
+    sim.exam ? el('div', { class: 'exam' }, el('h2', { class: 'section-title' }, 'Liên hệ bài thi'), el('ul', {}, ...sim.exam.map((t) => el('li', { html: md(t) })))) : null
   );
 
   const feedback = !state.api ? null : el('details', { class: 'feedback' },
@@ -263,7 +263,7 @@ function renderSim(id, query = new URLSearchParams()) {
       panel),
     theory,
     ...(feedback ? [feedback] : []),
-    el('nav', { class: 'pager' },
+    el('nav', { class: 'pager', 'aria-label': 'Bài trước, bài sau' },
       prev ? el('a', { href: '#/sim/' + prev.id }, '← ' + formula(prev.title)) : el('span'),
       next ? el('a', { href: '#/sim/' + next.id }, formula(next.title) + ' →') : el('span'))
   );
@@ -315,7 +315,7 @@ function buildQuiz(quiz, onAnswer) {
     }, formula(option)))
   );
   return el('section', { class: 'prediction' },
-    el('h3', {}, 'Dự đoán trước'),
+    el('h2', { class: 'section-title' }, 'Dự đoán trước'),
     el('p', {}, formula(quiz.question)),
     choices,
     feedback
@@ -378,9 +378,9 @@ function renderAbout() {
     el('div', { class: 'about' },
       el('p', {}, 'Science Lab là phòng thí nghiệm ảo cho học sinh lớp 12: mô phỏng phản ứng Hóa học, thí nghiệm Vật lí và các quá trình Sinh học bằng hình động dễ hiểu, chạy hoàn toàn trên trình duyệt.'),
       el('p', {}, 'Nội dung bám theo Chương trình Giáo dục phổ thông 2018. Mỗi bài có phương trình/công thức, lời giải thích, gợi ý quan sát và liên hệ bài thi.'),
-      el('h3', {}, 'Cách dùng'),
+      el('h2', { class: 'section-title' }, 'Cách dùng'),
       el('ul', {}, el('li', {}, 'Chọn môn → chương → bài. Dùng thanh trượt bên phải để đổi điều kiện (nhiệt độ, nồng độ, dòng điện...).'), el('li', {}, 'Nút "Làm lại" đưa thí nghiệm về trạng thái đầu; chọn tốc độ ×0,25 để xem chậm.'), el('li', {}, 'Mục "Hãy thử & quan sát" gợi ý các thao tác đáng làm.')),
-      el('h3', {}, 'Tác giả'),
+      el('h2', { class: 'section-title' }, 'Tác giả'),
       el('p', {}, 'Trần Quốc Thành · ', el('a', { href: 'https://github.com/thanhtq2701-alt', target: '_blank', rel: 'noopener' }, 'GitHub')),
       el('p', { class: 'muted' }, 'Mã nguồn: JavaScript thuần + Canvas. Không cần cài đặt gì, chỉ cần trình duyệt.')
     )

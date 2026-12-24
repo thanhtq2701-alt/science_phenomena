@@ -28,8 +28,8 @@ export default {
     { key: 'correct', label: 'Trừ phần thất thoát / phễu đối chứng', type: 'toggle', value: true }
   ],
   create(ctx) {
-    const st = { T: 80, m: 300, mCtrl: 0, E: 0, time: 0, data: [] };
-    const reset = (p) => { st.T = p.mode === 'L' ? 80 : 0; st.m = p.mode === 'L' ? 300 : 0; st.mCtrl = 0; st.E = 0; st.time = 0; st.data = []; };
+    const st = { T: 80, m: 300, mCtrl: 0, E: 0, loss: 0, time: 0, data: [] };
+    const reset = (p) => { st.T = p.mode === 'L' ? 80 : 0; st.m = p.mode === 'L' ? 300 : 0; st.mCtrl = 0; st.E = 0; st.loss = 0; st.time = 0; st.data = []; };
     reset(ctx.params);
     return {
       onParam(k, p) { if (k === 'mode') reset(p); },
@@ -37,14 +37,14 @@ export default {
         const sim = dt * 10; st.time += sim;
         const Ein = p.P * sim; st.E += Ein;
         if (p.mode === 'L') {
-          const loss = 15 * sim; // W thất thoát
+          const loss = 15 * sim; st.loss += loss; // W thất thoát
           if (st.T < 100) st.T = Math.min(100, st.T + (Ein - loss) / (0.3 * 4200));
           else st.m = Math.max(0, st.m - (Ein - loss) / 2.26e6 * 1000);
         } else {
           const env = 0.02 * sim; // g/s đá tan do môi trường
           st.m += (Ein / 3.34e5) * 1000 + env; st.mCtrl += env;
         }
-        if (Math.floor(st.time / 30) > st.data.length - 1) st.data.push([st.E, st.m + gauss() * 0.05, st.T, st.mCtrl]);
+        if (Math.floor(st.time / 30) > st.data.length - 1) st.data.push([st.E, st.m + gauss() * 0.05, st.T, st.mCtrl, st.loss]);
         if (st.time > 1800) reset(p);
       },
       draw(g, w, h, p, t) {
@@ -69,16 +69,17 @@ export default {
         if (pw > 160) {
           const pts = p.mode === 'L' ? st.data.filter((d) => d[2] >= 100) : st.data;
           const ys = pts.map((d) => p.mode === 'L' ? d[1] : d[1] - (p.correct ? d[3] : 0));
+          const net = p.mode === 'L' && p.correct; // subtract the heat lost up to each point, so P may change during the run
+          const xs = pts.map((d) => d[0] - (net ? d[4] : 0));
           const Emax = Math.max(10000, st.E);
-          const P = plot(g, px, 60, pw, ph, { xmin: 0, xmax: Emax / 1000, ymin: 0, ymax: p.mode === 'L' ? 320 : Math.max(60, ...ys, 0) * 1.1, xlabel: 'Q (kJ)', ylabel: p.mode === 'L' ? 'm nước (g)' : 'm nước tan (g)', title: p.mode === 'L' ? 'Khối lượng nước khi đang sôi' : `Khối lượng đá tan (${p.correct ? 'đã' : 'chưa'} trừ đối chứng)` });
-          pts.forEach((d, i) => circle(g, P.X(d[0] / 1000), P.Y(ys[i]), 3.5, '#fbbf24'));
+          const P = plot(g, px, 60, pw, ph, { xmin: 0, xmax: Emax / 1000, ymin: 0, ymax: p.mode === 'L' ? 320 : Math.max(60, ...ys, 0) * 1.1, xlabel: net ? 'Q đã trừ thất thoát (kJ)' : 'Q (kJ)', ylabel: p.mode === 'L' ? 'm nước (g)' : 'm nước tan (g)', title: p.mode === 'L' ? 'Khối lượng nước khi đang sôi' : `Khối lượng đá tan (${p.correct ? 'đã' : 'chưa'} trừ đối chứng)` });
+          pts.forEach((d, i) => circle(g, P.X(xs[i] / 1000), P.Y(ys[i]), 3.5, '#fbbf24'));
           if (pts.length >= 3) {
-            const n = pts.length, xs = pts.map((d) => d[0]);
+            const n = pts.length;
             const sx = xs.reduce((a, b) => a + b, 0), sy = ys.reduce((a, b) => a + b, 0), sxx = xs.reduce((a, b) => a + b * b, 0), sxy = xs.reduce((a, b, i) => a + b * ys[i], 0);
             const k = (n * sxy - sx * sy) / (n * sxx - sx * sx); const b0 = (sy - k * sx) / n;
             polyline(g, [[P.X(xs[0] / 1000), P.Y(b0 + k * xs[0])], [P.X(xs[n - 1] / 1000), P.Y(b0 + k * xs[n - 1])]], '#4ade80', 2);
-            let val = Math.abs(1 / (k / 1000)); // J/kg
-            if (p.mode === 'L' && p.correct) val = val * (p.P - 15) / p.P;
+            const val = Math.abs(1 / (k / 1000)); // J/kg
             const ref = p.mode === 'L' ? 2.26e6 : 3.34e5; const err = (val - ref) / ref * 100;
             text(g, `${p.mode === 'L' ? 'L' : 'λ'} = ΔQ/Δm ≈ ${val.toExponential(3)} J/kg   (chuẩn ${ref.toExponential(2)}, sai số ${err >= 0 ? '+' : ''}${err.toFixed(1)}%)`, px, 60 + ph + 40, { size: 12, color: Math.abs(err) < 5 ? '#4ade80' : COLORS.warn, weight: '700' });
           } else text(g, p.mode === 'L' ? 'Chờ nước sôi rồi thu ≥ 3 điểm số liệu…' : 'Đang thu số liệu…', px, 60 + ph + 40, { size: 11.5, color: COLORS.muted });

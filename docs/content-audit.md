@@ -211,7 +211,7 @@ Bảy bài Lí đã sửa, cùng bài Phiêu bạt di truyền (#72) tìm thấy
 |---|---|---|---|---|
 | 30 | physics-heating-curve | Tới 150 °C thì Q vẫn tăng, điểm chạy ra ngoài đồ thị; đổi khối lượng giữa chừng làm Q không khớp | Q = mcΔT + mλ + mL: 0,2 kg từ −20 °C tới 150 °C cần 631,2 kJ | Dừng ở 150 °C; đổi khối lượng thì đun lại từ đầu |
 | 32 | physics-specific-heat-lab | Nước lên tới khoảng 149 °C, ethanol khoảng 208 °C mà vẫn lỏng | Ở áp suất khí quyển, nước sôi ở 100 °C, ethanol ở khoảng 78 °C | Tới nhiệt độ sôi thì dừng, 3 giây sau đo lại từ đầu |
-| 33 | physics-latent-heat-lab | Tắt đối chứng mà tên đồ thị vẫn ghi "đã trừ đối chứng" | Số liệu trên cùng màn hình | Tên đồ thị đổi theo nút bật/tắt |
+| 33 | physics-latent-heat-lab | Tắt đối chứng mà tên đồ thị vẫn ghi "đã trừ đối chứng"; đổi công suất giữa chừng thì L lệch tới khoảng 24% | Số liệu trên cùng màn hình; nhiệt thất thoát tính theo thời gian, không theo công suất đang chọn | Tên đồ thị đổi theo nút bật/tắt; trừ phần thất thoát ở từng điểm đo |
 | 35 | physics-boyle | Số va chạm mỗi giây không đổi khi nén khí; đường đẳng nhiệt nằm ngang ở 500 kPa | p tỉ lệ với số va chạm trên cùng một diện tích, p ~ 1/V; lí thuyết của chính bài | Đếm va chạm vào pit-tông, V giảm 5 lần thì tăng khoảng 5 lần; đường cong dừng ở mép đồ thị |
 | 36 | physics-charles | Đẳng tích: khí chỉ chiếm phần dưới của bình kín; đẳng áp: pit-tông đứng yên từ khoảng 377 °C | Khí chiếm toàn bộ thể tích bình; V/T = hằng số | Khí chiếm cả bình; cột khí tỉ lệ với T tới 400 °C |
 | 37 | physics-gas-pressure | Áp suất lên tới 998 kPa, áp kế chỉ tới 600 | p = nRT/V với 0,2 mol, 600 K, 1 L | Thang áp kế tới 1000 kPa |

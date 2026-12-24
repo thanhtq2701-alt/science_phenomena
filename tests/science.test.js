@@ -734,3 +734,19 @@ test('Sinh: diễn thế – sinh khối, số loài, độ dày đất ghi bằ
   assert.deepEqual(at('secondary', 0), ['gần như không có', 'rất ít', 'mỏng'], 'đất bỏ hoang vẫn còn đất và mầm sống');
   assert.deepEqual(at('secondary', 15), ['vừa', 'vừa', 'vừa']);
 });
+
+test('Lí: đo L và λ – đổi công suất giữa chừng vẫn ra giá trị chuẩn, chỉ L chưa trừ thất thoát mới lớn hơn', () => {
+  const measured = (mode, powers, correct = true) => {
+    const { inst, p } = run('physics-latent-heat-lab', { mode, correct, P: powers[0] }, { seconds: 80 });
+    if (powers[1]) change(inst, p, 'P', powers[1]);
+    advance(inst, p, 80);
+    return num(texts(inst, p).find((c) => /ΔQ\/Δm ≈/.test(c.s)).s.match(/sai số ([+−-]?[\d.,]+)%/)[1].replace('−', '-'));
+  };
+  for (const powers of [[150], [50, 300], [300, 50], [100, 200]]) {
+    near(measured('L', powers), 0, 1, `L, công suất ${powers.join(' → ')} W: sai số (%)`);
+    near(measured('lambda', powers), 0, 1, `λ, công suất ${powers.join(' → ')} W: sai số (%)`);
+  }
+  near(measured('L', [150], false), 11.1, 1, 'chưa trừ: 150/(150 − 15) = 1,111');
+  const axis = (mode, correct) => { const r = run('physics-latent-heat-lab', { mode, correct }); return texts(r.inst, r.p).filter((c) => /^Q.*\(kJ\)$/.test(c.s)).map((c) => c.s); };
+  assert.deepEqual([axis('L', true), axis('L', false), axis('lambda', true)], [['Q đã trừ thất thoát (kJ)'], ['Q (kJ)'], ['Q (kJ)']], 'trục hoành ghi đúng đại lượng');
+});
