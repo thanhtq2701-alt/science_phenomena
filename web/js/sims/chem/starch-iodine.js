@@ -86,7 +86,7 @@ export default {
           g.strokeStyle = '#86efac'; g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke();
         }
         g.lineCap = 'butt';
-        text(g, st.unwound > 0.5 ? 'Xoắn amylose duỗi ra → I2 thoát ra ngoài → mất màu' : 'I2 nằm trong lòng xoắn amylose → màu xanh tím', cx, cy + 90, { size: 12.5, align: 'center', color: COLORS.muted });
+        text(g, !p.iodine ? 'Chưa có I2 → chưa có màu xanh tím' : st.unwound > 0.5 ? 'Xoắn amylose duỗi ra → I2 thoát ra ngoài → mất màu' : 'I2 nằm trong lòng xoắn amylose → màu xanh tím', cx, cy + 90, { size: 12.5, align: 'center', color: COLORS.muted });
         line(g, cx - len / 2, cy + 110, cx + len / 2, cy + 110, COLORS.grid, 1);
         text(g, `Độ duỗi xoắn: ${Math.round(st.unwound * 100)}%`, cx, cy + 130, { size: 12, align: 'center' });
       },

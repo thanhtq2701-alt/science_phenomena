@@ -192,7 +192,7 @@ Câu "Dự đoán trước" của #38 (physics-magnetic-field) không còn cần
 
 ## Soát 49 bài chưa có test kiến thức (24/12/2026)
 
-Lượt này do AI thực hiện: đọc mã của 49 bài chưa có test đối chiếu kiến thức, chạy lại số liệu và xem hình ở những bài nghi có lỗi. Chưa có giáo viên xem lại. Bảng dưới là 8 bài Sinh đã sửa, mỗi bài có thêm một test. Bảy bài Lí nằm ở bảng tiếp theo. Lượt này cũng tìm thấy lỗi ở 15 bài Hóa, chưa sửa.
+Lượt này do AI thực hiện: đọc mã của 49 bài chưa có test đối chiếu kiến thức, chạy lại số liệu và xem hình ở những bài nghi có lỗi. Chưa có giáo viên xem lại. Bảng dưới là 8 bài Sinh đã sửa, mỗi bài có thêm một test. Bảy bài Lí nằm ở bảng tiếp theo. Mười lăm bài Hóa nằm ở bảng cuối. Ở 18 bài còn lại, lượt này không thấy lỗi cần sửa.
 
 | # | Bài | Lỗi | Căn cứ | Đã sửa thành |
 |---|---|---|---|---|
@@ -217,5 +217,26 @@ Bảy bài Lí đã sửa, cùng bài Phiêu bạt di truyền (#72) tìm thấy
 | 37 | physics-gas-pressure | Áp suất lên tới 998 kPa, áp kế chỉ tới 600 | p = nRT/V với 0,2 mol, 600 K, 1 L | Thang áp kế tới 1000 kPa |
 | 46 | physics-radiation-types | Tia β vẫn cong khi đã ra khỏi vùng từ trường | Không có từ trường thì không có lực từ, hạt đi thẳng | Chỉ cong trong vùng từ trường |
 | 72 | bio-genetic-drift | Sau khoảng 300 thế hệ, có lúc các đường chạy ra ngoài mép trái đồ thị | Hình vẽ của chính bài | Mọi quần thể cùng giữ 300 thế hệ gần nhất |
+
+Mười lăm bài Hóa đã sửa, cùng số sinh khối của bài Diễn thế (#79). Mỗi bài có một test mới:
+
+| # | Bài | Lỗi | Căn cứ | Đã sửa thành |
+|---|---|---|---|---|
+| 2 | chem-ester-hydrolysis | Đổi sang chất béo giữa chừng vẫn giữ tiến độ của ethyl acetate | Hai chất khác nhau, hai phản ứng riêng | Đổi chất thì bắt đầu lại từ 100% |
+| 3 | chem-soap-micelle | Lượng chất tẩy bằng 0 vẫn vẽ 40 phân tử | Số liệu trên cùng màn hình | Số phân tử vẽ ra theo lượng chất tẩy |
+| 4 | chem-glucose-tests | Xong phản ứng vẫn có kết tủa rơi; đã có gương mà đun 95 °C lại báo "không bám gương" | Hết chất phản ứng thì không tạo thêm kết tủa; Ag đã bám không tự rời ra | Hết phản ứng thì ngừng rơi; phân biệt phần Ag đã thành gương và phần thành bột đen |
+| 5 | chem-starch-iodine | Chưa có iodine vẫn ghi "I2 nằm trong lòng xoắn" | Lí thuyết của chính bài: màu do I2 trong xoắn | Ghi "Chưa có I2" |
+| 6 | chem-carb-hydrolysis | Enzyme biến tính ở 90 °C, hạ xuống 37 °C lại hoạt động; đã thủy phân 27% mà thử tráng bạc báo "chưa thủy phân"; lí thuyết viết fructose có –CHO | Biến tính do nhiệt làm enzyme mất hoạt tính; đã có đường khử thì tráng bạc được; fructose là ketose, chuyển thành glucose trong kiềm | Biến tính rồi thì phải thêm enzyme mới; dương tính ngay khi đã thủy phân; sửa câu lí thuyết |
+| 7 | chem-fermentation | Nấm men ở 70 °C, hạ xuống 32 °C lại lên men | Như #6 | Phải dùng nấm men mới |
+| 9 | chem-amine-reactions | 0 giọt thuốc thử vẫn báo quỳ hóa xanh, khói trắng; methylamine thiếu 3 H | Chưa có thuốc thử thì chưa có hiện tượng; công thức CH3NH2 | Ghi "chưa cho thuốc thử"; vẽ đủ 5 H |
+| 13 | chem-polymer-materials | Nhựa phenol-formaldehyde giãn 91%; cao su lưu hóa "nóng chảy" trên 200 °C | Mạng không gian và cầu nối giữ các mạch không trượt lên nhau; lí thuyết của chính bài | Nhựa nhiệt rắn giãn khoảng 1%, không biến dạng vĩnh viễn; cao su lưu hóa không chảy, quá nóng thì phân hủy |
+| 15 | chem-electrolysis | Trên dây anode, electron chạy xuống điện cực; I = 0 mà ion vẫn trôi | Anode nhường electron cho mạch ngoài | Electron đi từ anode lên nguồn; ion trôi theo cường độ dòng điện |
+| 16 | chem-batteries | Đang nạp mà "Pb tiêu thụ" vẫn tăng; mũi tên khi nạp không rõ là hạt gì; đổi sang pin nhiên liệu vẫn giữ điện lượng cũ | Nạp là phản ứng ngược: PbSO4 thành Pb và PbO2 | Lượng PbSO4 tính theo mức sạc; electron đi về cực Pb; đổi thiết bị thì đếm từ 0 |
+| 18 | chem-metallic-bond | Độ dẫn điện giảm khi nóng nhưng electron trôi nhanh như cũ | Cùng hiệu điện thế, dẫn điện kém hơn thì dòng nhỏ hơn | Tốc độ trôi tỉ lệ với độ dẫn điện |
+| 19 | chem-corrosion | Zn tan 100% vẫn còn hình và vẫn bảo vệ Fe | Hết anode hi sinh thì không còn bảo vệ | Zn hết thì Fe gỉ như khi đứng riêng |
+| 21 | chem-na-water | Mẩu Na nhỏ nhất vẫn bốc cháy; ghi phải ngâm dầu hỏa vì nhẹ hơn nước | Chú thích của chính bài: "ngọn lửa vàng nếu mẩu to"; Na, K phản ứng với nước và O2 trong không khí | Chỉ cỡ 4 và 5 mới cháy; sửa lí do bảo quản |
+| 22 | chem-hard-water | Cột trao đổi ion vẫn có kết tủa trắng rơi | 2R–Na + Ca2+ → R2Ca + 2Na+, không tạo kết tủa | Không vẽ kết tủa |
+| 24 | chem-flame-test | Khoảng cách hai mức năng lượng như nhau ở mọi nguyên tố | ΔE = hc/λ | Vẽ tỉ lệ với ΔE |
+| 79 | bio-succession | Sinh khối tăng đều nên mới có địa y, rêu đã ghi khoảng 80 t/ha | Không tìm được nguồn cho các con số | Ghi bằng chữ theo giai đoạn: gần như không có, rất ít, ít, vừa, lớn |
 
 Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.

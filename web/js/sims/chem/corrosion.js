@@ -29,17 +29,20 @@ export default {
   ],
   create() {
     const st = { rustFe: 0, lossZn: 0, el: 0, bub: new Bubbles() };
+    const pairNow = (p) => p.pair === 'fezn' && st.lossZn >= 1 ? 'fe' : p.pair; // once all the Zn is gone, Fe stands alone
     return {
       onParam() { st.rustFe = 0; st.lossZn = 0; },
       update(dt, p) {
         const cond = (0.1 + p.salt / 5) * (p.o2 ? 1 : 0.05);
-        const rateFe = p.pair === 'fecu' ? 0.12 : p.pair === 'fe' ? 0.03 : 0.003;
-        const rateZn = p.pair === 'fezn' ? 0.1 : 0;
+        const pair = pairNow(p);
+        const rateFe = pair === 'fecu' ? 0.12 : pair === 'fe' ? 0.03 : 0.003;
+        const rateZn = pair === 'fezn' ? 0.1 : 0;
         st.rustFe = clamp(st.rustFe + rateFe * cond * dt, 0, 1);
         st.lossZn = clamp(st.lossZn + rateZn * cond * dt, 0, 1);
-        st.el = (st.el + dt * (p.pair === 'fe' ? 0 : cond * 1.5)) % 1;
+        st.el = (st.el + dt * (pair === 'fe' ? 0 : cond * 1.5)) % 1;
       },
       draw(g, w, h, p, t) {
+        const pair = pairNow(p), zincGone = pair !== p.pair;
         const bx = 60, by = 90, bw = Math.min(380, w * 0.5), bh = 250;
         const rustTint = withAlpha('#b45309', 0.08 + st.rustFe * 0.35);
         beaker(g, bx, by, bw, bh, 0.78, p.salt > 0 ? 'rgba(96,165,250,0.18)' : 'rgba(226,232,240,0.12)', { title: p.salt > 0 ? `dung dịch NaCl ${p.salt}%` : 'nước cất' });
@@ -51,8 +54,8 @@ export default {
         // gỉ
         for (let i = 0; i < 24; i++) { const seed = i * 7.3; const rx = fx - fw / 2 + ((seed * 13) % fw), ry = fy + ((seed * 29) % fh); const r = 6 * st.rustFe * (0.5 + ((seed * 3) % 10) / 10); if (r > 0.5) circle(g, rx, ry, r, withAlpha('#b45309', 0.85)); }
         // kim loại thứ hai
-        if (p.pair !== 'fe') {
-          const isZn = p.pair === 'fezn';
+        if (pair !== 'fe') {
+          const isZn = pair === 'fezn';
           const ox = fx + fw / 2 + 18, ow = 36 * (1 - 0.5 * st.lossZn), oh = 110;
           g.fillStyle = isZn ? '#94a3b8' : '#d97706'; roundRect(g, ox, fy + 20, ow, oh, 4); g.fill();
           text(g, isZn ? 'Zn' : 'Cu', ox + ow / 2, fy + 20 + oh / 2, { size: 13, align: 'center', baseline: 'middle', color: '#0b1020', weight: '800' });
@@ -66,7 +69,7 @@ export default {
           // O2 nhận e tại cathode
           if (p.o2) { const cxx = isZn ? fx - fw / 2 - 20 : ox + ow + 20; const yy = fy + 60 + Math.sin(t * 2) * 10; circle(g, cxx, yy, 7, '#38bdf8'); text(g, 'O₂', cxx, yy - 11, { size: 9, align: 'center', color: '#7dd3fc' }); text(g, '+2H₂O+4e → 4OH⁻', cxx, yy + 22, { size: 8.5, align: 'center', color: COLORS.muted }); }
         } else {
-          label(g, 'Fe đơn độc: ăn mòn hóa học, chậm', fx, fy + fh + 18, { size: 10.5, color: COLORS.muted });
+          label(g, zincGone ? 'Zn đã tan hết: Fe bắt đầu gỉ' : 'Fe đơn độc: ăn mòn hóa học, chậm', fx, fy + fh + 18, { size: 10.5, color: COLORS.muted });
         }
         if (!p.o2) label(g, 'không có O2 → gần như không ăn mòn', bx + bw / 2, by - 14, { size: 11, color: COLORS.muted });
         // Bên phải: thanh so sánh
@@ -75,13 +78,13 @@ export default {
           text(g, 'Mức độ ăn mòn', rx, 110, { size: 14, weight: '700' });
           bar(g, rx, 150, rw, 12, st.rustFe, '#b45309', `Fe bị gỉ: ${Math.round(st.rustFe * 100)}%`);
           if (p.pair === 'fezn') bar(g, rx, 200, rw, 12, st.lossZn, '#94a3b8', `Zn bị tan: ${Math.round(st.lossZn * 100)}%`);
-          const notes = p.pair === 'fecu' ? ['Fe mạnh hơn Cu → Fe là anode, bị oxi hóa.', 'Electron chạy sang Cu, O2 nhận e ở đó.', 'Ăn mòn nhanh hơn Fe đơn độc.'] : p.pair === 'fezn' ? ['Zn mạnh hơn Fe → Zn là anode, tan thay Fe.', 'Fe trở thành cathode, được bảo vệ.', 'Ứng dụng: gắn Zn vào vỏ tàu biển.'] : ['Chỉ có ăn mòn hóa học: Fe + O2 + H2O → gỉ.', 'Chậm vì không có cặp điện cực.'];
+          const notes = zincGone ? ['Zn đã tan hết nên không còn bảo vệ Fe.', 'Vỏ tàu phải được thay khối Zn mới định kì.'] : p.pair === 'fecu' ? ['Fe mạnh hơn Cu → Fe là anode, bị oxi hóa.', 'Electron chạy sang Cu, O2 nhận e ở đó.', 'Ăn mòn nhanh hơn Fe đơn độc.'] : p.pair === 'fezn' ? ['Zn mạnh hơn Fe → Zn là anode, tan thay Fe.', 'Fe trở thành cathode, được bảo vệ.', 'Ứng dụng: gắn Zn vào vỏ tàu biển.'] : ['Chỉ có ăn mòn hóa học: Fe + O2 + H2O → gỉ.', 'Chậm vì không có cặp điện cực.'];
           notes.forEach((n, i) => text(g, n, rx, 250 + i * 22, { size: 12, color: COLORS.muted }));
           text(g, 'Điều kiện ăn mòn điện hóa:', rx, 340, { size: 12, weight: '700' });
           ['① 2 điện cực khác bản chất', '② tiếp xúc trực tiếp / qua dây dẫn', '③ cùng trong dung dịch điện li'].forEach((n, i) => text(g, n, rx, 362 + i * 20, { size: 11.5, color: COLORS.muted }));
         }
       },
-      metrics(p) { return [['Fe bị gỉ', `${Math.round(st.rustFe * 100)} %`], ['Zn bị tan', `${Math.round(st.lossZn * 100)} %`], ['Kiểu ăn mòn', p.pair === 'fe' ? 'hóa học' : 'điện hóa'], ['Tốc độ tương đối', ((p.pair === 'fecu' ? 4 : p.pair === 'fe' ? 1 : 0.1) * (0.1 + p.salt / 5) * (p.o2 ? 1 : 0.05)).toFixed(2)]]; }
+      metrics(p) { return [['Fe bị gỉ', `${Math.round(st.rustFe * 100)} %`], ['Zn bị tan', `${Math.round(st.lossZn * 100)} %`], ['Kiểu ăn mòn', pairNow(p) === 'fe' ? 'hóa học' : 'điện hóa'], ['Tốc độ tương đối', ((pairNow(p) === 'fecu' ? 4 : pairNow(p) === 'fe' ? 1 : 0.1) * (0.1 + p.salt / 5) * (p.o2 ? 1 : 0.05)).toFixed(2)]]; }
     };
   }
 };

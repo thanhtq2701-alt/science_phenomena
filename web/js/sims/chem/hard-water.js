@@ -35,7 +35,7 @@ export default {
       update(dt, p) {
         const removable = p.method === 'boil' ? (p.type === 'temp' ? 1 : p.type === 'total' ? 0.5 : 0) : p.method === 'none' ? 0 : 1;
         const target = removable;
-        if (st.prog < target) { st.prog = clamp(st.prog + dt * 0.12, 0, target); if (Math.random() < 0.6) st.fall.spawn(200, 200, 1, '#f8fafc', 2); }
+        if (st.prog < target) { st.prog = clamp(st.prog + dt * 0.12, 0, target); if (p.method !== 'resin' && Math.random() < 0.6) st.fall.spawn(200, 200, 1, '#f8fafc', 2); }
         const nGone = Math.round(st.prog * st.ions.length);
         st.ions.forEach((io, i) => { io.gone = i < nGone; io.x += io.vx * dt; io.y += io.vy * dt; if (io.x < 0 || io.x > 1) io.vx *= -1; if (io.y < 0 || io.y > 1) io.vy *= -1; io.x = clamp(io.x, 0, 1); io.y = clamp(io.y, 0, 1); });
         st.fall.update(dt, 330);

@@ -11,7 +11,7 @@ export default {
   keywords: ['thủy phân', 'saccharose', 'tinh bột', 'enzyme', 'amylase', 'glucose'],
   theory: [
     'Saccharose (disaccharide) và tinh bột, cellulose (polysaccharide) đều được tạo bởi các gốc monosaccharide nối qua **liên kết glycoside**. Thủy phân là cắt các liên kết này bằng **nước**, cần xúc tác **acid + đun nóng** hoặc **enzyme** ở nhiệt độ thường/ cơ thể.',
-    'Sản phẩm cuối là **glucose** (và fructose với saccharose) có nhóm –CHO nên **sau thủy phân** dung dịch mới cho phản ứng tráng bạc, còn trước đó thì không.',
+    'Sản phẩm cuối là **glucose** có nhóm –CHO (saccharose còn cho fructose, chất này chuyển thành glucose trong môi trường kiềm) nên **sau thủy phân** dung dịch mới cho phản ứng tráng bạc, còn trước đó thì không.',
     'Trong cơ thể: amylase (nước bọt, tụy) thủy phân tinh bột → maltose → glucose; glucose đi vào máu. Nhai cơm lâu thấy ngọt là vì vậy.'
   ],
   observe: ['Dùng enzyme ở 37 °C nhanh hơn acid ở 37 °C; nhưng enzyme bị **biến tính** trên 60 °C nên tốc độ giảm về 0.', 'Sau khi thủy phân hơn 50%, bấm "Thử tráng bạc" để thấy kết quả dương tính.'],
@@ -30,14 +30,15 @@ export default {
   actions: [{ key: 'ag', label: '🥈 Thử tráng bạc' }],
   create() {
     const N = 12;
-    const st = { bonds: new Array(N - 1).fill(true), prog: 0, hist: [], agResult: null, agTimer: 0 };
+    const st = { bonds: new Array(N - 1).fill(true), prog: 0, hist: [], agResult: null, agTimer: 0, hot: 0 }; // hot: seconds the enzyme spent above 65 °C
+    const dead = () => st.hot >= 1; // denatured for good; the 1 s margin lets the slider pass through
     return {
-      onParam(k) { if (k === 'sub') { st.bonds = new Array(N - 1).fill(true); st.prog = 0; st.hist = []; st.agResult = null; } },
-      action(key, p) { if (key === 'ag') { st.agResult = st.prog > 0.3 ? 'pos' : 'neg'; st.agTimer = 4; } },
+      onParam(k) { if (k === 'sub' || k === 'cat') st.hot = 0; if (k === 'sub') { st.bonds = new Array(N - 1).fill(true); st.prog = 0; st.hist = []; st.agResult = null; } },
+      action(key, p) { if (key === 'ag') { st.agResult = st.prog > 0 ? 'pos' : 'neg'; st.agTimer = 4; } },
       update(dt, p, t) {
         let k;
         if (p.cat === 'acid') k = 0.02 * Math.exp((p.temp - 20) / 15);
-        else { const T = p.temp; k = T > 65 ? 0 : 0.35 * Math.exp(-Math.pow((T - 37) / 14, 2)); }
+        else { const T = p.temp; if (T > 65) st.hot += dt; k = T > 65 || dead() ? 0 : 0.35 * Math.exp(-Math.pow((T - 37) / 14, 2)); }
         const n = p.sub === 'sac' ? 1 : N - 1;
         for (let i = 0; i < n; i++) if (st.bonds[i] && Math.random() < k * dt) st.bonds[i] = false;
         const broken = st.bonds.slice(0, n).filter((b) => !b).length;
@@ -80,7 +81,7 @@ export default {
         beaker(g, bx, by, bw, bh, 0.7, mixColor('#e2e8f0', '#fef3c7', st.prog), { title: (isSac ? 'Saccharose' : 'Hồ tinh bột') + (p.cat === 'acid' ? ' + H2SO4' : ' + enzyme') });
         if (p.temp > 40) flame(g, bx + bw / 2, by + bh + 56, 0.5 + (p.temp - 40) / 100, '#fbbf24', t);
         label(g, `${p.temp} °C`, bx + bw / 2, by + bh + 72, { size: 11 });
-        if (p.cat === 'enz' && p.temp > 65) label(g, 'enzyme bị biến tính!', bx + bw / 2, by - 14, { size: 11, color: COLORS.danger });
+        if (p.cat === 'enz' && (p.temp > 65 || dead())) label(g, p.temp > 65 ? 'enzyme bị biến tính!' : 'enzyme đã biến tính: bấm "Làm lại"', bx + bw / 2, by - 14, { size: 11, color: COLORS.danger });
 
         // Đồ thị
         const px = 300, py = 180, pw = w - px - 30, ph = h - py - 60;
@@ -92,11 +93,11 @@ export default {
           g.globalAlpha = Math.min(1, st.agTimer);
           g.fillStyle = st.agResult === 'pos' ? 'rgba(226,232,240,0.95)' : 'rgba(30,41,59,0.95)';
           roundRect(g, px + pw / 2 - 150, py + ph / 2 - 36, 300, 72, 12); g.fill();
-          text(g, st.agResult === 'pos' ? '✔ Có gương bạc – đã tạo glucose' : '✘ Không có gương bạc – chưa thủy phân', px + pw / 2, py + ph / 2 + 5, { size: 14, align: 'center', color: st.agResult === 'pos' ? '#0b1020' : COLORS.text, weight: '700' });
+          text(g, st.agResult === 'pos' ? '✔ Có gương bạc – đã thủy phân' : '✘ Không có gương bạc – chưa thủy phân', px + pw / 2, py + ph / 2 + 5, { size: 14, align: 'center', color: st.agResult === 'pos' ? '#0b1020' : COLORS.text, weight: '700' });
           g.globalAlpha = 1;
         }
       },
-      metrics(p) { return [['Đã thủy phân', `${Math.round(st.prog * 100)} %`], ['Xúc tác', p.cat === 'acid' ? 'H+ , t°' : 'enzyme'], ['Enzyme hoạt động', p.cat === 'enz' ? (p.temp > 65 ? 'biến tính' : p.temp < 30 ? 'chậm' : 'tốt') : '—']]; }
+      metrics(p) { return [['Đã thủy phân', `${Math.round(st.prog * 100)} %`], ['Xúc tác', p.cat === 'acid' ? 'H+ , t°' : 'enzyme'], ['Enzyme hoạt động', p.cat === 'enz' ? (p.temp > 65 || dead() ? 'biến tính' : p.temp < 30 ? 'chậm' : 'tốt') : '—']]; }
     };
   }
 };

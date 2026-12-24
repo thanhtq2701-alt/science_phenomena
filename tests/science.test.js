@@ -550,3 +550,179 @@ test('Sinh: phiêu bạt di truyền – các đường không chạy ra ngoài 
     assert.ok(left >= 59.99, `lần chạy ${k + 1}: đường vẽ tới x = ${left}, đồ thị bắt đầu ở 60`);
   }
 });
+
+/** Like drawCalls, at time t, and keeps the fill colour in use for each call: { k: method, a: arguments, fill } */
+function styledCalls(inst, p, t = 0) {
+  const calls = [];
+  const g = new Proxy(Object.create(null), { get: (o, k) => (k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : (...a) => { calls.push({ k, a, fill: o.fillStyle }); return { addColorStop() {} }; }), set: (o, k, v) => { o[k] = v; return true; } });
+  inst.draw(g, 900, 520, p, t);
+  return calls;
+}
+const arcs = (inst, p, r, t) => styledCalls(inst, p, t).filter((c) => c.k === 'arc' && Math.abs(c.a[2] - r) < 1e-9);
+const says = (inst, p, re) => texts(inst, p).some((c) => re.test(c.s));
+const change = (inst, p, key, value) => { p[key] = value; inst.onParam?.(key, p); };
+
+test('Hóa: điện phân – electron rời anode, tới cathode; không có dòng điện thì ion không trôi', () => {
+  const { inst, p } = run('chem-electrolysis', { I: 1 });
+  const [a1, , c1] = arcs(inst, p, 3.5, 0.2), [a2, , c2] = arcs(inst, p, 3.5, 0.6);
+  assert.ok(a2.a[1] < a1.a[1], 'trên dây anode electron đi lên, về phía nguồn');
+  assert.ok(c2.a[1] > c1.a[1], 'trên dây cathode electron đi xuống điện cực');
+  const ionX = (I, t) => { p.I = I; return styledCalls(inst, p, t).filter((c) => c.k === 'fillText' && /^Cu/.test(c.a[0]) && c.a[2] > 170 && c.a[2] < 360 && c.a[0].length < 6).map((c) => c.a[1]); };
+  assert.equal(ionX(0, 1).length, 6);
+  assert.deepEqual(ionX(0, 0), ionX(0, 2), 'I = 0 thì ion Cu²⁺ đứng yên');
+  assert.ok(ionX(2, 0.2)[3] < ionX(2, 0)[3], 'có dòng điện thì Cu²⁺ đi về cathode');
+});
+
+test('Hóa: lên men – enzyme đã biến tính thì để nguội cũng không hoạt động lại', () => {
+  const { inst, p } = run('chem-fermentation', { temp: 70 }, { seconds: 10 });
+  const ethanol = () => num(metric(inst, p, 'Ethanol'));
+  change(inst, p, 'temp', 32); advance(inst, p, 20);
+  assert.equal(ethanol(), 0);
+  assert.ok(says(inst, p, /biến tính/));
+  change(inst, p, 'glucose', 200); advance(inst, p, 20);
+  assert.ok(ethanol() > 10, 'mẻ mới có nấm men mới');
+});
+
+test('Hóa: thủy phân tinh bột – enzyme đã biến tính không hoạt động lại; tráng bạc được ngay khi đã thủy phân', () => {
+  const { inst, p } = run('chem-carb-hydrolysis', { cat: 'enz', temp: 90 }, { seconds: 10 });
+  const done = () => num(metric(inst, p, 'Đã thủy phân'));
+  inst.action('ag', p);
+  assert.ok(says(inst, p, /Không có gương bạc/));
+  change(inst, p, 'temp', 37); advance(inst, p, 20);
+  assert.equal(done(), 0);
+  assert.equal(metric(inst, p, 'Enzyme hoạt động'), 'biến tính');
+  change(inst, p, 'cat', 'acid'); change(inst, p, 'cat', 'enz');
+  for (let i = 0; i < 6000 && done() === 0; i++) inst.update(1 / 60, p, i / 60);
+  assert.ok(done() > 0 && done() < 30, `mới thủy phân ${done()} %`);
+  inst.action('ag', p);
+  assert.ok(says(inst, p, /Có gương bạc/));
+  assert.doesNotMatch(sims['chem-carb-hydrolysis'].theory.join(' '), /fructose với saccharose\) có nhóm –CHO/);
+});
+
+test('Hóa: vật liệu polymer – nhựa nhiệt rắn không giãn, cao su lưu hóa không nóng chảy', () => {
+  const at = (over) => run('chem-polymer-materials', over, { seconds: 10 }).m;
+  const bakelite = at({ mat: 'bakelite', pull: 100 });
+  assert.ok(num(bakelite['Độ giãn']) <= 2, `nhựa phenol-formaldehyde giãn ${bakelite['Độ giãn']}`);
+  assert.equal(num(bakelite['Biến dạng vĩnh viễn']), 0);
+  assert.ok(num(at({ mat: 'pe', pull: 100 })['Biến dạng vĩnh viễn']) > 20, 'PE vẫn biến dạng vĩnh viễn');
+  assert.equal(at({ mat: 'vulc', temp: 300 })['Trạng thái nhiệt'], 'rắn');
+  assert.equal(at({ mat: 'pe', temp: 300 })['Trạng thái nhiệt'], 'mềm/chảy');
+});
+
+test('Hóa: ăn mòn – Zn tan hết thì không còn bảo vệ Fe', () => {
+  const { inst, p } = run('chem-corrosion', { pair: 'fezn', salt: 5 });
+  assert.ok(says(inst, p, /^Zn$/) && says(inst, p, /được bảo vệ/));
+  for (let i = 0; i < 6000 && metric(inst, p, 'Zn bị tan') !== '100 %'; i++) inst.update(1 / 60, p, 0);
+  advance(inst, p, 1);
+  assert.ok(!says(inst, p, /^Zn$/), 'không còn vẽ thanh Zn');
+  assert.ok(!says(inst, p, /cathode \(được bảo vệ\)/));
+  const before = num(metric(inst, p, 'Fe bị gỉ')); advance(inst, p, 10);
+  assert.ok(num(metric(inst, p, 'Fe bị gỉ')) - before >= 20, 'Fe gỉ nhanh như khi đứng riêng');
+});
+
+test('Hóa: acquy chì – nạp thì PbSO4 giảm, electron về cực Pb; đổi sang pin nhiên liệu thì đếm từ 0', () => {
+  const { inst, p } = run('chem-batteries', {}, { seconds: 10 });
+  const pb = () => num(texts(inst, p).find((c) => /^Pb .*: [\d.,]+ g$/.test(c.s)).s.split(':')[1]);
+  const used = pb();
+  change(inst, p, 'mode', 'charge'); advance(inst, p, 5);
+  assert.ok(pb() < used, `nạp điện mà Pb tiêu thụ đi từ ${used} tới ${pb()} g`);
+  const electron = texts(inst, p).find((c) => c.s === 'e⁻');
+  assert.ok(electron && electron.x < 190, 'electron vẽ ở phía cực Pb');
+  const calls = drawCalls(inst, p), i = calls.findIndex((c) => c[0] === 'moveTo' && c[2] === 38 && c[1] <= 160);
+  assert.ok(i >= 0 && calls[i + 1][1] < calls[i][1], 'mũi tên chỉ về cực Pb');
+  advance(inst, p, 30);
+  assert.ok(Math.abs(texts(inst, p).find((c) => /^đầy/.test(c.s)).y - 50) > 30, 'dòng "đầy" không đè lên bộ sạc');
+  change(inst, p, 'type', 'fuel');
+  assert.equal(num(metric(inst, p, 'H2 tiêu thụ')), 0);
+});
+
+test('Hóa: nước cứng – cột trao đổi ion không tạo kết tủa', () => {
+  const falling = (method) => { const { inst, p } = run('chem-hard-water', { method }, { seconds: 4 }); return styledCalls(inst, p).filter((c) => c.k === 'arc' && c.fill === '#f8fafc').length; };
+  assert.equal(falling('resin'), 0);
+  assert.ok(falling('boil') > 0);
+});
+
+test('Hóa: màu ngọn lửa – khoảng cách hai mức năng lượng vẽ tỉ lệ với ΔE', () => {
+  const gap = (el) => {
+    const { inst, p } = run('chem-flame-test', { el });
+    const calls = drawCalls(inst, p), ys = calls.filter((c, i) => c[0] === 'moveTo' && calls[i + 1][0] === 'lineTo' && calls[i + 1][1] - c[1] === 200 && calls[i + 1][2] === c[2]).map((c) => c[2]);
+    assert.equal(ys.length, 2, 'hai vạch mức năng lượng');
+    return Math.abs(ys[0] - ys[1]);
+  };
+  near(gap('K') / gap('Li'), 671 / 404, 0.01, 'K (404 nm) so với Li (671 nm)');
+});
+
+test('Hóa: liên kết kim loại – nóng lên thì electron trôi chậm lại, theo đúng độ dẫn điện', () => {
+  const drift = (temp) => {
+    const { inst, p } = run('chem-metallic-bond', { temp });
+    const xs = () => arcs(inst, p, 2.6).map((c) => c.a[0]);
+    let sum = 0, n = 0, last = xs();
+    for (let i = 0; i < 600; i++) { inst.update(1 / 20, p, 0); const now = xs(); now.forEach((x, k) => { const d = x - last[k]; if (Math.abs(d) < 100) { sum += d; n++; } }); last = now; }
+    return sum / n;
+  };
+  near(drift(800) / drift(25), 1.1 / 4.2, 0.08, 'tốc độ trôi ở 800 °C so với 25 °C');
+});
+
+test('Hóa: thủy phân ester – đổi sang chất béo thì bắt đầu lại', () => {
+  const { inst, p } = run('chem-ester-hydrolysis', {}, { seconds: 20 });
+  assert.ok(num(metric(inst, p, 'Ester còn lại – ống NaOH')) < 50);
+  change(inst, p, 'sub', 'fat');
+  assert.equal(num(metric(inst, p, 'Ester còn lại – ống acid')), 100);
+  assert.equal(num(metric(inst, p, 'Ester còn lại – ống NaOH')), 100);
+});
+
+test('Hóa: amine – chưa cho thuốc thử thì chưa báo hiện tượng; methylamine đủ 5 nguyên tử H', () => {
+  const at = (test, amine = 'methyl') => run('chem-amine-reactions', { drops: 0, test, amine }, { seconds: 5 });
+  let r = at('litmus');
+  assert.ok(!says(r.inst, r.p, /XANH/));
+  assert.equal(texts(r.inst, r.p).filter((c) => c.s === 'H').length, 5, 'CH3NH2 có 5 H');
+  r = at('hcl'); assert.ok(!says(r.inst, r.p, /KHÓI/));
+  r = at('hcl', 'aniline'); assert.equal(styledCalls(r.inst, r.p).filter((c) => c.k === 'arc' && c.fill === '#f1f5f9' && c.a[0] < 400).length, 0, 'không có HCl thì không có khói');
+  r = at('br2'); assert.ok(!says(r.inst, r.p, /vẫn màu vàng/));
+});
+
+test('Hóa: hồ tinh bột – chưa nhỏ iodine thì không nói I2 nằm trong xoắn', () => {
+  const at = (iodine) => { const { inst, p } = run('chem-starch-iodine', { iodine }, { seconds: 5 }); return says(inst, p, /nằm trong lòng xoắn/); };
+  assert.equal(at(0), false);
+  assert.equal(at(5), true);
+});
+
+test('Hóa: xà phòng – số phân tử vẽ ra theo lượng chất tẩy', () => {
+  const heads = (amount) => { const { inst, p } = run('chem-soap-micelle', { amount }); return arcs(inst, p, 5).filter((c) => c.a[0] === 0 && c.a[1] === 0).length - 1; }; // one more is in the key
+  assert.equal(heads(0), 0);
+  assert.equal(heads(5), 20);
+  assert.equal(heads(10), 40);
+});
+
+test('Hóa: kim loại kiềm với nước – mẩu Na nhỏ không bốc cháy, K luôn cháy', () => {
+  const burns = (metal, size) => {
+    const { inst, p } = run('chem-na-water', { metal, size });
+    for (let i = 0; i < 40; i++) { advance(inst, p, 0.25); if (drawCalls(inst, p).some((c) => c[0] === 'quadraticCurveTo')) return true; }
+    return false;
+  };
+  assert.equal(burns('Na', 1), false);
+  assert.equal(burns('Na', 5), true);
+  assert.equal(burns('K', 1), true);
+  assert.doesNotMatch(sims['chem-na-water'].theory.join(' '), /Vì nhẹ hơn nước/);
+});
+
+test('Hóa: nhận biết glucose – phản ứng xong thì hết kết tủa rơi; gương bạc đã bám thì vẫn còn khi đun mạnh', () => {
+  let r = run('chem-glucose-tests', { temp: 90 }, { seconds: 60 });
+  assert.equal(r.m['Cu2O tạo thành'], '100 %');
+  assert.equal(styledCalls(r.inst, r.p).filter((c) => c.k === 'arc' && c.a[2] < 4 && c.fill === '#b91c1c').length, 0, 'không còn hạt Cu2O rơi');
+  r = run('chem-glucose-tests', { test: 'ag', temp: 70 }, { seconds: 60 });
+  change(r.inst, r.p, 'temp', 95); advance(r.inst, r.p, 2);
+  assert.ok(says(r.inst, r.p, /GƯƠNG BẠC/) && !says(r.inst, r.p, /không bám gương/));
+  assert.ok(!styledCalls(r.inst, r.p).some((c) => c.k === 'fillRect' && c.fill === '#111827'), 'gương đã tạo hết Ag thì không có bột đen');
+  r = run('chem-glucose-tests', { test: 'ag', temp: 95 }, { seconds: 60 });
+  change(r.inst, r.p, 'temp', 65);
+  assert.ok(!says(r.inst, r.p, /GƯƠNG BẠC/), 'Ag đã thành bột đen thì hạ nhiệt không tạo ra gương');
+});
+
+test('Sinh: diễn thế – sinh khối ghi bằng chữ theo giai đoạn, không ghi số không có nguồn', () => {
+  const biomass = (type, year) => { const { inst, p } = run('bio-succession', { type, speed: 1 }, { seconds: year }); const all = texts(inst, p); assert.ok(!all.some((c) => /t\/ha/.test(c.s))); return all.find((c) => /^Sinh khối/.test(c.s)).s; };
+  assert.match(biomass('primary', 9), /rất ít/);
+  assert.match(biomass('primary', 30), /: ít/);
+  assert.match(biomass('secondary', 15), /vừa/);
+  assert.match(biomass('primary', 210), /lớn/);
+});

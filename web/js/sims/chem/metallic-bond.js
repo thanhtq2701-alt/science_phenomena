@@ -38,9 +38,10 @@ export default {
       update(dt, p) {
         const vib = 0.3 + p.temp / 800;
         const scatter = vib * 2 + p.alloy / 10;
+        const drift = p.field ? 0.275 * conductivity(p) : 0; // same voltage: the worse it conducts, the slower the drift
         for (const e of st.e) {
           if (Math.random() < scatter * dt) { e.vx = Math.random() - 0.5; e.vy = Math.random() - 0.5; }
-          e.x += (e.vx * 0.3 + (p.field ? 0.25 : 0)) * dt; e.y += e.vy * 0.3 * dt;
+          e.x += (e.vx * 0.3 + drift) * dt; e.y += e.vy * 0.3 * dt;
           if (e.x > 1) e.x -= 1; if (e.x < 0) e.x += 1; if (e.y < 0 || e.y > 1) { e.vy *= -1; e.y = clamp(e.y, 0, 1); }
         }
         st.hammer = Math.max(0, st.hammer - dt * 2);
@@ -63,7 +64,7 @@ export default {
         if (st.hammer > 0) text(g, '🔨', bx + bw / 2, by - 4 - st.hammer * 30, { size: 30, align: 'center' });
         if (st.flatten > 0) label(g, `bị dát mỏng ${Math.round(st.flatten * 100)}% – các lớp ion trượt nhưng không vỡ`, bx + bw / 2, by + 245, { size: 10.5 });
         // chỉ số
-        const cond = clamp(1 / (1 + p.temp / 250 + p.alloy / 8), 0, 1);
+        const cond = conductivity(p);
         const hardness = clamp(0.25 + p.alloy / 25, 0, 1);
         const rx = Math.min(bx + bw * 1.36 + 24, w - 230), rw = w - rx - 20;
         if (rw > 160) {
@@ -76,7 +77,8 @@ export default {
           ['+ : ion dương ở nút mạng', '• : electron tự do', 'X : nguyên tử lạ (hợp kim) – làm lệch mạng'].forEach((s, i) => text(g, s, rx, 250 + i * 20, { size: 11, color: COLORS.muted }));
         }
       },
-      metrics(p) { return [['Độ dẫn điện tương đối', `${Math.round(100 / (1 + p.temp / 250 + p.alloy / 8))} %`], ['Nguyên tố hợp kim', `${p.alloy} %`], ['Biến dạng', `${Math.round(st.flatten * 100)} %`]]; }
+      metrics(p) { return [['Độ dẫn điện tương đối', `${Math.round(100 * conductivity(p))} %`], ['Nguyên tố hợp kim', `${p.alloy} %`], ['Biến dạng', `${Math.round(st.flatten * 100)} %`]]; }
     };
   }
 };
+function conductivity(p) { return 1 / (1 + p.temp / 250 + p.alloy / 8); } // relative to the pure metal at 0 °C

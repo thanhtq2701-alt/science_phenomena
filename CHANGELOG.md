@@ -30,6 +30,19 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 - Đo nhiệt nóng chảy riêng: tên đồ thị ghi đúng đã trừ đối chứng hay chưa.
 - Áp suất chất khí: áp kế có thang tới 1000 kPa, đủ cho áp suất lớn nhất của bài.
 - Phiêu bạt di truyền: các đường không còn chạy ra ngoài đồ thị sau 300 thế hệ.
+- Điện phân: electron đi từ anode về nguồn rồi tới cathode; không có dòng điện thì ion Cu2+ không trôi.
+- Lên men, thủy phân tinh bột: enzyme đã biến tính thì để nguội cũng không hoạt động lại. Thử tráng bạc cho kết quả dương tính ngay khi đã thủy phân.
+- Vật liệu polymer: nhựa phenol-formaldehyde hầu như không giãn, cao su lưu hóa không nóng chảy.
+- Ăn mòn điện hóa: Zn tan hết thì Fe bắt đầu gỉ.
+- Acquy chì: khi nạp, lượng PbSO4 giảm và electron đi về cực Pb.
+- Nước cứng: cột trao đổi ion không còn tạo kết tủa trắng.
+- Màu ngọn lửa: khoảng cách hai mức năng lượng thay đổi theo từng nguyên tố.
+- Liên kết kim loại: nóng lên hoặc pha thêm nguyên tố thì electron trôi chậm lại.
+- Thủy phân ester: đổi sang chất béo thì bắt đầu lại từ đầu.
+- Amine, hồ tinh bột với iodine, xà phòng: kéo lượng chất về 0 thì không còn báo hiện tượng hay vẽ phân tử. Methylamine vẽ đủ 5 nguyên tử H.
+- Kim loại kiềm với nước: chỉ mẩu Na to mới bốc cháy; sửa lí do bảo quản Na, K trong dầu hỏa.
+- Nhận biết glucose: phản ứng xong thì hết kết tủa rơi, lớp gương bạc đã bám không biến mất khi đun mạnh.
+- Diễn thế: sinh khối ghi bằng chữ, từ "rất ít" tới "lớn", thay cho con số chưa có nguồn.
 
 ## 21/12/2026
 

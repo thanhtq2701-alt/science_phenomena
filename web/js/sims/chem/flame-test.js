@@ -67,7 +67,7 @@ export default {
         // Sơ đồ mức năng lượng
         const ex = Math.max(fx + 200, w * 0.45), ey = 70, ew = 200;
         text(g, 'Mức năng lượng electron', ex, ey - 14, { size: 13, weight: '700' });
-        const lowY = ey + 170, highY = ey + 40;
+        const lowY = ey + 170, highY = lowY - 42 * 1240 / el.wl; // 42 px per eV, so a larger ΔE is a wider gap
         line(g, ex, lowY, ex + ew, lowY, '#94a3b8', 2); text(g, 'E₁ (cơ bản)', ex + ew + 6, lowY + 4, { size: 10.5, color: COLORS.muted });
         line(g, ex, highY, ex + ew, highY, '#94a3b8', 2); text(g, 'E₂ (kích thích)', ex + ew + 6, highY + 4, { size: 10.5, color: COLORS.muted });
         // electron: nửa chu kì đi lên (hấp thụ nhiệt), nửa chu kì rơi xuống (phát photon)
@@ -78,7 +78,7 @@ export default {
         const exx = up ? ex + 50 : ex + 150;
         circle(g, exx, eyy, 7, '#fbbf24'); text(g, 'e⁻', exx, eyy - 12, { size: 9, align: 'center', color: '#fde68a' });
         if (up) { arrow(g, ex + 50, lowY - 8, ex + 50, highY + 10, 'rgba(251,191,36,0.4)', 1.5); text(g, 'hấp thụ nhiệt', ex + 50, lowY + 18, { size: 10, align: 'center', color: COLORS.warn }); }
-        else { arrow(g, ex + 150, highY + 8, ex + 150, lowY - 10, withAlpha(el.color, 0.6), 1.5); if (u > 0.7) { arrow(g, ex + 160, (highY + lowY) / 2, ex + 200, (highY + lowY) / 2 - 20, el.color, 2); text(g, 'photon λ = ' + el.wl + ' nm', ex + 180, (highY + lowY) / 2 - 28, { size: 10, align: 'center', color: el.color }); } }
+        else { arrow(g, ex + 150, highY + 8, ex + 150, lowY - 10, withAlpha(el.color, 0.6), 1.5); if (u > 0.7) { arrow(g, ex + 160, (highY + lowY) / 2, ex + 200, (highY + lowY) / 2 - 20, el.color, 2); text(g, 'photon λ = ' + el.wl + ' nm', ex + 206, (highY + lowY) / 2 - 16, { size: 10, color: el.color }); } }
         text(g, `ΔE = hc/λ = ${(1240 / el.wl).toFixed(2)} eV`, ex, lowY + 40, { size: 11.5, color: COLORS.muted });
         // Dải quang phổ
         const sx = ex, sy = lowY + 80, sw = Math.min(w - sx - 30, 360);

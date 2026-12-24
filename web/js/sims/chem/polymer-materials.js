@@ -42,11 +42,12 @@ export default {
       onParam(k) { if (k === 'mat') { st.stretch = 0; st.perm = 0; st.melt = 0; } },
       update(dt, p) {
         const m = MATS[p.mat];
-        const target = p.pull / 100 * (0.3 + m.elastic * 0.9 + m.soft * 0.3);
+        const rigid = p.mat === 'bakelite'; // cross-linked in three dimensions: chains cannot uncoil or slide
+        const target = p.pull / 100 * (rigid ? 0.01 : 0.3 + m.elastic * 0.9 + m.soft * 0.3);
         st.stretch += (target - st.stretch) * (1 - Math.exp(-dt * 4));
         // biến dạng vĩnh viễn với vật liệu dẻo (không đàn hồi)
-        if (p.pull > 20 && m.elastic < 0.3) st.perm = clamp(st.perm + dt * 0.1 * (1 - m.elastic) * p.pull / 100, 0, 0.6);
-        const meltT = p.mat === 'bakelite' ? 9999 : p.mat === 'pe' ? 120 : p.mat === 'pvc' ? 160 : p.mat === 'nylon' ? 250 : p.mat === 'rubber' ? 100 : 200;
+        if (p.pull > 20 && m.elastic < 0.3 && !rigid) st.perm = clamp(st.perm + dt * 0.1 * (1 - m.elastic) * p.pull / 100, 0, 0.6);
+        const meltT = rigid || p.mat === 'vulc' ? 9999 : p.mat === 'pe' ? 120 : p.mat === 'pvc' ? 160 : p.mat === 'nylon' ? 250 : 100;
         const tgt = p.temp > meltT ? 1 : 0;
         st.melt += (tgt - st.melt) * (1 - Math.exp(-dt));
       },
@@ -62,7 +63,7 @@ export default {
         if (st.melt > 0.3) { g.fillStyle = m.color; g.globalAlpha = st.melt; g.beginPath(); g.ellipse(cx, cy + 40, L / 2 + 20, 12 * st.melt, 0, 0, TAU); g.fill(); g.globalAlpha = 1; label(g, 'nóng chảy / mềm nhão', cx, cy + 70, { size: 10.5, color: COLORS.warn }); }
         if (p.pull > 0) { text(g, '←', cx - L / 2 - 50, cy + 6, { size: 20, color: '#fbbf24' }); text(g, '→', cx + L / 2 + 36, cy + 6, { size: 20, color: '#fbbf24' }); }
         label(g, `độ giãn ${Math.round((st.stretch + st.perm) * 100)}%${st.perm > 0.05 ? ` (vĩnh viễn ${Math.round(st.perm * 100)}%)` : ''}`, cx, cy - 50, { size: 11 });
-        if (p.mat === 'bakelite' && p.temp > 250) label(g, 'không chảy – cháy/phân hủy khi quá nóng', cx, cy + 70, { size: 10.5, color: COLORS.danger });
+        if ((p.mat === 'bakelite' || p.mat === 'vulc') && p.temp > 250) label(g, 'không chảy – cháy/phân hủy khi quá nóng', cx, cy + 70, { size: 10.5, color: COLORS.danger });
         // mô hình mạch
         const mx = 30, my = 240, mw = Math.min(w * 0.55, 480), mh = 180;
         g.fillStyle = 'rgba(30,41,59,0.5)'; roundRect(g, mx, my, mw, mh, 10); g.fill();
