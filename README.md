@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhtq2701-alt/science_phenomena/actions/workflows/ci.yml)
 ![Mô phỏng](https://img.shields.io/badge/m%C3%B4%20ph%E1%BB%8Fng-81-4ade80)
-![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Canvas-f7df1e?logo=javascript&logoColor=black)
 
 **Bước vào phòng thí nghiệm không giới hạn.** Phản ứng hóa học bùng lên, từ trường hiện hình, DNA tự nhân đôi, ngay trên trình duyệt. Kéo thanh trượt, bấm nút và nhìn khoa học vận hành trước mắt bạn.
@@ -43,20 +43,20 @@ Mỗi bài có: câu hỏi "Dự đoán trước", hình động, bảng điều
 
 ## 🏃 Chạy trên máy
 
-Cần [Node.js](https://nodejs.org/) 18 trở lên.
+Cần [Node.js](https://nodejs.org/) 22 trở lên.
 
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 44 kiểm tra tự động
+npm test           # 48 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
 ## ✅ Kiểm tra chất lượng
 
-`npm test` chạy tự động trên GitHub Actions mỗi lần push:
+`npm test` chạy tự động trên GitHub Actions khi push lên `main` và ở mỗi pull request:
 - chạy mọi bài ở giá trị mặc định, min, max của từng thanh trượt và mọi lựa chọn, bắt lỗi chạy và tọa độ vẽ NaN;
-- đối chiếu 30 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
+- đối chiếu 31 nhóm đáp số với SGK: hiệu suất ester hóa 2/3, E° Zn–Cu 1,10 V, Hardy–Weinberg, thí nghiệm Gause, bán rã, máy biến áp, thấu kính, chuẩn độ…
 
 ## 🧩 Cấu trúc
 
