@@ -3,12 +3,13 @@ import { clamp } from '../../core/engine.js';
 
 const K_EQ = 4; // hằng số cân bằng ester hóa (ethyl acetate) ≈ 4
 
-function xEq(r) {
-  // K = x^2 / ((1-x)(r-x)), giải nhị phân trên (0, min(1,r))
-  let lo = 0, hi = Math.min(1, r) - 1e-6;
+function xEq(r, removed = 0) {
+  // K = x(x+m) / ((1-m-x)(r-m-x)), giải nhị phân trên (0, min(1,r) - m). x: ester in the flask, m: ester already distilled off
+  // (its acid and alcohol are used up, its water stays in the flask)
+  let lo = 0, hi = Math.max(0, Math.min(1, r) - removed - 1e-6);
   for (let i = 0; i < 60; i++) {
     const x = (lo + hi) / 2;
-    const f = x * x - K_EQ * (1 - x) * (r - x);
+    const f = x * (x + removed) - K_EQ * (1 - removed - x) * (r - removed - x);
     if (f > 0) hi = x; else lo = x;
   }
   return (lo + hi) / 2;
@@ -59,11 +60,13 @@ export default {
     for (let i = 0; i < 10; i++) st.mols.push({ kind: i < 5 ? 'acid' : 'alc', x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * 20, vy: (Math.random() - .5) * 20, rot: Math.random() * 6 });
     return {
       action(key) { if (key === 'distill') { st.removed += st.x * 0.6; st.x *= 0.4; } },
+      // A new acid : ethanol ratio is a new mixture, so ester distilled from the old one no longer counts
+      onParam(key) { if (key === 'ratio' && st.removed > 0) { st.x = 0; st.removed = 0; st.hist = []; } },
       update(dt, p, t) {
         st.t = t;
         const T = p.temp;
         const k = (p.catalyst ? 1 : 0.02) * 0.08 * Math.exp((T - 20) / 25);
-        const xe = xEq(p.ratio);
+        const xe = xEq(p.ratio, st.removed);
         // tiến về cân bằng với động học bậc giả (ester lấy ra làm x giảm nên lại tiếp tục tiến)
         st.x += (xe - st.x) * (1 - Math.exp(-k * dt));
         st.x = clamp(st.x, 0, 1);

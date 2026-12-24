@@ -8,6 +8,12 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 
 - Dao động tắt dần: vật rất nhẹ và lực cản lớn không còn làm hình vỡ hay hiện "NaN", kể cả khi chạy nhanh ×4.
 - Hardy – Weinberg: khi cả quần thể là aa và chọn lọc loại hết aa, bài báo không có thế hệ sau thay vì hiện "NaN".
+- Máy phát điện xoay chiều: khung dây vẽ đúng góc, vuông góc với B thì từ thông cực đại và e = 0.
+- Điện di amino acid: cation trôi về cực âm, anion trôi về cực dương. Trước đây hình vẽ trôi ngược chiều.
+- Hardy – Weinberg: khi có chọn lọc, bài không còn báo quần thể cân bằng.
+- Tăng trưởng quần thể: đường cong không giới hạn (chữ J) không còn đi ngang ở 5000 cá thể.
+- Ester hóa: chưng cất ester nhiều lần, độ chuyển hóa tăng dần nhưng không vượt quá 100%.
+- Từ trường của dòng điện: câu "Dự đoán trước" mới, đúng phạm vi lớp 12.
 
 ## 21/12/2026
 

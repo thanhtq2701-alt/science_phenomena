@@ -74,7 +74,7 @@ Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì s
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 36 test. 33 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
+- `tests/science.test.js`: 41 test. 38 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
 ## Triển khai
@@ -101,5 +101,4 @@ Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì s
 
 ## Việc có thể làm tiếp
 
-- Bài Từ trường của dòng điện: câu "Dự đoán trước" hiện cần B ~ 1/r, chương trình lớp 12 không yêu cầu. Có thể thay bằng câu: đổi chiều dòng điện trong dây thẳng thì kim nam châm đặt cạnh dây quay ngược lại 180° (bỏ qua từ trường Trái Đất).
 - Mở rộng sang lớp 10–11: cân bằng hóa học, khúc xạ – giao thoa ánh sáng, quang hợp – hô hấp.

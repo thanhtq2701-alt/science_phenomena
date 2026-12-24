@@ -29,17 +29,20 @@ export default {
     { key: 'N0', label: 'Kích thước ban đầu N0', min: 5, max: 800, step: 5, value: 20 }
   ],
   create(ctx) {
-    const st = { N: ctx.params.N0, t: 0, hist: [[0, ctx.params.N0]] };
+    const st = { N: ctx.params.N0, t: 0, hold: 0, hist: [[0, ctx.params.N0]] };
+    const restart = (p) => { st.N = p.N0; st.t = 0; st.hold = 0; st.hist = [[0, p.N0]]; };
     return {
-      onParam(k, p) { if (k === 'N0' || k === 'mode') { st.N = p.N0; st.t = 0; st.hist = [[0, p.N0]]; } },
+      onParam(k, p) { if (k === 'N0' || k === 'mode') restart(p); },
       update(dt, p) {
+        // Unlimited growth has no plateau: at the top of the graph (N = 5000) hold the picture for 2 s, then start again
+        if (p.mode === 'exp' && st.N >= 5000) { st.hold += dt; if (st.hold >= 2) restart(p); return; }
         const h = dt * 2; // 1 s thực = 2 đơn vị thời gian
         const f = (N) => p.mode === 'exp' ? p.r * N : p.r * N * (1 - N / p.K);
         const k1 = f(st.N), k2 = f(st.N + h / 2 * k1), k3 = f(st.N + h / 2 * k2), k4 = f(st.N + h * k3);
         st.N = clamp(st.N + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), 0, 5000);
         st.t += h;
-        if (st.t - st.hist[st.hist.length - 1][0] > 0.2) st.hist.push([st.t, st.N]);
-        if (st.t > 60) { st.N = p.N0; st.t = 0; st.hist = [[0, p.N0]]; }
+        if (st.t - st.hist[st.hist.length - 1][0] > 0.2 || st.N >= 5000) st.hist.push([st.t, st.N]);
+        if (st.t > 60) restart(p);
       },
       draw(g, w, h, p) {
         // cảnh: cá thể trong ô

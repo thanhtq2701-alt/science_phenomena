@@ -19,10 +19,10 @@ export default {
   observe: ['Đảo chiều dòng điện: kim nam châm quay 180°.', 'Tăng I: đường sức dày hơn (B lớn hơn).', 'Chọn ống dây để thấy từ trường đều bên trong.'],
   exam: ['Xác định chiều đường sức từ của dây thẳng, vòng dây, ống dây bằng quy tắc nắm tay phải.', 'Mô tả hình dạng đường sức từ; so sánh độ lớn B ở gần và ở xa dòng điện.'],
   quiz: {
-    question: 'Dòng điện chạy trong dây thẳng dài. Đi ra xa dây gấp đôi thì cảm ứng từ B thay đổi thế nào?',
-    options: ['Giảm còn một phần tư', 'Không đổi', 'Tăng gấp đôi', 'Giảm còn một nửa'],
-    answer: 3,
-    explanation: 'Với dây thẳng dài, B = 2·10⁻⁷·I/r nên B tỉ lệ nghịch với khoảng cách: r gấp đôi thì B còn một nửa.'
+    question: 'Kim nam châm nhỏ đặt cạnh một dây dẫn thẳng đang có dòng điện. Đổi chiều dòng điện thì kim nam châm thế nào (bỏ qua từ trường Trái Đất)?',
+    options: ['Đứng yên như cũ', 'Quay 90° rồi dừng lại', 'Quay ngược lại 180°', 'Quay tròn liên tục'],
+    answer: 2,
+    explanation: 'Đổi chiều dòng điện thì đường sức từ quanh dây đổi chiều (quy tắc nắm tay phải). Kim nam châm nằm dọc theo từ trường nên quay ngược lại 180°.'
   },
   params: [
     { key: 'src', label: 'Nguồn từ trường', type: 'select', value: 'wire', options: [['wire', 'Dây dẫn thẳng (nhìn dọc trục)'], ['loop', 'Vòng dây tròn (mặt cắt)'], ['solenoid', 'Ống dây (mặt cắt)']] },

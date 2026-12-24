@@ -45,11 +45,12 @@ export default {
         text(g, 'B →', cx, cy - 80, { size: 12, align: 'center', color: '#38bdf8' });
         // khung dây (mặt cắt: đoạn thẳng quay quanh trục giữa)
         const L = 90;
-        const ex = Math.cos(th) * L, ey = Math.sin(th) * L * 0.55;
+        // α is the angle between the normal and B: at α = 0 the coil is perpendicular to B and Φ is at its maximum
+        const ex = Math.cos(th - Math.PI / 2) * L, ey = Math.sin(th - Math.PI / 2) * L * 0.55;
         line(g, cx - ex, cy - ey, cx + ex, cy + ey, '#d97706', 8);
         circle(g, cx - ex, cy - ey, 7, '#fbbf24', '#0b1020'); circle(g, cx + ex, cy + ey, 7, '#fbbf24', '#0b1020');
         // pháp tuyến
-        const nx = Math.cos(th + Math.PI / 2), ny = Math.sin(th + Math.PI / 2) * 0.55;
+        const nx = Math.cos(th), ny = Math.sin(th) * 0.55;
         arrow(g, cx, cy, cx + nx * 50, cy + ny * 50, '#4ade80', 2, 7); text(g, 'n', cx + nx * 60, cy + ny * 60 + 4, { size: 11, align: 'center', color: '#4ade80' });
         circle(g, cx, cy, 5, '#94a3b8');
         // vòng quay chỉ dẫn

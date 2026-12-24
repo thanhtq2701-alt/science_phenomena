@@ -173,3 +173,21 @@ Bài máy phát điện (#42) giữ Φ = NBScos(ωt), chỉ ghi thêm là qua c�
 - `npm test`: 46/46, trong đó có test mới cho Pb trong HCl, vi sóng 2,4 GHz, NST ở kì trung gian, mốc năm 2015 của chu trình carbon, và sai số ±0,01 MeV cho Fe-56, U-238.
 - Chụp lại các bài đã sửa bằng Chrome chạy ẩn: dãy điện hóa (Pb, HCl), sóng điện từ (2,4 GHz), cellulose, chu trình carbon, nguyên phân, năng lượng liên kết.
 - Không đổi id hay tham số nào; các link hẹn trước cho Thanh's City vẫn qua test.
+
+## Soát thêm ngày 24/12/2026
+
+Lượt này do AI thực hiện, tập trung vào hình vẽ, thông số ở mức biên và việc đổi nhiều điều khiển cùng lúc. Tìm thêm bảy lỗi ở sáu bài mà hai lượt trước bỏ sót.
+
+| # | Bài | Lỗi | Căn cứ | Đã sửa thành |
+|---|---|---|---|---|
+| 1 | chem-esterification | Chưng cất nhiều lần thì độ chuyển hóa lên 107%, 147% | Tính lại từ K = 4 có trừ phần đã lấy ra: lấy 0,4 mol thì (T − 0,4)·T = 4(1 − T)², T = 74,6% | Cân bằng tính theo lượng acid, ethanol, nước còn trong bình; tối đa 100% |
+| 10 | chem-amino-acid | Hình glycine trôi ngược chiều với mũi tên và số liệu | F = qE; lí thuyết của chính bài | Cation về cực âm, anion về cực dương |
+| 42 | physics-ac-generator | Khung dây vẽ lệch 90° so với góc α | Φ = NBScosα, α là góc giữa pháp tuyến và B | α = 0 thì khung vuông góc với B, Φ cực đại, e = 0 |
+| 49 | physics-damped-oscillator | Vật rất nhẹ, cản mạnh: li độ tăng vọt rồi hiện NaN | So với nghiệm chính xác của phương trình | Chia nhỏ bước tính, công thức giữ nguyên |
+| 67 | bio-hardy-weinberg | Toàn aa và s = 1: hiện NaN | Không còn cá thể sinh sản | Báo không có thế hệ sau |
+| 67 | bio-hardy-weinberg | Đang chọn lọc vẫn báo cân bằng | Điều kiện của định luật: không có chọn lọc | Báo chọn lọc đang làm p và q thay đổi |
+| 74 | bio-population-growth | Chữ J đi ngang ở N = 5000 | N = N0·e^(rt) không có mức trần | Tới 5000 thì dừng hình 2 giây rồi chạy lại |
+
+Câu "Dự đoán trước" của #38 (physics-magnetic-field) không còn cần B ~ 1/r, mà hỏi chiều kim nam châm khi đổi chiều dòng điện.
+
+Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.
