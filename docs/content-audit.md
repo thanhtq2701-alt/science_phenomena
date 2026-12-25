@@ -267,11 +267,14 @@ Lượt này do AI thực hiện, đọc lại cả trang như một người ch
 |---|---|---|---|---|
 | 4 | chem-glucose-tests | Đun fructose với Cu(OH)2, hình ghi "có nhóm –CHO" | Lí thuyết của chính bài: fructose không có –CHO, chuyển hóa thành glucose trong kiềm | Ghi đúng lí do này cho fructose |
 | 14 | chem-galvanic-cell | Đổi kim loại vẫn giữ điện lượng của pin cũ, nên khối lượng anode tan sai; phương trình luôn là Zn–Cu mà không ghi là ví dụ | Pin khác thì đếm điện lượng riêng | Đổi kim loại thì đếm lại từ 0; ghi "Ví dụ với pin Zn–Cu" |
+| 17 | chem-activity-series | Ni tan ra mà dung dịch thành không màu | Ion Ni2+ trong nước có màu xanh lục, như bài pin Galvani đã vẽ | Dung dịch chuyển sang xanh lục nhạt |
 | 26 | chem-kmno4-titration | Ở nồng độ mặc định không bao giờ hiện "HỒNG NHẠT BỀN"; đúng điểm tương đương vẫn ghi "còn Fe²⁺" | n(Fe2+) = 5·n(MnO4−): 10 mL là vừa hết; lí thuyết của chính bài: ngay sau đó MnO4− dư cho màu hồng nhạt | Vừa hết Fe²⁺ thì báo thêm 1 giọt; dư tới 0,3 mL là hồng nhạt bền; thiếu acid thì không tính nồng độ |
 | 31 | physics-thermal-equilibrium | Nước lỏng lên tới 117,7 °C (0,5 kg nhôm 300 °C, 0,2 kg nước 20 °C); vật lạnh hơn nước thì Q ghi số âm | Nước sôi ở 100 °C ở áp suất thường | Nước tới 100 °C thì dừng và báo sôi; vật lạnh hơn nước thì mũi tên đổi chiều, có ghi chú |
 | 34 | physics-first-law | Đun đẳng áp: pit-tông đứng yên từ 4,2 L trong khi khí nở tới 6 L | Số liệu trên cùng màn hình | Cột khí tỉ lệ với thể tích tới 6 L |
 | 38 | physics-magnetic-field | I = 0 vẫn vẽ đường sức và chiều dòng điện | B tỉ lệ với I | Ghi "I = 0: không có từ trường", chỉ vẽ dây dẫn |
+| 49 | physics-damped-oscillator | Đổi lực cản giữa chừng thì đường bao vẽ sai: dao động còn 0,43 m, đường bao 0,004 m | Biên độ A tính từ li độ và vận tốc lúc đổi; sau đó A·e^(−ct/2m) | Đường bao bắt đầu lại từ lúc đổi m, k, c |
 | 53 | bio-translation | Hình ghi 7 amino acid, công thức ghi "số codon − 2" mà không nói tính lúc nào | 8 codon: 7 amino acid khi vừa dịch xong, 6 sau khi cắt Met | Công thức ghi cả hai lúc |
+| 57 | bio-mitosis-meiosis | Từ kì giữa I sang kì sau I, hai nhiễm sắc thể của cặp thứ hai đổi chỗ cho nhau | Mỗi nhiễm sắc thể kép đi về cực ở phía nó đang đứng | Kì giữa I xếp đúng như kì sau I |
 | 67 | bio-hardy-weinberg | Sau thế hệ 60, trục đồ thị vẫn ghi 0 đến 59 | Số thế hệ hiện trên cùng màn hình | Trục chạy theo số thế hệ thật |
 
 Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.

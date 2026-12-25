@@ -55,10 +55,11 @@ export const UI = {
   '{n} chương · {n} mô phỏng': '{n} chapters · {n} simulations',
   'Tìm mô phỏng: ví dụ "tráng bạc", "bán rã", "operon"...': 'Search: for example "galvanic cell", "half-life", "operon"...',
   'Tìm': 'Search',
-  'Phòng thí nghiệm ảo lớp 12 với {n} mô phỏng tương tác: phản ứng Hóa học, thí nghiệm Vật lí và hình động Sinh học theo Chương trình GDPT 2018. Kéo thanh trượt, bấm nút và quan sát hiện tượng diễn ra.': 'A virtual Grade 12 lab with {n} interactive simulations of chemistry reactions, physics experiments and biology processes, following the 2018 Vietnamese national curriculum. Drag the sliders, press the buttons and watch what happens.',
+  'Phòng thí nghiệm ảo lớp 12 với {n} mô phỏng tương tác: phản ứng Hóa học, thí nghiệm Vật lí và hình động Sinh học. {n} bài theo Chương trình GDPT 2018, {n} bài Vật lí mở rộng. Kéo thanh trượt, bấm nút và quan sát hiện tượng diễn ra.': 'A virtual Grade 12 lab with {n} interactive simulations of chemistry reactions, physics experiments and biology processes. {n} follow the 2018 Vietnamese national curriculum and {n} physics simulations are extras. Drag the sliders, press the buttons and watch what happens.',
   'Bài nổi bật': 'Featured simulations',
   'Tất cả': 'All',
   'Chương {n}. {}': 'Chapter {n}. {}',
+  'Tất cả mô phỏng': 'All simulations',
   'Kết quả cho "{}"': 'Results for "{}"',
   '{n} mô phỏng': 'Simulations found: {n}',
 
@@ -105,11 +106,15 @@ export const UI = {
 
   // About page
   'Science Lab là phòng thí nghiệm ảo cho học sinh lớp 12: mô phỏng phản ứng Hóa học, thí nghiệm Vật lí và các quá trình Sinh học bằng hình động dễ hiểu, chạy hoàn toàn trên trình duyệt.': 'Science Lab is a virtual lab for Grade 12 students. It shows chemistry reactions, physics experiments and biology processes as simple animations that run entirely in the browser.',
-  'Nội dung bám theo Chương trình Giáo dục phổ thông 2018. Mỗi bài có phương trình/công thức, lời giải thích, gợi ý quan sát và liên hệ bài thi.': 'The content follows the 2018 Vietnamese national curriculum. Each simulation has equations, an explanation, things to try and exam skills.',
+  'Nội dung bám theo Chương trình Giáo dục phổ thông 2018, trừ chương Mở rộng của môn Vật lí. Mỗi bài có phương trình/công thức, lời giải thích, gợi ý quan sát và liên hệ bài thi.': 'The content follows the 2018 Vietnamese national curriculum, except the chapter of extra physics topics. Each simulation has equations, an explanation, things to try and exam skills.',
   'Cách dùng': 'How to use it',
   'Chọn môn → chương → bài. Dùng thanh trượt bên phải để đổi điều kiện (nhiệt độ, nồng độ, dòng điện...).': 'Choose a subject, a chapter and a simulation. Use the sliders to change the conditions (temperature, concentration, current...).',
   'Nút "Làm lại" đưa thí nghiệm về trạng thái đầu; chọn tốc độ ×0,25 để xem chậm.': '"Restart" takes the experiment back to the start. Choose speed ×0.25 for slow motion.',
   'Mục "Hãy thử & quan sát" gợi ý các thao tác đáng làm.': '"Try and observe" suggests things worth doing.',
+  'Nội dung được làm thế nào': 'How it was made',
+  'AI (Claude) viết phần lớn mã nguồn, tìm lỗi trong nội dung và dịch bản tiếng Anh. Tôi chọn chủ đề, đọc toàn bộ lí thuyết và công thức, lên ý tưởng giao diện và duyệt các cách sửa lỗi.': 'AI (Claude) wrote most of the code, searched the content for errors and wrote the English translation. I chose the topics, read through all the theory and formulas, came up with the interface ideas and approved the fixes.',
+  'Chưa có giáo viên xem lại, nên nội dung vẫn có thể còn sai. Hãy đối chiếu với sách giáo khoa khi ôn thi. ': 'No teacher has reviewed the content, so it may still contain errors. Check it against your textbook before an exam. ',
+  'Danh sách lỗi đã tìm thấy và đã sửa': 'List of errors found and fixed (with an English summary)',
   'Tác giả': 'Author',
   'Mã nguồn: JavaScript thuần + Canvas. Không cần cài đặt gì, chỉ cần trình duyệt.': 'Built with plain JavaScript and Canvas. Nothing to install, only a browser is needed.',
   'Không tải được ứng dụng: {}': 'Could not load the app: {}'

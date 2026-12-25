@@ -41,6 +41,9 @@ export const simText = (str) => (current ? translate(current, String(str)) : str
 /** Vietnamese writes 1,5 and English writes 1.5 */
 export const decimalComma = () => !current;
 
+/** Lower case without accents, so that a search typed without them still finds the text */
+export const plainText = (str) => str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); // đ is a letter of its own, not d with an accent
+
 const mapText = (value, fn) => (Array.isArray(value) ? value.map((v) => mapText(v, fn)) : typeof value === 'string' ? fn(value) : value);
 
 /** Copy of a simulation with English titles, theory, quiz and control labels. Untranslated simulations are returned as they are. */
