@@ -1,5 +1,8 @@
 /** Xây bảng điều khiển (slider / select / toggle / nút) từ spec của sim. */
 import { fmt, formula, typeset } from './draw.js';
+import { simText, tr } from './lang.js';
+
+const TEXT_ATTRS = ['placeholder', 'title', 'aria-label'];
 
 export function el(tag, attrs = {}, ...children) {
   const n = document.createElement(tag);
@@ -7,9 +10,9 @@ export function el(tag, attrs = {}, ...children) {
     if (k === 'class') n.className = v;
     else if (k === 'html') n.innerHTML = v;
     else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-    else if (v !== undefined && v !== null) n.setAttribute(k, v);
+    else if (v !== undefined && v !== null) n.setAttribute(k, TEXT_ATTRS.includes(k) ? tr(v) : v);
   }
-  for (const c of children.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  for (const c of children.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(tr(String(c))));
   return n;
 }
 
@@ -59,11 +62,11 @@ export function fmtVal(v, s) {
 
 export function buildActions(sim, runner, onAny) {
   const box = el('div', { class: 'actions' });
-  const pause = el('button', { class: 'btn', onclick: () => { runner.action('pause'); pause.textContent = runner.running ? '⏸ Tạm dừng' : '▶ Tiếp tục'; } }, '⏸ Tạm dừng');
-  const reset = el('button', { class: 'btn', onclick: () => { runner.action('reset'); pause.textContent = '⏸ Tạm dừng'; onAny && onAny(); } }, '↺ Làm lại');
+  const pause = el('button', { class: 'btn', onclick: () => { runner.action('pause'); pause.textContent = tr(runner.running ? '⏸ Tạm dừng' : '▶ Tiếp tục'); } }, '⏸ Tạm dừng');
+  const reset = el('button', { class: 'btn', onclick: () => { runner.action('reset'); pause.textContent = tr('⏸ Tạm dừng'); onAny && onAny(); } }, '↺ Làm lại');
   box.append(pause, reset);
   for (const a of sim.actions || []) {
-    box.append(el('button', { class: 'btn btn-accent', onclick: () => { runner.action(a.key); if (!runner.running) { runner.running = true; pause.textContent = '⏸ Tạm dừng'; } onAny && onAny(); } }, formula(a.label)));
+    box.append(el('button', { class: 'btn btn-accent', onclick: () => { runner.action(a.key); if (!runner.running) { runner.running = true; pause.textContent = tr('⏸ Tạm dừng'); } onAny && onAny(); } }, formula(a.label)));
   }
   const speed = el('select', { class: 'speed', title: 'Tốc độ mô phỏng' });
   for (const v of [0.25, 0.5, 1, 2, 4]) speed.append(el('option', { value: v, selected: v === 1 ? '' : undefined }, formula(`×${v}`)));
@@ -81,9 +84,9 @@ export function renderMetrics(container, rows) {
   }
   rows.forEach((r, i) => {
     const node = container.children[i];
-    const name = formula(r[0]);
+    const name = formula(simText(r[0]));
     if (node.firstChild.textContent !== name) node.firstChild.textContent = name;
-    const v = formula(typeof r[1] === 'number' ? fmt(r[1], r[2] ?? 2) : r[1]);
+    const v = formula(typeof r[1] === 'number' ? fmt(r[1], r[2] ?? 2) : simText(r[1]));
     if (node.lastChild.textContent !== v) node.lastChild.textContent = v;
     if (r[3]) node.lastChild.style.color = r[3]; else node.lastChild.style.color = '';
   });

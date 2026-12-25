@@ -4,6 +4,11 @@ Những thay đổi người xem thấy được trên https://science-phenomeno
 
 Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duyệt cách sửa. Chưa có giáo viên xem lại.
 
+## 25/12/2026
+
+- Có bản tiếng Anh cho menu, nút bấm và sáu bài nổi bật ở trang chủ: bấm "English" trên menu. Các bài còn lại vẫn là tiếng Việt.
+- Điện thoại: menu trên cùng gọn hơn.
+
 ## 24/12/2026
 
 - Đo nhiệt hóa hơi riêng: đổi công suất giữa chừng vẫn ra đúng giá trị L. Trước đây kết quả có thể lệch tới khoảng 24%.

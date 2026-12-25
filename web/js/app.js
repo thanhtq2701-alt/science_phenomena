@@ -3,6 +3,7 @@ import { loadAllSims } from './core/registry.js';
 import { Runner, defaultParams } from './core/engine.js';
 import { el, buildControls, buildActions, renderMetrics, md, chem } from './core/ui.js';
 import { formula } from './core/draw.js';
+import { ENGLISH, ENGLISH_SIMS, localizeCurriculum, localizeSim, tr, useSim } from './core/lang.js';
 
 const state = { curriculum: null, sims: [], runner: null, ready: false, api: false, view: null, spy: null };
 
@@ -29,19 +30,37 @@ const CITY = {
   logo: '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><defs><linearGradient id="tc-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36CFC0"/><stop offset="1" stop-color="#2A66D9"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#tc-logo)"/><circle cx="31.5" cy="16.5" r="6" fill="#FFC65A"/><path d="M10 36V26h6v10M18 36V19.5h7V36M27 36V24h6v12M35 36v-7h4.5v7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 36h32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
 document.querySelector('.footer').append(buildCitySign());
+if (ENGLISH) translatePage();
 
 async function boot() {
   const [cur, sims] = await Promise.all([
     fetch('data/curriculum.json').then((r) => r.json()),
     loadAllSims() // import() trong registry.js được phân giải tương đối với core/, nên mặc định '../sims/'
   ]);
-  state.curriculum = cur;
-  state.sims = sims;
+  state.curriculum = localizeCurriculum(cur);
+  state.sims = sims.map(localizeSim);
   await apiReady;
   state.ready = true;
   window.addEventListener('hashchange', route);
   route();
 }
+
+/** English version (?lang=en): the parts of index.html that this file does not build */
+function translatePage() {
+  document.documentElement.lang = 'en';
+  document.title = tr(document.title);
+  const description = document.querySelector('meta[name="description"]');
+  description.content = tr(description.content);
+  const nav = document.querySelector('.nav');
+  nav.setAttribute('aria-label', tr(nav.getAttribute('aria-label')));
+  for (const node of document.querySelectorAll('.nav a, .footer > span, .loading')) node.textContent = tr(node.textContent);
+  const other = document.querySelector('.lang');
+  other.textContent = 'Tiếng Việt';
+  other.lang = 'vi';
+}
+
+/** In the English version, marks text that is still Vietnamese so that screen readers and browsers know */
+const langOf = (sim) => (ENGLISH && !sim.english ? 'vi' : undefined);
 
 function subjectOf(id) { return state.curriculum.subjects.find((s) => s.id === id); }
 function chapterOf(sub, id) { return sub.chapters.find((c) => c.id === id); }
@@ -53,6 +72,7 @@ function route() {
   const [path, query = ''] = raw.split('?');
   const [page, a] = path.split('/');
   document.querySelectorAll('.nav a').forEach((n) => n.classList.toggle('active', n.getAttribute('href') === '#/' + (page || '')));
+  document.querySelector('.lang').href = (ENGLISH ? window.location.pathname : '?lang=en') + window.location.hash; // same page, other language
   const sub = subjectOf(page);
   // Cùng một môn: chỉ cuộn tới chương, không vẽ lại trang
   if (sub && state.view === 'subject:' + sub.id) return focusChapter(sub, a || null, true);
@@ -118,6 +138,7 @@ function renderHome() {
     el('section', { class: 'hero' },
       el('h1', {}, el('span', { class: 'grad' }, 'Science Lab')),
       el('p', { class: 'lead' }, `Phòng thí nghiệm ảo lớp 12 với ${total} mô phỏng tương tác: phản ứng Hóa học, thí nghiệm Vật lí và hình động Sinh học theo Chương trình GDPT 2018. Kéo thanh trượt, bấm nút và quan sát hiện tượng diễn ra.`),
+      ENGLISH ? el('p', { class: 'lead' }, `The menus and the ${ENGLISH_SIMS.length} featured simulations are in English. The other ${total - ENGLISH_SIMS.length} are in Vietnamese only.`) : null,
       searchBox
     ),
     el('section', { class: 'subjects' }, cards),
@@ -136,11 +157,12 @@ function pickFeatured() {
 function simCard(sim, heading = 'h3') {
   const sub = subjectOf(sim.subject);
   const ch = chapterOf(sub, sim.chapter);
+  useSim(sim.id);
   return el('a', { class: 'sim-card', href: '#/sim/' + sim.id, style: `--c:${sub.color}` },
-    el('div', { class: 'sim-card-top' }, el('span', { class: 'chip' }, sub.icon + ' ' + sub.short), el('span', { class: 'chip chip-muted' }, ch ? ch.title : sim.chapter)),
-    el(heading, { class: 'sim-card-title', html: md(sim.title) }),
-    el('p', { html: md(sim.summary) }),
-    sim.equation ? el('div', { class: 'eq', html: chem(Array.isArray(sim.equation) ? sim.equation[0] : sim.equation) }) : null
+    el('div', { class: 'sim-card-top' }, el('span', { class: 'chip' }, sub.icon + ' ' + sub.short), el('span', { class: 'chip chip-muted' }, ch ? ch.title : sim.chapter), langOf(sim) ? el('span', { class: 'chip chip-muted' }, 'Vietnamese only') : null),
+    el(heading, { class: 'sim-card-title', lang: langOf(sim), html: md(sim.title) }),
+    el('p', { lang: langOf(sim), html: md(sim.summary) }),
+    sim.equation ? el('div', { class: 'eq', lang: langOf(sim), html: chem(Array.isArray(sim.equation) ? sim.equation[0] : sim.equation) }) : null
   );
 }
 
@@ -203,11 +225,15 @@ function renderSim(id, query = new URLSearchParams()) {
   const idx = list.indexOf(sim);
   const prev = list[idx - 1], next = list[idx + 1];
 
+  useSim(sim.id);
+  const lang = langOf(sim);
+
   const params = applyQuery(sim, defaultParams(sim), query);
   const canvas = el('canvas', { class: 'stage' });
-  const metricsBox = el('div', { class: 'metrics' });
+  const metricsBox = el('div', { class: 'metrics', lang });
   const metricsPanel = el('div', { class: 'panel-group' }, el('h2', { class: 'section-title' }, 'Số liệu'), metricsBox);
   const controls = buildControls(sim, params, (k, v) => state.runner && state.runner.setParam(k, v));
+  if (lang) controls.lang = lang;
   // Quiz: the drawing is covered, controls are locked and the simulation waits until the student answers or skips
   const quizLock = sim.quiz ? el('div', { class: 'quiz-lock' },
     el('button', { class: 'quiz-go', type: 'button', onclick: () => prediction.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
@@ -223,7 +249,7 @@ function renderSim(id, query = new URLSearchParams()) {
     setLocked(false);
     state.runner.reset();
   };
-  const prediction = sim.quiz ? buildQuiz(sim.quiz, unlock) : null;
+  const prediction = sim.quiz ? buildQuiz(sim.quiz, unlock, lang) : null;
   metricsPanel.hidden = !!prediction;
 
   const panel = el('aside', { class: 'panel' },
@@ -236,10 +262,10 @@ function renderSim(id, query = new URLSearchParams()) {
 
   const eqs = sim.equation ? (Array.isArray(sim.equation) ? sim.equation : [sim.equation]) : [];
   const theory = el('section', { class: 'theory' },
-    eqs.length ? el('div', { class: 'eq-block' }, el('h2', { class: 'section-title' }, 'Phương trình / Công thức'), ...eqs.map((e) => el('div', { class: 'eq', html: chem(e) }))) : null,
-    sim.theory ? el('div', {}, el('h2', { class: 'section-title' }, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { html: md(t) }))) : null,
-    sim.observe ? el('div', { class: 'observe' }, el('h2', { class: 'section-title' }, 'Hãy thử & quan sát'), el('ul', {}, ...sim.observe.map((t) => el('li', { html: md(t) })))) : null,
-    sim.exam ? el('div', { class: 'exam' }, el('h2', { class: 'section-title' }, 'Liên hệ bài thi'), el('ul', {}, ...sim.exam.map((t) => el('li', { html: md(t) })))) : null
+    eqs.length ? el('div', { class: 'eq-block' }, el('h2', { class: 'section-title' }, 'Phương trình / Công thức'), ...eqs.map((e) => el('div', { class: 'eq', lang, html: chem(e) }))) : null,
+    sim.theory ? el('div', {}, el('h2', { class: 'section-title' }, 'Giải thích'), ...(Array.isArray(sim.theory) ? sim.theory : [sim.theory]).map((t) => el('p', { lang, html: md(t) }))) : null,
+    sim.observe ? el('div', { class: 'observe' }, el('h2', { class: 'section-title' }, 'Hãy thử & quan sát'), el('ul', { lang }, ...sim.observe.map((t) => el('li', { html: md(t) })))) : null,
+    sim.exam ? el('div', { class: 'exam' }, el('h2', { class: 'section-title' }, 'Liên hệ bài thi'), el('ul', { lang }, ...sim.exam.map((t) => el('li', { html: md(t) })))) : null
   );
 
   const feedback = !state.api ? null : el('details', { class: 'feedback' },
@@ -254,8 +280,9 @@ function renderSim(id, query = new URLSearchParams()) {
 
   app.replaceChildren(
     el('div', { class: 'crumbs' }, el('a', { href: '#/' }, 'Trang chủ'), ' › ', el('a', { href: '#/' + sub.id }, sub.name), ' › ', el('a', { href: `#/${sub.id}/${sim.chapter}` }, ch ? ch.title : sim.chapter)),
-    el('h1', { style: `--c:${sub.color}`, html: md(sim.title) }),
-    el('p', { class: 'lead', html: md(sim.summary) }),
+    el('h1', { style: `--c:${sub.color}`, lang, html: md(sim.title) }),
+    ...(lang ? [el('p', { class: 'muted' }, 'This simulation is in Vietnamese only. ', el('a', { class: 'link', href: '#/' }, 'See the simulations in English'), '.')] : []),
+    el('p', { class: 'lead', lang, html: md(sim.summary) }),
     el('div', { class: 'sim-layout' },
       el('div', { class: 'stage-col' },
         el('div', { class: 'stage-wrap', style: `--c:${sub.color}` }, el('div', { class: 'stage-scroll' }, canvas), quizLock),
@@ -264,8 +291,8 @@ function renderSim(id, query = new URLSearchParams()) {
     theory,
     ...(feedback ? [feedback] : []),
     el('nav', { class: 'pager', 'aria-label': 'Bài trước, bài sau' },
-      prev ? el('a', { href: '#/sim/' + prev.id }, '← ' + formula(prev.title)) : el('span'),
-      next ? el('a', { href: '#/sim/' + next.id }, formula(next.title) + ' →') : el('span'))
+      prev ? el('a', { href: '#/sim/' + prev.id, lang: langOf(prev) }, '← ' + formula(prev.title)) : el('span'),
+      next ? el('a', { href: '#/sim/' + next.id, lang: langOf(next) }, formula(next.title) + ' →') : el('span'))
   );
 
   const runner = new Runner(canvas, sim, params);
@@ -277,12 +304,12 @@ function renderSim(id, query = new URLSearchParams()) {
     if (navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(link);
-        shareButton.textContent = '✓ Đã chép';
-        window.setTimeout(() => { shareButton.textContent = '🔗 Sao chép link'; }, 1500);
+        shareButton.textContent = tr('✓ Đã chép');
+        window.setTimeout(() => { shareButton.textContent = tr('🔗 Sao chép link'); }, 1500);
         return;
       } catch {}
     }
-    window.prompt('Sao chép link mô phỏng:', link);
+    window.prompt(tr('Sao chép link mô phỏng:'), link);
   } }, '🔗 Sao chép link');
   actions.append(shareButton);
   document.getElementById('actions').replaceWith(actions);
@@ -295,9 +322,9 @@ function renderSim(id, query = new URLSearchParams()) {
   });
 }
 
-function buildQuiz(quiz, onAnswer) {
-  const feedback = el('p', { hidden: true });
-  const choices = el('div', { class: 'quiz-options' },
+function buildQuiz(quiz, onAnswer, lang) {
+  const feedback = el('p', { hidden: true, lang });
+  const choices = el('div', { class: 'quiz-options', lang },
     ...quiz.options.map((option, index) => el('button', {
       class: 'btn',
       type: 'button',
@@ -307,8 +334,8 @@ function buildQuiz(quiz, onAnswer) {
         choices.children[quiz.answer].classList.add('quiz-correct');
         if (!correct) choices.children[index].classList.add('quiz-wrong');
         feedback.textContent = formula(correct
-          ? `Chính xác. ${quiz.explanation}`
-          : `Chưa chính xác. Đáp án đúng: ${quiz.options[quiz.answer]}. ${quiz.explanation}`);
+          ? `${tr('Chính xác.')} ${quiz.explanation}`
+          : `${tr('Chưa chính xác. Đáp án đúng:')} ${quiz.options[quiz.answer]}. ${quiz.explanation}`);
         feedback.hidden = false;
         onAnswer();
       }
@@ -316,7 +343,7 @@ function buildQuiz(quiz, onAnswer) {
   );
   return el('section', { class: 'prediction' },
     el('h2', { class: 'section-title' }, 'Dự đoán trước'),
-    el('p', {}, formula(quiz.question)),
+    el('p', { lang }, formula(quiz.question)),
     choices,
     feedback
   );
@@ -354,7 +381,7 @@ function simLink(sim, params) {
     if (value !== serialize(defaults[spec.key])) query.set(spec.key, value);
   }
   const search = query.toString();
-  return `${window.location.origin}${window.location.pathname}#/sim/${sim.id}${search ? `?${search}` : ''}`;
+  return `${window.location.origin}${window.location.pathname}${ENGLISH ? '?lang=en' : ''}#/sim/${sim.id}${search ? `?${search}` : ''}`;
 }
 
 function sendFeedback(simId) {
@@ -362,12 +389,12 @@ function sendFeedback(simId) {
     e.preventDefault();
     const f = e.target;
     const status = f.querySelector('.fb-status');
-    status.textContent = 'Đang gửi...';
+    status.textContent = tr('Đang gửi...');
     try {
       const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sim: simId, rating: Number(f.rating.value), message: f.message.value }) });
-      status.textContent = r.ok ? 'Cảm ơn bạn! Đã ghi nhận.' : 'Không gửi được.';
+      status.textContent = tr(r.ok ? 'Cảm ơn bạn! Đã ghi nhận.' : 'Không gửi được.');
       if (r.ok) f.message.value = '';
-    } catch { status.textContent = 'Không gửi được (chạy offline?).'; }
+    } catch { status.textContent = tr('Không gửi được (chạy offline?).'); }
   };
 }
 
@@ -389,5 +416,5 @@ function renderAbout() {
 
 boot().catch((e) => {
   console.error(e);
-  app.replaceChildren(el('div', { class: 'error' }, 'Không tải được ứng dụng: ' + e.message));
+  app.replaceChildren(el('div', { class: 'error' }, `Không tải được ứng dụng: ${e.message}`));
 });
