@@ -128,7 +128,7 @@ function drawChromosomes(g, x, y, R, name, u, n, colors, mode, ci, cells) {
   }
   // giảm phân
   if (name === 'Kì đầu I') { for (let i = 0; i < n; i++) { const a = i / n * TAU + 0.5; const px = x + Math.cos(a) * R * 0.3, py = y + Math.sin(a) * R * 0.3; chromo(g, px - 8 * (1 - u * 0.5), py, lighten(colors[i]), true, 26); chromo(g, px + 8 * (1 - u * 0.5), py, colors[i], true, 26); if (u > 0.5) circle(g, px, py + 8, 3, '#fbbf24'); } return; }
-  if (name === 'Kì giữa I') { for (let i = 0; i < n; i++) { const yy = y + (i - (n - 1) / 2) * 44; chromo(g, x - 12, yy, lighten(colors[i]), true); chromo(g, x + 12, yy, colors[i], true); } return; }
+  if (name === 'Kì giữa I') { for (let i = 0; i < n; i++) { const yy = y + (i - (n - 1) / 2) * 44; const swap = i % 2 === 1; chromo(g, x - 12, yy, swap ? colors[i] : lighten(colors[i]), true); chromo(g, x + 12, yy, swap ? lighten(colors[i]) : colors[i], true); } return; }
   if (name === 'Kì sau I') { for (let i = 0; i < n; i++) { const yy = y + (i - (n - 1) / 2) * 44; const d = 12 + u * R * 0.55; const swap = i % 2 === 1; chromo(g, x - d, yy, swap ? colors[i] : lighten(colors[i]), true); chromo(g, x + d, yy, swap ? lighten(colors[i]) : colors[i], true); } return; }
   if (name === 'Kì cuối I') { for (let i = 0; i < n; i++) { const a = i / n * TAU; const swap = i % 2 === 1; const c = (ci === 0) !== swap ? lighten(colors[i]) : colors[i]; chromo(g, x + Math.cos(a) * R * 0.3, y + Math.sin(a) * R * 0.3, c, true, 22, a); } return; }
   if (name === 'Kì giữa II') { for (let i = 0; i < n; i++) { const swap = i % 2 === 1; const c = (ci === 0) !== swap ? lighten(colors[i]) : colors[i]; chromo(g, x, y + (i - (n - 1) / 2) * 30, c, true); } return; }

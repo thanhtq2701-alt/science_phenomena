@@ -9,10 +9,11 @@ trình duyệt ── web/index.html ── js/app.js (hash router)
                                   ├─ core/engine.js   vòng lặp rAF, Runner, tham số
                                   ├─ core/draw.js     thư viện vẽ (cốc, ống nghiệm, đồ thị, phân tử…)
                                   ├─ core/ui.js       dựng panel điều khiển từ spec params
+                                  ├─ core/links.js    đọc và tạo địa chỉ sau dấu # (link đặt sẵn tham số)
                                   ├─ core/lang.js     bản tiếng Anh (?lang=en), tra từ điển core/en.js
                                   ├─ core/registry.js danh sách SIM_PATHS
                                   └─ sims/<môn>/*.js  81 module mô phỏng
-server/index.js (Express) ── static web/, /data, /api/catalog, /api/health, /api/feedback (ghi var/feedback.jsonl)
+server/index.js (Express) ── static web/, /data, /api/catalog, /api/health, /api/feedback (ghi var/feedback.json)
 data/curriculum.json  môn → chương          data/catalog.json  sinh bởi tools/build-catalog.js
 tests/                node --test            render.yaml        deploy Render
 ```
@@ -75,7 +76,8 @@ Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì s
 
 - `tests/sims.test.js`: metadata, chương tồn tại, tham số hợp lệ, chạy create/update/draw/metrics cho mọi lựa chọn.
 - `tests/sims-deep.test.js`: chạy ~20 s mô phỏng ở min/max từng thanh trượt, bắt tọa độ vẽ NaN/Infinity và số liệu "NaN".
-- `tests/science.test.js`: 83 test. 80 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
+- `tests/science.test.js`: 86 test. 83 test đối chiếu với giá trị chuẩn (SGK, tính tay): đáp số, phương trình ion, chiều lực từ và từ trường. 3 test còn lại: cách hiển thị công thức, trộn màu, link đặt sẵn.
+- `tests/links.test.js`: link chia sẻ của cả 81 bài mở lại đúng giá trị ở mọi nấc; link viết sai không làm hỏng trang; tìm kiếm không dấu.
 - `tests/english.test.js`: chạy bản tiếng Anh của sáu bài ở mọi lựa chọn, báo lỗi nếu còn chữ tiếng Việt, còn dấu phẩy thập phân, hay từ điển có câu mà bài không còn dùng. Sửa chữ tiếng Việt trong sáu bài này thì sửa cả từ điển.
 - `tests/server.test.js`, `tests/storage.test.js`: server, API, kho Upstash/file.
 
@@ -83,7 +85,8 @@ Bảng viết tay theo data/catalog.json. Thêm bài hay đổi tên bài thì s
 
 - Đang chạy: **https://science-phenomenons.onrender.com** (Render Static Site, cấu hình trong `render.yaml`, build `npm run build` → `dist/`). Mỗi lần push lên `main`, Render tự build lại.
 - Bản tĩnh không có server nên form góp ý tự ẩn. Muốn có góp ý: chuyển sang Web Service (xem README.vi.md), thêm Upstash nếu cần lưu lâu dài.
-- Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định.
+- Giới hạn đã biết của server (trang đang chạy không dùng, nên chưa sửa): nhiều góp ý gửi cùng lúc thì có góp ý bị mất; đọc thống kê lỗi một lần thì lần ghi sau đè mất số cũ; kho dữ liệu lỗi lúc xem góp ý (`GET /api/feedback`) thì tiến trình có thể dừng. Sửa cả ba trước khi chuyển sang Web Service.
+- Link có thể đặt sẵn tham số: `#/sim/<id>?<key>=<giá trị>`, ví dụ `#/sim/physics-kinetic-model?temp=610`. Nút "🔗 Sao chép link" trên trang mô phỏng tạo link chứa các tham số đang khác mặc định. Giá trị lệch nấc thanh trượt được làm tròn về nấc gần nhất; giá trị rỗng hoặc sai thì bỏ qua.
 - Chế độ "Dự đoán trước": khai báo `quiz: { question, options, answer, explanation }` trong file sim. Canvas bị che, điều khiển bị khóa, số liệu bị ẩn và mô phỏng đứng chờ cho tới khi học sinh trả lời hoặc bấm "Bỏ qua, xem luôn", rồi chạy từ đầu. Cả 81 bài đều có, test báo lỗi nếu bài mới thiếu.
 - Đã kiểm tra trên máy tính (Chrome). Thanh đã mở trang trên điện thoại iPhone, Samsung, Oppo và Bphone.
 

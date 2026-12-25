@@ -35,7 +35,7 @@ The other five in English are [glucose tests](https://science-phenomenons.onrend
 | Molecules in a gas | Glucose fermentation |
 |---|---|
 | ![Gas molecules spread out in a box at 610 K](docs/images/physics-kinetic-model.png) | ![Flask of glucose and yeast at 70 °C with an empty product graph](docs/images/chem-fermentation.png) |
-| *Raising the temperature turns the solid into a liquid, then a gas.* | *At 70 °C the yeast enzymes are destroyed, so fermentation stops.* |
+| *Raising the temperature turns the solid into a liquid, then a gas (Vietnamese interface).* | *At 70 °C the yeast enzymes are destroyed, so fermentation stops (Vietnamese interface).* |
 
 ## Worth a look
 
@@ -70,9 +70,9 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Checks
 
-`npm test` runs 121 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 128 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
-- 80 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
+- 83 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
 - 22 tests check the English version: no Vietnamese text left in the six simulations and the menus.
 - The rest check the simulation files, formula display, share links and the optional server.

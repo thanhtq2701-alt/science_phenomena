@@ -16,6 +16,13 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 - Định luật I: pit-tông đi lên đúng theo thể tích khi đun đẳng áp.
 - Dịch mã: công thức ghi rõ số amino acid lúc vừa dịch xong và sau khi cắt Met mở đầu.
 - Hardy – Weinberg: sau thế hệ 60, trục đồ thị ghi đúng số thế hệ.
+- Tìm kiếm không dấu ra cả từ có chữ "đ": gõ "dien phan" sẽ thấy bài điện phân.
+- Link có giá trị sai hoặc viết hỏng không còn làm hỏng trang.
+- Bản tiếng Anh: tìm không thấy thì báo chỉ sáu bài có tiếng Anh.
+- Trang Giới thiệu ghi rõ phần AI làm, phần Thanh làm và việc chưa có giáo viên xem lại nội dung.
+- Dao động tắt dần: đổi m, k, c giữa chừng thì đường bao vẫn ôm sát dao động.
+- Dãy điện hóa: Ni tan ra thì dung dịch có màu xanh lục.
+- Giảm phân: các nhiễm sắc thể không còn đổi chỗ khi sang kì sau I.
 
 ## 24/12/2026
 

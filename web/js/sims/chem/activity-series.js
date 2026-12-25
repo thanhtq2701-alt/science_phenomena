@@ -62,7 +62,7 @@ export default {
         const reacts = dE > 0 && !blocked(p.metal, ion);
         // cốc
         const bx = 60, by = 100, bw = 240, bh = 230;
-        const newIonColor = p.metal === 'Cu' ? '#60a5fa' : p.metal === 'Fe' ? '#bbf7d0' : '#e2e8f0';
+        const newIonColor = p.metal === 'Cu' ? '#60a5fa' : p.metal === 'Fe' || p.metal === 'Ni' ? '#bbf7d0' : '#e2e8f0';
         const liquid = reacts ? mixColor(solColor, newIonColor, st.prog) : solColor;
         beaker(g, bx, by, bw, bh, 0.75, withAlpha(toHex(liquid), 0.5), { title: `dung dịch ${p.sol}` });
         // thanh kim loại

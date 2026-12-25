@@ -3,7 +3,8 @@ import { loadAllSims } from './core/registry.js';
 import { Runner, defaultParams } from './core/engine.js';
 import { el, buildControls, buildActions, renderMetrics, md, chem } from './core/ui.js';
 import { formula } from './core/draw.js';
-import { ENGLISH, ENGLISH_SIMS, localizeCurriculum, localizeSim, tr, useSim } from './core/lang.js';
+import { ENGLISH, ENGLISH_SIMS, localizeCurriculum, localizeSim, plainText, tr, useSim } from './core/lang.js';
+import { applyQuery, parseHash, simQuery } from './core/links.js';
 
 const state = { curriculum: null, sims: [], runner: null, ready: false, api: false, view: null, spy: null };
 
@@ -67,10 +68,7 @@ function chapterOf(sub, id) { return sub.chapters.find((c) => c.id === id); }
 function simsOf(subId, chapId) { return state.sims.filter((s) => s.subject === subId && (!chapId || s.chapter === chapId)); }
 
 function route() {
-  // Hash dạng #/<trang>/<id>?<tham số>, ví dụ #/physics/ideal-gas hoặc #/sim/physics-boyle?V=1.5
-  const raw = location.hash.replace(/^#\/?/, '');
-  const [path, query = ''] = raw.split('?');
-  const [page, a] = path.split('/');
+  const { page, arg: a, query } = parseHash(location.hash);
   document.querySelectorAll('.nav a').forEach((n) => n.classList.toggle('active', n.getAttribute('href') === '#/' + (page || '')));
   document.querySelector('.lang').href = (ENGLISH ? window.location.pathname : '?lang=en') + window.location.hash; // same page, other language
   const sub = subjectOf(page);
@@ -82,8 +80,8 @@ function route() {
   window.scrollTo(0, 0);
   if (!page) return renderHome();
   if (page === 'about') return renderAbout();
-  if (page === 'sim' && a) return renderSim(a, new URLSearchParams(query));
-  if (page === 'search') return renderSearch(decodeURIComponent(a || ''));
+  if (page === 'sim' && a) return renderSim(a, query);
+  if (page === 'search') return renderSearch(a);
   if (sub) { renderSubject(sub); return focusChapter(sub, a || null, false); }
   renderHome();
 }
@@ -121,6 +119,7 @@ function buildCitySign() {
 // ---------- Trang chủ ----------
 function renderHome() {
   const total = state.sims.length;
+  const extra = simsOf('physics', 'legacy').length; // outside the Grade 12 curriculum
   const cards = state.curriculum.subjects.map((s) => {
     const n = simsOf(s.id).length;
     return el('a', { class: 'subject-card', href: '#/' + s.id, style: `--c:${s.color}` },
@@ -137,7 +136,7 @@ function renderHome() {
   app.replaceChildren(
     el('section', { class: 'hero' },
       el('h1', {}, el('span', { class: 'grad' }, 'Science Lab')),
-      el('p', { class: 'lead' }, `Phòng thí nghiệm ảo lớp 12 với ${total} mô phỏng tương tác: phản ứng Hóa học, thí nghiệm Vật lí và hình động Sinh học theo Chương trình GDPT 2018. Kéo thanh trượt, bấm nút và quan sát hiện tượng diễn ra.`),
+      el('p', { class: 'lead' }, `Phòng thí nghiệm ảo lớp 12 với ${total} mô phỏng tương tác: phản ứng Hóa học, thí nghiệm Vật lí và hình động Sinh học. ${total - extra} bài theo Chương trình GDPT 2018, ${extra} bài Vật lí mở rộng. Kéo thanh trượt, bấm nút và quan sát hiện tượng diễn ra.`),
       ENGLISH ? el('p', { class: 'lead' }, `The menus and the ${ENGLISH_SIMS.length} featured simulations are in English. The other ${total - ENGLISH_SIMS.length} are in Vietnamese only.`) : null,
       searchBox
     ),
@@ -205,12 +204,13 @@ function renderSubject(sub) {
 
 // ---------- Tìm kiếm ----------
 function renderSearch(q) {
-  const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const nq = norm(q);
-  const hits = state.sims.filter((s) => norm(s.title + ' ' + s.summary + ' ' + (s.keywords || []).join(' ') + ' ' + s.chapter).includes(nq));
+  const nq = plainText(q);
+  const total = state.sims.length;
+  const hits = state.sims.filter((s) => plainText(s.title + ' ' + s.summary + ' ' + (s.keywords || []).join(' ') + ' ' + s.chapter).includes(nq));
   app.replaceChildren(
-    el('h1', {}, `Kết quả cho "${q}"`),
+    el('h1', {}, q ? `Kết quả cho "${q}"` : 'Tất cả mô phỏng'),
     el('p', { class: 'lead' }, `${hits.length} mô phỏng`),
+    ...(ENGLISH && !hits.length ? [el('p', {}, `English words find only the ${ENGLISH_SIMS.length} simulations in English. The other ${total - ENGLISH_SIMS.length} need a Vietnamese word, or choose a subject in the menu. `, el('a', { class: 'link', href: '#/' }, 'See the simulations in English'), '.')] : []),
     el('div', { class: 'grid' }, hits.map((s) => simCard(s, 'h2')))
   );
 }
@@ -349,38 +349,8 @@ function buildQuiz(quiz, onAnswer, lang) {
   );
 }
 
-/** Đặt sẵn tham số từ link, vd #/sim/physics-kinetic-model?temp=610 (bỏ qua giá trị không hợp lệ) */
-function applyQuery(sim, params, query) {
-  for (const spec of sim.params || []) {
-    if (!query.has(spec.key)) continue;
-    const raw = query.get(spec.key);
-    const type = spec.type || 'range';
-    if (type === 'range') { const v = Number(raw); if (Number.isFinite(v)) params[spec.key] = Math.min(spec.max, Math.max(spec.min, v)); }
-    else if (type === 'toggle') params[spec.key] = raw === '1' || raw === 'true';
-    else if (type === 'select') { const opt = spec.options.find((o) => String(o[0]) === raw); if (opt) params[spec.key] = opt[0]; }
-  }
-  return params;
-}
-
 function simLink(sim, params) {
-  const query = new URLSearchParams();
-  const defaults = defaultParams(sim);
-  for (const spec of sim.params || []) {
-    const type = spec.type || 'range';
-    const serialize = (value) => {
-      if (type === 'toggle') return value ? '1' : '0';
-      if (type === 'range') {
-        const step = String(spec.step ?? 1).toLowerCase();
-        const [base, exponent = '0'] = step.split('e');
-        const decimals = spec.decimals ?? Math.max(0, (base.split('.')[1] || '').length - Number(exponent));
-        return String(Number(Number(value).toFixed(decimals)));
-      }
-      return String(value);
-    };
-    const value = serialize(params[spec.key]);
-    if (value !== serialize(defaults[spec.key])) query.set(spec.key, value);
-  }
-  const search = query.toString();
+  const search = simQuery(sim, params);
   return `${window.location.origin}${window.location.pathname}${ENGLISH ? '?lang=en' : ''}#/sim/${sim.id}${search ? `?${search}` : ''}`;
 }
 
@@ -404,9 +374,12 @@ function renderAbout() {
     el('h1', {}, 'Giới thiệu'),
     el('div', { class: 'about' },
       el('p', {}, 'Science Lab là phòng thí nghiệm ảo cho học sinh lớp 12: mô phỏng phản ứng Hóa học, thí nghiệm Vật lí và các quá trình Sinh học bằng hình động dễ hiểu, chạy hoàn toàn trên trình duyệt.'),
-      el('p', {}, 'Nội dung bám theo Chương trình Giáo dục phổ thông 2018. Mỗi bài có phương trình/công thức, lời giải thích, gợi ý quan sát và liên hệ bài thi.'),
+      el('p', {}, 'Nội dung bám theo Chương trình Giáo dục phổ thông 2018, trừ chương Mở rộng của môn Vật lí. Mỗi bài có phương trình/công thức, lời giải thích, gợi ý quan sát và liên hệ bài thi.'),
       el('h2', { class: 'section-title' }, 'Cách dùng'),
       el('ul', {}, el('li', {}, 'Chọn môn → chương → bài. Dùng thanh trượt bên phải để đổi điều kiện (nhiệt độ, nồng độ, dòng điện...).'), el('li', {}, 'Nút "Làm lại" đưa thí nghiệm về trạng thái đầu; chọn tốc độ ×0,25 để xem chậm.'), el('li', {}, 'Mục "Hãy thử & quan sát" gợi ý các thao tác đáng làm.')),
+      el('h2', { class: 'section-title' }, 'Nội dung được làm thế nào'),
+      el('p', {}, 'AI (Claude) viết phần lớn mã nguồn, tìm lỗi trong nội dung và dịch bản tiếng Anh. Tôi chọn chủ đề, đọc toàn bộ lí thuyết và công thức, lên ý tưởng giao diện và duyệt các cách sửa lỗi.'),
+      el('p', {}, 'Chưa có giáo viên xem lại, nên nội dung vẫn có thể còn sai. Hãy đối chiếu với sách giáo khoa khi ôn thi. ', el('a', { class: 'link', href: 'https://github.com/thanhtq2701-alt/science_phenomena/blob/main/docs/content-audit.md', target: '_blank', rel: 'noopener' }, 'Danh sách lỗi đã tìm thấy và đã sửa')),
       el('h2', { class: 'section-title' }, 'Tác giả'),
       el('p', {}, 'Trần Quốc Thành · ', el('a', { href: 'https://github.com/thanhtq2701-alt', target: '_blank', rel: 'noopener' }, 'GitHub')),
       el('p', { class: 'muted' }, 'Mã nguồn: JavaScript thuần + Canvas. Không cần cài đặt gì, chỉ cần trình duyệt.')

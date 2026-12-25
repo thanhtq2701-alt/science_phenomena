@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { loadSims } from '../tools/build-catalog.js';
 import { chem, md } from '../web/js/core/ui.js';
 import { formula, mixColor, withAlpha } from '../web/js/core/draw.js';
+import { defaultParams } from '../web/js/core/engine.js';
+import { applyQuery } from '../web/js/core/links.js';
 
 const sims = Object.fromEntries((await loadSims()).map((s) => [s.id, s]));
 
@@ -361,6 +363,7 @@ test('Link đặt sẵn tham số: bài bắt đầu đúng trạng thái, link 
       preset[key] = spec.type === 'select' ? raw : Number(raw);
       assert.ok(spec.type === 'select' ? spec.options.some((o) => String(o[0]) === raw) : preset[key] >= spec.min && preset[key] <= spec.max, `${link}: giá trị ${raw} không còn hợp lệ`);
     }
+    assert.deepEqual(applyQuery(sims[id], defaultParams(sims[id]), new URLSearchParams(query)), { ...defaultParams(sims[id]), ...preset }, `${link}: trang đặt sai tham số`);
     assert.ok(expected(run(id, preset, { seconds: 3 }).m), `${link}: bài không còn hiện đúng nội dung đã hứa`);
   }
   assert.equal(run('physics-latent-heat-lab', { mode: 'lambda' }).m['Đá đã tan'], '0.0 g');
@@ -831,4 +834,49 @@ test('Sinh: Hardy–Weinberg – sau thế hệ 60, trục đồ thị ghi đún
   const axis = (tens) => { const { inst, p } = run('bio-hardy-weinberg', {}, { actions: Array(tens).fill('reset10') }); return texts(inst, p).map((c) => c.s).filter((s) => /^\d+$/.test(s)); };
   assert.ok(axis(7).includes('70') && axis(7).includes('11'), 'thế hệ 70: trục từ 11 đến 70');
   assert.ok(axis(2).includes('20') && axis(2).includes('0'), 'thế hệ 20: trục từ 0 đến 20');
+});
+
+test('Lí: dao động tắt dần – đường bao ôm sát dao động, kể cả khi đổi m, k, c giữa chừng', () => {
+  // The two envelope curves are drawn with 101 points each, in the same axes as the motion
+  const curves = (inst, p) => { const lines = []; for (const c of drawCalls(inst, p)) { if (c[0] === 'moveTo') lines.push([]); if (c[0] === 'moveTo' || c[0] === 'lineTo') lines.at(-1)?.push([c[1], c[2]]); } return lines; };
+  const check = (changes, start = {}) => {
+    const { inst, p } = run('physics-damped-oscillator', { m: 1, k: 50, c: 0.5, x0: 0.6, ...start }, { seconds: 3 });
+    for (const [key, value] of changes) { change(inst, p, key, value); advance(inst, p, 4); }
+    const lines = curves(inst, p), [upper] = lines.filter((l) => l.length === 101), motion = lines.at(-1);
+    assert.ok(upper, 'phải vẽ đường bao');
+    const at = (x) => { const i = upper.findIndex((q) => q[0] >= x); if (i < 1) return null; const [a, b] = [upper[i - 1], upper[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+    const gaps = motion.map(([x, y]) => [at(x), y]).filter(([e]) => e !== null).map(([e, y]) => y - e); // pixels below the upper curve
+    assert.ok(gaps.length > 150);
+    assert.ok(Math.min(...gaps) > -1.5, `dao động vượt đường bao ${(-Math.min(...gaps)).toFixed(1)} px`);
+    assert.ok(Math.min(...gaps) < 1.5, `đường bao cách đỉnh dao động ${Math.min(...gaps).toFixed(1)} px`);
+  };
+  check([]);
+  check([['c', 1]], { c: 0 });
+  check([['c', 0.2], ['k', 120], ['m', 3]]);
+  check([['x0', -0.8]]);
+});
+
+test('Hóa: dãy điện hóa – Ni tan ra thì dung dịch có màu xanh lục của Ni2+, không phải không màu', () => {
+  const color = (metal) => { const { inst, p } = run('chem-activity-series', { metal, sol: 'Cu2+' }, { seconds: 60 }); return styledCalls(inst, p).find((c) => /^(rgba?|#)/.test(String(c.fill)) && c.k === 'fill' || c.k === 'fillRect').fill; };
+  const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
+  const [r, green, b] = rgb(color('Ni'));
+  assert.ok(green > r + 20 && green > b + 20, `màu dung dịch: ${color('Ni')}`);
+  const zinc = rgb(color('Zn'));
+  assert.ok(Math.max(...zinc) - Math.min(...zinc) < 20, 'Zn2+ không màu');
+});
+
+test('Sinh: giảm phân – từ kì giữa I sang kì sau I, mỗi nhiễm sắc thể đi về đúng phía đang đứng', () => {
+  for (const n of [1, 2, 3]) {
+    const at = (phase) => {
+      const { inst, p } = run('bio-mitosis-meiosis', { mode: 'meiosis', n });
+      for (let i = 0; i < phase; i++) inst.action('next', p);
+      assert.equal(metric(inst, p, 'Kì'), ['', '', 'Kì giữa I', 'Kì sau I'][phase]);
+      const list = []; let where, color; // chromosomes: translate to the place, then stroke with the color
+      const g = new Proxy({}, { get: (_, k) => (k === 'measureText' ? () => ({ width: 10 }) : (...a) => { if (k === 'translate') where = a; if (k === 'rotate') list.push([where, () => color]); return { addColorStop() {} }; }), set: (_, k, v) => { if (k === 'strokeStyle' && list.length && !list.at(-1)[2]) list.at(-1)[2] = v; return true; } });
+      inst.draw(g, 900, 520, p, 0);
+      return list.sort((a, b) => a[0][1] - b[0][1] || a[0][0] - b[0][0]).map((c) => c[2]);
+    };
+    assert.equal(at(2).length, 2 * n);
+    assert.deepEqual(at(3), at(2), `n = ${n}: màu từ trái sang phải phải giữ nguyên`);
+  }
 });

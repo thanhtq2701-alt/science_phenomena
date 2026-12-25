@@ -31,8 +31,14 @@ export default {
   create(ctx) {
     const st = { x: ctx.params.x0, v: 0, t: 0, hist: [] };
     const deriv = (x, v, p) => [v, (-p.c * v - p.k * x) / p.m];
+    // The envelope A·e^(−ct/2m) starts again at each change of m, k or c, with the A of the motion at that moment
+    const startEnvelope = (p) => {
+      const decay = p.c / (2 * p.m), wd2 = p.k / p.m - decay * decay;
+      st.env = wd2 > 0 ? { t: st.t, A: Math.hypot(st.x, (st.v + decay * st.x) / Math.sqrt(wd2)), decay } : null; // no oscillation, no envelope
+    };
+    startEnvelope(ctx.params);
     return {
-      onParam(k, p) { if (k === 'x0') { st.x = p.x0; st.v = 0; st.t = 0; st.hist = []; } },
+      onParam(k, p) { if (k === 'x0') { st.x = p.x0; st.v = 0; st.t = 0; st.hist = []; } startEnvelope(p); },
       action() {},
       update(dt, p) {
         // RK4 với bước con để ổn định. A light mass with strong damping changes very fast (rate c/m), so take more, smaller steps
@@ -83,7 +89,7 @@ export default {
         const t0 = st.hist.length ? st.hist[0][0] : 0, t1 = Math.max(t0 + 10, st.t);
         const P = plot(g, gx, gy, gw, gh, { xmin: t0, xmax: t1, ymin: -1, ymax: 1, xlabel: 'thời gian (s)', ylabel: 'x (m)', title: 'Li độ theo thời gian' });
         polyline(g, [[P.X(t0), P.Y(0)], [P.X(t1), P.Y(0)]], COLORS.grid, 1);
-        if (zeta < 1 && p.c > 0) { const env = [], env2 = []; for (let i = 0; i <= 100; i++) { const tt = t0 + (i / 100) * (t1 - t0); const a = Math.abs(p.x0) * Math.exp(-zeta * wn * tt); env.push([P.X(tt), P.Y(clamp(a, -1, 1))]); env2.push([P.X(tt), P.Y(clamp(-a, -1, 1))]); } polyline(g, env, 'rgba(251,191,36,0.4)', 1); polyline(g, env2, 'rgba(251,191,36,0.4)', 1); }
+        if (st.env && p.c > 0) { const env = [], env2 = [], from = Math.max(t0, st.env.t); for (let i = 0; i <= 100; i++) { const tt = from + (i / 100) * (t1 - from); const a = st.env.A * Math.exp(-st.env.decay * (tt - st.env.t)); env.push([P.X(tt), P.Y(clamp(a, -1, 1))]); env2.push([P.X(tt), P.Y(clamp(-a, -1, 1))]); } polyline(g, env, 'rgba(251,191,36,0.4)', 1); polyline(g, env2, 'rgba(251,191,36,0.4)', 1); }
         polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(clamp(r[1], -1, 1))]), COLORS.physics, 2);
       },
       metrics(p) { const wn = Math.sqrt(p.k / p.m), zeta = p.c / (2 * Math.sqrt(p.k * p.m)); return [['ωn', `${wn.toFixed(2)} rad/s`], ['Chu kì T', `${(2 * Math.PI / wn).toFixed(2)} s`], ['ζ', zeta, 3], ['Trạng thái', zeta < 1 ? 'tắt dần dưới' : zeta > 1.01 ? 'tắt dần trên' : 'tới hạn'], ['x hiện tại', `${st.x.toFixed(3)} m`], ['Cơ năng', `${(0.5 * p.k * st.x * st.x + 0.5 * p.m * st.v * st.v).toFixed(2)} J`]]; }
