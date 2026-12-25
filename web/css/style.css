@@ -29,6 +29,7 @@ h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 h1::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 2px; background: var(--c); margin-top: 8px; }
 .section-title { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
 .muted { color: var(--muted); }
+.link { text-decoration: underline; }
 .lead { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
 code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
 
@@ -47,6 +48,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav a { padding: 7px 12px; border-radius: 10px; font-weight: 600; color: var(--muted); }
 .nav a:hover { background: var(--panel2); color: var(--text); }
+.nav .lang { box-shadow: inset 0 0 0 1px var(--border); }
 .nav a.active { background: var(--panel2); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
 .footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 18px; border-top: 1px solid var(--border); }
 .city { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
@@ -184,4 +186,7 @@ code { background: #1e293b; padding: 1px 6px; border-radius: 5px; font-size: .92
   .stage { height: 414px; }
   .topbar { padding: 8px 12px; }
   .brand span { display: none; }
+  .nav { gap: 0; }
+  .nav a { padding: 7px 6px; font-size: .92rem; }
+  .nav .lang { margin-left: 4px; }
 }

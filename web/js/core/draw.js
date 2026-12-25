@@ -1,5 +1,6 @@
 /** Thư viện vẽ dùng chung: cốc, ống nghiệm, mũi tên, nhãn, phân tử, lưới đồ thị... */
 import { TAU, clamp } from './engine.js';
+import { decimalComma, simText } from './lang.js';
 
 export const COLORS = {
   bg: '#0b1020', panel: '#121a2e', grid: '#1e2a45', text: '#e5e7eb', muted: '#94a3b8',
@@ -10,7 +11,7 @@ export const COLORS = {
 /**
  * Marks subscripts and superscripts in plain formulas: H2SO4, Cu2+, NH4+, SO4 2−, [Cu(NH3)4]2+, (C6H10O5)n, V1.
  * `sub` and `sup` wrap the pieces, so the same rules serve HTML (ui.js) and canvas text (formula below).
- * Numbers get a decimal comma and a real minus sign, as in Vietnamese textbooks.
+ * Numbers get a decimal comma (a point in the English version) and a real minus sign, as in Vietnamese textbooks.
  */
 export function typeset(str, sub, sup) {
   return str
@@ -20,9 +21,9 @@ export function typeset(str, sub, sup) {
     .replace(/([A-Za-zα-ω)\]]+)(\d+)([+−](?=$|[^\dA-Za-z(]|Na|K\+))?/g, (m, word, digits, charge) => (/^(ln|log|sin|cos|tan)$/.test(word) ? m : word + sub(digits) + (charge ? sup(charge) : '')))
     .replace(/([A-Z][a-z]?|\])([+−])(?=$|[^\dA-Za-z(]|Na|K\+)/g, (m, a, charge) => a + sup(charge))
     .replace(/([)\]])n(?![A-Za-zÀ-ỹ0-9])/g, (m, a) => a + sub('n'))
-    .replace(/(\d)\.(?=\d)/g, '$1,')
+    .replace(/(\d)\.(?=\d)/g, decimalComma() ? '$1,' : '$1.')
     .replace(/(^|[\s(=≈|])-(?=\d)/g, '$1−')
-    .replace(/(^|[^\d,])−(0(?:,0+)?)(?![\d,])/g, '$1$2');
+    .replace(/(^|[^\d,])−(0(?:[.,]0+)?)(?![\d,]|\.\d)/g, '$1$2');
 }
 
 const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', n: 'ₙ' };
@@ -42,12 +43,12 @@ export function text(g, str, x, y, { size = 13, color = COLORS.text, align = 'le
   g.fillStyle = color;
   g.textAlign = align;
   g.textBaseline = baseline;
-  g.fillText(formula(str), x, y);
+  g.fillText(formula(simText(str)), x, y);
 }
 
 export function label(g, str, x, y, opt = {}) {
   const size = opt.size || 12;
-  str = formula(str);
+  str = formula(simText(str));
   g.font = `600 ${size}px Inter, system-ui, sans-serif`;
   const w = g.measureText(str).width + 14;
   const h = size + 10;

@@ -6,7 +6,7 @@
 
 Science Lab is a free website with 81 interactive chemistry, physics and biology simulations for Grade 12 students in Vietnam.
 
-**Open it: https://science-phenomenons.onrender.com** (the site is in Vietnamese; no account needed)
+**Open it: https://science-phenomenons.onrender.com** (the site is in Vietnamese; the menus and six simulations also have an [English version](https://science-phenomenons.onrender.com/?lang=en); no account needed)
 
 ![Simulation of a ribosome moving along a strand of mRNA, with sliders and a prediction question on the right](docs/images/bio-translation.png)
 
@@ -67,7 +67,7 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Checks
 
-`npm test` runs 91 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 113 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
 - 72 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
@@ -75,7 +75,7 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Limits
 
-- The site is only in Vietnamese.
+- Only the menus and six simulations are in English. The other 75 simulations are only in Vietnamese.
 - The simulations are simplified models for learning, not research tools.
 - The tests do not name the book or page behind each standard value.
 - Sliders and dropdowns have no names for screen readers yet.

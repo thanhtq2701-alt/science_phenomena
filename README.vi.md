@@ -50,7 +50,7 @@ Cần [Node.js](https://nodejs.org/) 22 trở lên.
 ```bash
 npm install
 npm start          # mở http://localhost:3000
-npm test           # 91 kiểm tra tự động
+npm test           # 113 kiểm tra tự động
 npm run build      # (tùy chọn) đóng gói bản tĩnh vào dist/
 ```
 
