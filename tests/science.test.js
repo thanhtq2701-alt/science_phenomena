@@ -750,3 +750,85 @@ test('Lí: đo L và λ – đổi công suất giữa chừng vẫn ra giá tr�
   const axis = (mode, correct) => { const r = run('physics-latent-heat-lab', { mode, correct }); return texts(r.inst, r.p).filter((c) => /^Q.*\(kJ\)$/.test(c.s)).map((c) => c.s); };
   assert.deepEqual([axis('L', true), axis('L', false), axis('lambda', true)], [['Q đã trừ thất thoát (kJ)'], ['Q (kJ)'], ['Q (kJ)']], 'trục hoành ghi đúng đại lượng');
 });
+
+test('Hóa: chuẩn độ KMnO4 – hết Fe2+ thì báo hết, dư một giọt là hồng nhạt bền, dư nhiều là quá điểm', () => {
+  const at = (cFe, cMn, V, acid = true) => { const r = run('chem-kmno4-titration', { cFe, cMn, step: 0.05, acid }, { actions: Array(Math.round(V / 0.05)).fill('drop') }); return { ...r, sees: (re) => says(r.inst, r.p, re) }; };
+  for (const [cFe, cMn, Veq] of [[0.1, 0.02, 10], [0.07, 0.02, 7], [0.02, 0.05, 0.8], [0.2, 0.01, 40]]) {
+    assert.ok(at(cFe, cMn, Veq - 0.05).sees(/còn Fe²⁺/), `${Veq} mL: trước điểm tương đương vẫn còn Fe²⁺`);
+    const exact = at(cFe, cMn, Veq);
+    assert.ok(exact.sees(/vừa hết Fe²⁺/) && !exact.sees(/còn Fe²⁺/), `${Veq} mL: đúng điểm tương đương thì hết Fe²⁺`);
+    assert.equal(exact.m['Đã qua điểm tương đương'], 'có');
+    const end = at(cFe, cMn, Veq + 0.05);
+    assert.ok(end.sees(/HỒNG NHẠT BỀN/) && end.sees(/^C\(Fe²⁺\) = /), `${Veq} mL: dư một giọt thì hồng nhạt bền và tính được nồng độ`);
+    assert.ok(at(cFe, cMn, Veq + 1).sees(/quá điểm tương đương/), `${Veq} mL: dư 1 mL là quá điểm`);
+  }
+  assert.ok(!at(0.1, 0.02, 10.05, false).sees(/HỒNG NHẠT BỀN|^C\(Fe²⁺\) = /), 'thiếu acid thì không có điểm cuối đúng để tính');
+});
+
+test('Hóa: nhận biết glucose – fructose là ketose, không ghi có nhóm –CHO', () => {
+  const heated = (sugar) => run('chem-glucose-tests', { sugar, temp: 90 }, { seconds: 10 });
+  const fructose = heated('fructose'), glucose = heated('glucose');
+  assert.ok(says(fructose.inst, fructose.p, /ĐỎ GẠCH/) && says(fructose.inst, fructose.p, /Fructose chuyển hóa thành glucose/));
+  assert.ok(!says(fructose.inst, fructose.p, /–CHO/));
+  assert.ok(says(glucose.inst, glucose.p, /có nhóm –CHO/));
+});
+
+test('Hóa: pin Galvani – đổi kim loại là pin mới, điện lượng đếm lại từ 0; phương trình Zn–Cu ghi rõ là ví dụ', () => {
+  const { inst, p } = run('chem-galvanic-cell', {}, { seconds: 40 });
+  assert.ok(num(metric(inst, p, 'Điện lượng đã qua')) > 8);
+  change(inst, p, 'load', 10);
+  assert.ok(num(metric(inst, p, 'Điện lượng đã qua')) > 8, 'đổi điện trở vẫn là pin cũ');
+  change(inst, p, 'A', 'Mg');
+  assert.equal(metric(inst, p, 'Điện lượng đã qua'), '0.0 C');
+  assert.equal(metric(inst, p, 'Khối lượng anode tan'), '0.0000 g');
+  assert.match(sims['chem-galvanic-cell'].equation[0], /^Ví dụ/);
+});
+
+test('Lí: cân bằng nhiệt – nước không vượt quá 100 °C; vật lạnh hơn nước thì nhiệt truyền ngược lại', () => {
+  for (const [m1, m2] of [[0.5, 0.2], [2, 0.1]]) {
+    const { inst, p } = run('physics-thermal-equilibrium', { mat: 'al', T1: 300, T2: 20, m1, m2 });
+    advance(inst, p, 60, () => assert.ok(num(metric(inst, p, 'T nước hiện tại')) <= 100, 'nước lỏng quá 100 °C'));
+    assert.ok(says(inst, p, /nước sôi/i));
+    assert.equal(metric(inst, p, 'T cân bằng (lí thuyết)'), 'nước sôi trước');
+    near(num(metric(inst, p, 'Q trao đổi')), m2 * 4.2 * 80, 0.01, 'nhiệt nước nhận tới lúc sôi (kJ)');
+  }
+  const { inst, p, m } = run('physics-thermal-equilibrium', { T1: 30, T2: 60 }, { seconds: 1 });
+  near(num(m['T cân bằng (lí thuyết)']), 57.5, 0.05, '(0,5·380·30 + 0,5·4200·60)/(0,5·4580)');
+  assert.ok(says(inst, p, /vật lạnh hơn nước/i));
+  assert.equal(m['Q trao đổi'], '5.23 kJ');
+  assert.ok(!texts(inst, p).some((c) => /-\d/.test(c.s)), 'nhiệt lượng tỏa và thu ghi số dương');
+});
+
+test('Lí: từ trường của dòng điện – I = 0 thì không vẽ đường sức, chiều dòng điện hay cực N, S', () => {
+  for (const src of ['wire', 'loop', 'solenoid']) {
+    const off = run('physics-magnetic-field', { src, I: 0 }), on = run('physics-magnetic-field', { src, I: 5 });
+    assert.ok(says(off.inst, off.p, /không có từ trường/), src);
+    assert.ok(!says(off.inst, off.p, /hướng ra|hướng vào|• ra|B tại tâm|^N$|^S$/), `${src}: còn ghi chiều`);
+    assert.ok(!drawCalls(off.inst, off.p).some((c) => ['ellipse', 'rotate', 'lineTo'].includes(c[0])), `${src}: còn vẽ đường sức hoặc mũi tên`);
+    assert.ok(!says(on.inst, on.p, /không có từ trường/));
+  }
+});
+
+test('Lí: định luật I – cột khí luôn tỉ lệ với thể tích, kể cả khi đun đẳng áp tới 900 K', () => {
+  for (const proc of ['heatP', 'compress', 'expand']) {
+    const { inst, p } = run('physics-first-law', { proc, rate: 1 });
+    const perLitre = () => styledCalls(inst, p).find((c) => c.k === 'fillRect').a[3] / num(metric(inst, p, 'Thể tích'));
+    const start = perLitre();
+    for (let i = 0; i < 25; i++) { advance(inst, p, 1); near(perLitre() / start, 1, 0.02, `${proc}, giây ${i + 1}: chiều cao cột khí trên mỗi lít`); }
+    if (proc === 'heatP') assert.ok(num(metric(inst, p, 'Thể tích')) > 5.9, 'đã đun tới gần 6 L');
+  }
+});
+
+test('Sinh: dịch mã – công thức đếm amino acid khớp với chuỗi trong hình', () => {
+  const { m } = run('bio-translation', { n: 8 }, { seconds: 12 });
+  assert.equal(m['Trạng thái'], 'kết thúc');
+  assert.equal(m['Amino acid trong chuỗi'], 7);
+  assert.match(sims['bio-translation'].equation[2], /vừa dịch xong = số codon − 1/);
+  assert.match(sims['bio-translation'].equation[2], /cắt Met mở đầu = số codon − 2/);
+});
+
+test('Sinh: Hardy–Weinberg – sau thế hệ 60, trục đồ thị ghi đúng số thế hệ', () => {
+  const axis = (tens) => { const { inst, p } = run('bio-hardy-weinberg', {}, { actions: Array(tens).fill('reset10') }); return texts(inst, p).map((c) => c.s).filter((s) => /^\d+$/.test(s)); };
+  assert.ok(axis(7).includes('70') && axis(7).includes('11'), 'thế hệ 70: trục từ 11 đến 70');
+  assert.ok(axis(2).includes('20') && axis(2).includes('0'), 'thế hệ 20: trục từ 0 đến 20');
+});

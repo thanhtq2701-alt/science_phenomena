@@ -32,6 +32,8 @@ export default {
   create() {
     const VFe = 10; // mL Fe2+ lấy vào bình
     const st = { V: 0, flash: 0, hist: [[0, 0]] };
+    const pastEq = (p) => st.V - p.cFe * VFe / (5 * p.cMn); // mL added past the equivalence point
+    const EPS = 0.001; // mL, hides rounding: half a drop is 0.025 mL
     return {
       onParam(k) { if (k !== 'step') { st.V = 0; st.hist = [[0, 0]]; } },
       action(key, p) { if (key === 'reset') { st.V = 0; st.hist = [[0, 0]]; return; } if (key === 'drop') { st.V = Math.round((st.V + Number(p.step)) * 100) / 100; st.flash = 1; const excess = Math.max(0, st.V * p.cMn - p.cFe * VFe / 5); st.hist.push([st.V, excess]); } },
@@ -40,7 +42,9 @@ export default {
         const Veq = p.cFe * VFe / (5 * p.cMn);
         const excessMol = Math.max(0, st.V * p.cMn - p.cFe * VFe / 5); // mmol MnO4- dư
         const conc = excessMol / (VFe + 20 + st.V); // M
-        const pink = clamp(conc / 0.0006, 0, 1);
+        const past = pastEq(p), ended = past > EPS;
+        // MnO4− colors the solution strongly: one drop too many already gives a lasting pale pink
+        const pink = ended ? clamp(0.4 + conc / 0.001, 0, 1) : 0;
         // burette
         const bx = 160, by = 30, bh = 200;
         g.fillStyle = 'rgba(148,163,184,0.12)'; g.fillRect(bx - 8, by, 16, bh); g.strokeStyle = COLORS.glass; g.lineWidth = 2; g.strokeRect(bx - 8, by, 16, bh);
@@ -60,8 +64,8 @@ export default {
         if (st.flash > 0.3 && st.V < Veq) circle(g, fx + fw / 2, fy + 50, 14 * st.flash, `rgba(126,34,206,${st.flash * 0.7})`);
         if (!p.acid && st.V > 0) { g.fillStyle = '#78350f'; g.fillRect(fx + 20, fy + fh - 10, fw - 40, 8); label(g, 'kết tủa nâu MnO2 – thiếu acid!', fx + fw / 2, fy + fh + 22, { size: 10.5, color: COLORS.danger }); }
         text(g, `10 mL Fe²⁺ + H₂SO₄`, fx + fw / 2, fy + fh + (p.acid ? 22 : 42), { size: 10.5, align: 'center', color: COLORS.muted });
-        const status = st.V === 0 ? 'chưa nhỏ' : pink > 0.25 ? (st.V - Veq > 0.3 ? 'quá điểm tương đương – hồng/tím đậm' : 'HỒNG NHẠT BỀN → dừng!') : 'mất màu ngay – còn Fe²⁺';
-        label(g, status, fx + fw / 2, fy - 18, { size: 11, color: pink > 0.25 ? '#f472b6' : COLORS.text });
+        const status = st.V === 0 ? 'chưa nhỏ' : !p.acid ? 'thiếu acid: không tính được từ thể tích này' : ended ? (past > 0.3 ? 'quá điểm tương đương – hồng/tím đậm' : 'HỒNG NHẠT BỀN → dừng!') : past < -EPS ? 'mất màu ngay – còn Fe²⁺' : 'vừa hết Fe²⁺ – thêm 1 giọt sẽ hồng nhạt';
+        label(g, status, fx + fw / 2, fy - 18, { size: 11, color: ended ? '#f472b6' : COLORS.text });
         // tính toán & đồ thị
         const rx = 300, rw = w - rx - 30;
         if (rw > 200) {
@@ -69,15 +73,15 @@ export default {
           const P = plot(g, rx, 80, rw, 180, { xmin: 0, xmax: Math.max(Veq * 1.6, 5), ymin: 0, ymax: Math.max(0.05, p.cMn * Veq * 0.6), xlabel: 'V KMnO4 (mL)', ylabel: 'MnO4⁻ dư (mmol)', title: 'MnO₄⁻ dư theo thể tích' });
           polyline(g, st.hist.map(([v, e]) => [P.X(v), P.Y(e)]), '#c084fc', 2.5);
           for (const [v, e] of st.hist) circle(g, P.X(v), P.Y(e), 3, '#c084fc');
-          if (pink > 0.25) {
+          if (ended && p.acid) {
             const cCalc = 5 * p.cMn * st.V / VFe;
             text(g, `C(Fe²⁺) = 5·C(KMnO₄)·V(KMnO₄)/V(Fe²⁺) = 5·${p.cMn}·${st.V.toFixed(2)}/10 = ${cCalc.toFixed(4)} M`, rx, 300, { size: 12, color: '#4ade80', weight: '700' });
             const err = (cCalc - p.cFe) / p.cFe * 100;
-            text(g, `Giá trị thật ${p.cFe} M → sai số ${err >= 0 ? '+' : ''}${err.toFixed(1)}% (do vượt điểm tương đương ${(st.V - Veq).toFixed(2)} mL)`, rx, 324, { size: 11, color: Math.abs(err) < 2 ? '#4ade80' : COLORS.warn });
+            text(g, `Giá trị thật ${p.cFe} M → sai số ${err >= 0 ? '+' : ''}${err.toFixed(1)}% (do vượt điểm tương đương ${past.toFixed(2)} mL)`, rx, 324, { size: 11, color: Math.abs(err) < 2 ? '#4ade80' : COLORS.warn });
           } else text(g, 'Nhỏ tới khi dung dịch có màu hồng nhạt bền thì dừng và tính nồng độ.', rx, 300, { size: 11.5, color: COLORS.muted });
         }
       },
-      metrics(p) { const Veq = p.cFe * 10 / (5 * p.cMn); return [['V KMnO4 đã dùng', `${st.V.toFixed(2)} mL`], ['Fe2+ còn lại', `${Math.max(0, p.cFe * 10 - 5 * p.cMn * st.V).toFixed(3)} mmol`], ['Đã qua điểm tương đương', st.V >= Veq ? 'có' : 'chưa']]; }
+      metrics(p) { return [['V KMnO4 đã dùng', `${st.V.toFixed(2)} mL`], ['Fe2+ còn lại', `${Math.max(0, p.cFe * 10 - 5 * p.cMn * st.V).toFixed(3)} mmol`], ['Đã qua điểm tương đương', pastEq(p) >= -EPS ? 'có' : 'chưa']]; }
     };
   }
 };

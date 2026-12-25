@@ -119,6 +119,7 @@ export const SIMS = {
   'chem-galvanic-cell': {
     'Pin Galvani (pin điện hóa) Zn–Cu': 'Galvanic cell (Zn–Cu)',
     'Electron chạy từ cực âm (Zn tan) qua dây dẫn sang cực dương (Cu2+ bám), ion qua cầu muối khép mạch. Đổi cặp kim loại để tính sức điện động chuẩn.': 'Electrons flow through the wire from the negative electrode, where Zn dissolves, to the positive electrode, where Cu2+ is deposited. Ions in the salt bridge complete the circuit. Change the pair of metals to find the standard cell potential.',
+    'Ví dụ với pin Zn–Cu:': 'Example, the Zn–Cu cell:',
     'Tổng: Zn + Cu2+ → Zn2+ + Cu': 'Overall: Zn + Cu2+ → Zn2+ + Cu',
     'E°pin = E°(cathode) − E°(anode) = 0,34 − (−0,76) = 1,10 V': 'E°cell = E°(cathode) − E°(anode) = 0.34 − (−0.76) = 1.10 V',
     'pin điện hóa': 'galvanic cell',
@@ -321,7 +322,7 @@ export const SIMS = {
     'Dịch mã: ribosome tổng hợp chuỗi polypeptide': 'Translation: a ribosome builds a polypeptide',
     'Ribosome trượt trên mRNA từng codon một; tRNA có anticodon bổ sung mang amino acid tương ứng đến; chuỗi polypeptide dài dần và dừng ở codon kết thúc.': 'The ribosome moves along the mRNA one codon at a time. A tRNA with the complementary anticodon brings the matching amino acid. The polypeptide grows until the ribosome reaches a stop codon.',
     'Mở đầu: AUG (Met) ;  Kết thúc: UAA, UAG, UGA (không mã hóa amino acid)': 'Start: AUG (Met) ;  Stop: UAA, UAG, UGA (they code for no amino acid)',
-    'Số amino acid trong chuỗi hoàn chỉnh = số codon − 2 (trừ mở đầu và kết thúc)': 'Amino acids in the finished chain = number of codons − 2 (without the start and stop codons)',
+    'Số amino acid: vừa dịch xong = số codon − 1 ;  sau khi cắt Met mở đầu = số codon − 2': 'Amino acids: just after translation = number of codons − 1 ;  after the first Met is removed = number of codons − 2',
     'dịch mã': 'translation',
     'mã di truyền': 'genetic code',
     '**Khởi đầu**: tiểu đơn vị bé của ribosome gắn vào mRNA ở codon mở đầu **AUG**; tRNA mang **Met** (ở nhân sơ là fMet) có anticodon UAC khớp vào; tiểu đơn vị lớn ráp vào tạo ribosome hoàn chỉnh.': '**Initiation**: the small ribosomal subunit binds the mRNA at the start codon **AUG**. The tRNA carrying **Met** (fMet in prokaryotes) pairs through its anticodon UAC. The large subunit then joins to complete the ribosome.',

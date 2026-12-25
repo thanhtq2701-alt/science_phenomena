@@ -36,18 +36,22 @@ export default {
   create(ctx) {
     const st = { Ta: hotT(ctx.params), Tb: ctx.params.T2, hist: [], time: 0, started: false };
     const eq = (p) => { const c1 = MATS[p.mat][1]; return (p.m1 * c1 * hotT(p) + p.m2 * 4200 * p.T2) / (p.m1 * c1 + p.m2 * 4200); };
+    // Liquid water stops at 100 °C. After that the heat turns water into steam and the formula no longer holds, so the run stops there
+    const boils = (p) => eq(p) > 100;
+    const heat = (p) => Math.abs(p.m2 * 4200 * (Math.min(eq(p), 100) - p.T2)) / 1000; // kJ
     return {
       onParam(k, p) { st.Ta = hotT(p); st.Tb = p.T2; st.hist = []; st.time = 0; },
       update(dt, p) {
+        if (st.Tb >= 100) return;
         st.time += dt;
         const c1 = MATS[p.mat][1];
         const k = 60; // W/K – hệ số truyền nhiệt minh họa
         const q = k * (st.Ta - st.Tb) * dt * 8;
-        st.Ta -= q / (p.m1 * c1); st.Tb += q / (p.m2 * 4200);
+        st.Ta -= q / (p.m1 * c1); st.Tb = Math.min(100, st.Tb + q / (p.m2 * 4200));
         if (Math.floor(st.time * 5) !== Math.floor((st.time - dt) * 5)) { st.hist.push([st.time, st.Ta, st.Tb]); if (st.hist.length > 500) st.hist.shift(); }
       },
       draw(g, w, h, p) {
-        const T = eq(p);
+        const T = Math.min(eq(p), 100);
         const toColor = (temp) => mixColor('#3b82f6', '#ef4444', clamp((temp - 0) / 200, 0, 1));
         // nhiệt lượng kế
         const bx = 50, by = 90, bw = 200, bh = 220;
@@ -58,18 +62,20 @@ export default {
         text(g, `${st.Ta.toFixed(1)} °C`, bx + bw / 2, by + 158, { size: 11, align: 'center', color: '#fff' });
         label(g, `nước ${st.Tb.toFixed(1)} °C`, bx + bw / 2, by + 75, { size: 11 });
         text(g, 'nhiệt lượng kế (cách nhiệt)', bx + bw / 2, by + bh + 18, { size: 11, align: 'center', color: COLORS.muted });
-        if (st.Ta - st.Tb > 0.5) for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; arrow(g, bx + bw / 2 + Math.cos(a) * 45, by + 145 + Math.sin(a) * 45, bx + bw / 2 + Math.cos(a) * 70, by + 145 + Math.sin(a) * 70, '#fbbf24', 2); }
+        if (hotT(p) < p.T2) text(g, 'vật lạnh hơn nước: nhiệt truyền từ nước vào vật', bx + bw / 2, by + bh + 38, { size: 11, align: 'center', color: COLORS.warn });
+        const [from, to] = st.Ta > st.Tb ? [45, 70] : [70, 45]; // heat flows from the hotter to the colder one
+        if (Math.abs(st.Ta - st.Tb) > 0.5) for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; arrow(g, bx + bw / 2 + Math.cos(a) * from, by + 145 + Math.sin(a) * from, bx + bw / 2 + Math.cos(a) * to, by + 145 + Math.sin(a) * to, '#fbbf24', 2); }
         // đồ thị
         const px = 320, py = 60, pw = w - px - 30, ph = h - py - 70;
         const tmax = Math.max(10, st.time);
         const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: tmax, ymin: 0, ymax: Math.max(hotT(p), 100), xlabel: 'thời gian (s)', ylabel: 'nhiệt độ (°C)', title: 'Nhiệt độ hai vật theo thời gian' });
         polyline(g, [[P.X(0), P.Y(T)], [P.X(tmax), P.Y(T)]], 'rgba(74,222,128,0.5)', 1.5);
-        text(g, `T cân bằng = ${T.toFixed(1)} °C`, P.X(tmax) - 6, P.Y(T) - 6, { size: 11, align: 'right', color: '#4ade80' });
+        text(g, boils(p) ? 'nước sôi ở 100 °C' : `T cân bằng = ${T.toFixed(1)} °C`, P.X(tmax) - 6, P.Y(T) - 6, { size: 11, align: 'right', color: '#4ade80' });
         polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[1])]), '#f87171', 2.5);
         polyline(g, st.hist.map((r) => [P.X(r[0]), P.Y(r[2])]), '#60a5fa', 2.5);
-        text(g, `Q tỏa = ${(p.m1 * MATS[p.mat][1] * (hotT(p) - T) / 1000).toFixed(2)} kJ = Q thu = ${(p.m2 * 4200 * (T - p.T2) / 1000).toFixed(2)} kJ`, px, h - 20, { size: 11.5, color: COLORS.muted });
+        text(g, boils(p) ? `Nước nhận ${heat(p).toFixed(2)} kJ là sôi, nhiệt thêm vào làm nước hóa hơi.` : `Q tỏa = Q thu = ${heat(p).toFixed(2)} kJ`, px, h - 20, { size: 11.5, color: COLORS.muted });
       },
-      metrics(p) { const T = eq(p); return [['T cân bằng (lí thuyết)', `${T.toFixed(1)} °C`], ['T vật nóng hiện tại', `${st.Ta.toFixed(1)} °C`], ['T nước hiện tại', `${st.Tb.toFixed(1)} °C`], ['c vật nóng', `${MATS[p.mat][1]} J/kg·K`], ['Q trao đổi', `${(p.m1 * MATS[p.mat][1] * (hotT(p) - T) / 1000).toFixed(2)} kJ`]]; }
+      metrics(p) { return [['T cân bằng (lí thuyết)', boils(p) ? 'nước sôi trước' : `${eq(p).toFixed(1)} °C`], ['T vật nóng hiện tại', `${st.Ta.toFixed(1)} °C`], ['T nước hiện tại', `${st.Tb.toFixed(1)} °C`], ['c vật nóng', `${MATS[p.mat][1]} J/kg·K`], ['Q trao đổi', `${heat(p).toFixed(2)} kJ`]]; }
     };
   }
 };

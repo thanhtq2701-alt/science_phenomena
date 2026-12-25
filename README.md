@@ -10,7 +10,7 @@ Science Lab is a free website with 81 interactive chemistry, physics and biology
 
 The menus and six simulations are in English. The other 75 are in Vietnamese only, like the [main version of the site](https://science-phenomenons.onrender.com).
 
-![Simulation of a ribosome moving along a strand of mRNA, with sliders and a prediction question on the right](docs/images/bio-translation.png)
+![Simulation of a ribosome moving along a strand of mRNA, with sliders and a prediction question on the right](docs/images/bio-translation-en.png)
 
 *Translation, one of the biology simulations. The ribosome moves along the mRNA, tRNA brings amino acids, and the protein chain grows. The panel on the right has the controls, then the prediction question.*
 
@@ -40,7 +40,7 @@ The other five in English are [glucose tests](https://science-phenomenons.onrend
 ## Worth a look
 
 - **Some results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
-- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 53 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) starts with an English summary of five errors; the full list is in Vietnamese. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
+- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 56 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) starts with an English summary of five errors; the full list is in Vietnamese. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
 - **One file per simulation, one shared engine:** [`web/js/sims/`](web/js/sims) and [`web/js/core/engine.js`](web/js/core/engine.js). The site uses plain JavaScript and Canvas, with no framework.
 
 ## How it was built
@@ -70,9 +70,9 @@ The commit history does not record my part separately, so this list is my own ac
 
 ## Checks
 
-`npm test` runs 113 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
+`npm test` runs 121 tests. GitHub runs them on Node 22 and 24 for every pull request and every push to `main`.
 
-- 72 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
+- 80 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
 - 22 tests check the English version: no Vietnamese text left in the six simulations and the menus.
 - The rest check the simulation files, formula display, share links and the optional server.

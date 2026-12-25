@@ -25,7 +25,7 @@ export default {
   chapter: 'molecular',
   title: 'Dịch mã: ribosome tổng hợp chuỗi polypeptide',
   summary: 'Ribosome trượt trên mRNA từng codon một; tRNA có anticodon bổ sung mang amino acid tương ứng đến; chuỗi polypeptide dài dần và dừng ở codon kết thúc.',
-  equation: ['mRNA (codon 5′→3′) ↔ tRNA (anticodon 3′→5′): A–U, G–C', 'Mở đầu: AUG (Met) ;  Kết thúc: UAA, UAG, UGA (không mã hóa amino acid)', 'Số amino acid trong chuỗi hoàn chỉnh = số codon − 2 (trừ mở đầu và kết thúc)'],
+  equation: ['mRNA (codon 5′→3′) ↔ tRNA (anticodon 3′→5′): A–U, G–C', 'Mở đầu: AUG (Met) ;  Kết thúc: UAA, UAG, UGA (không mã hóa amino acid)', 'Số amino acid: vừa dịch xong = số codon − 1 ;  sau khi cắt Met mở đầu = số codon − 2'],
   keywords: ['dịch mã', 'ribosome', 'tRNA', 'anticodon', 'codon', 'mã di truyền', 'polypeptide', 'amino acid'],
   theory: [
     '**Khởi đầu**: tiểu đơn vị bé của ribosome gắn vào mRNA ở codon mở đầu **AUG**; tRNA mang **Met** (ở nhân sơ là fMet) có anticodon UAC khớp vào; tiểu đơn vị lớn ráp vào tạo ribosome hoàn chỉnh.',

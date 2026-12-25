@@ -68,12 +68,10 @@ export default {
         // đồ thị tần số allele theo thế hệ
         const px = bx + bw + 60, py = 60, pw = w - px - 30, ph = h - py - 70;
         if (pw > 150) {
-          const n = Math.max(10, st.hist.length);
-          const P = plot(g, px, py, pw, ph, { xmin: 0, xmax: n - 1, ymin: 0, ymax: 1, xlabel: 'thế hệ', ylabel: 'tần số', title: 'Tần số allele và kiểu gene theo thế hệ' });
           const g0 = Math.max(0, st.gen - st.hist.length + 1);
+          const P = plot(g, px, py, pw, ph, { xmin: g0, xmax: Math.max(g0 + 9, st.gen), ymin: 0, ymax: 1, xlabel: 'thế hệ', ylabel: 'tần số', title: 'Tần số allele và kiểu gene theo thế hệ' });
           const series = [['p (A)', (r) => r.AA + r.Aa / 2, '#4ade80'], ['q (a)', (r) => r.aa + r.Aa / 2, '#a78bfa'], ['AA', (r) => r.AA, '#f87171'], ['Aa', (r) => r.Aa, '#fb923c'], ['aa', (r) => r.aa, '#60a5fa']];
-          series.forEach(([nm, fn, col], i) => { polyline(g, st.hist.map((r, k) => [P.X(k), P.Y(fn(r))]), col, nm.startsWith('p') || nm.startsWith('q') ? 2.5 : 1.5); text(g, nm, px + pw - 8, py + 20 + i * 14, { size: 10, align: 'right', color: col }); });
-          void g0;
+          series.forEach(([nm, fn, col], i) => { polyline(g, st.hist.map((r, k) => [P.X(g0 + k), P.Y(fn(r))]), col, nm.startsWith('p') || nm.startsWith('q') ? 2.5 : 1.5); text(g, nm, px + pw - 8, py + 20 + i * 14, { size: 10, align: 'right', color: col }); });
           text(g, `p = ${pA.toFixed(3)}, q = ${q.toFixed(3)}  →  p² = ${(pA * pA).toFixed(3)}, 2pq = ${(2 * pA * q).toFixed(3)}, q² = ${(q * q).toFixed(3)}`, px, h - 22, { size: 11.5, color: COLORS.muted });
         }
       },

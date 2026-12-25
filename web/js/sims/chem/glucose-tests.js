@@ -92,7 +92,7 @@ export default {
           else if (st.dissolve < 0.9) msg = ['Kết tủa Cu(OH)2 đang tan dần…'];
           else if (!reducing) msg = ['Dung dịch xanh lam trong suốt (phức poly-alcohol).', 'Đun nóng: KHÔNG có kết tủa đỏ gạch', '→ saccharose không có nhóm –CHO.'];
           else if (p.temp < 60 && st.prog < 0.05) msg = ['Dung dịch xanh lam trong suốt', '→ có nhiều –OH kề nhau.', 'Hãy đun nóng để thử tính khử!'];
-          else msg = ['Đun nóng: xuất hiện kết tủa ĐỎ GẠCH Cu2O', '→ có nhóm –CHO (tính khử).', `Tiến độ: ${Math.round(st.prog * 100)}%`];
+          else msg = ['Đun nóng: xuất hiện kết tủa ĐỎ GẠCH Cu2O', p.sugar === 'fructose' ? 'Fructose chuyển hóa thành glucose trong môi trường kiềm.' : '→ có nhóm –CHO (tính khử).', `Tiến độ: ${Math.round(st.prog * 100)}%`];
         } else {
           if (!reducing) msg = ['Không có hiện tượng.', p.sugar === 'saccharose' ? 'Saccharose không có –CHO và không chuyển hóa trong NH3.' : 'Tinh bột không có nhóm –CHO tự do.'];
           else if (st.prog >= 1) msg = powder < 0.05 ? ['Phản ứng đã xong: Ag bám thành ống → GƯƠNG BẠC.'] : st.mirror < 0.05 ? ['Phản ứng đã xong: Ag thành bột đen lắng xuống,', 'không bám gương. Lần sau hãy đun nhẹ 60–70 °C.'] : ['Phản ứng đã xong: một phần Ag bám thành gương,', 'phần còn lại là bột đen do đun quá mạnh.'];
