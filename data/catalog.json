@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:11:28.579Z",
+  "generatedAt": "2026-12-25T03:32:43.962Z",
   "count": 81,
   "subjects": [
     {
@@ -365,6 +365,7 @@
               "title": "Pin Galvani (pin điện hóa) Zn–Cu",
               "summary": "Electron chạy từ cực âm (Zn tan) qua dây dẫn sang cực dương (Cu2+ bám), ion qua cầu muối khép mạch. Đổi cặp kim loại để tính sức điện động chuẩn.",
               "equation": [
+                "Ví dụ với pin Zn–Cu:",
                 "Anode (−): Zn → Zn2+ + 2e",
                 "Cathode (+): Cu2+ + 2e → Cu",
                 "Tổng: Zn + Cu2+ → Zn2+ + Cu",
@@ -1421,7 +1422,7 @@
               "equation": [
                 "mRNA (codon 5′→3′) ↔ tRNA (anticodon 3′→5′): A–U, G–C",
                 "Mở đầu: AUG (Met) ;  Kết thúc: UAA, UAG, UGA (không mã hóa amino acid)",
-                "Số amino acid trong chuỗi hoàn chỉnh = số codon − 2 (trừ mở đầu và kết thúc)"
+                "Số amino acid: vừa dịch xong = số codon − 1 ;  sau khi cắt Met mở đầu = số codon − 2"
               ],
               "keywords": [
                 "dịch mã",
@@ -1768,7 +1769,7 @@
               "title": "Phân tích phả hệ và di truyền học người",
               "summary": "Đọc sơ đồ phả hệ 3 thế hệ cho bệnh bạch tạng (lặn NST thường), tật ngón ngắn (trội) và máu khó đông (lặn trên X). Bật \"hiện kiểu gene\" để kiểm tra suy luận và tính xác suất con cặp vợ chồng thế hệ II bị bệnh.",
               "equation": [
-                "Kí hiệu: □ nam, ○ nữ, tô đen: bị bệnh, chấm giữa: mang gene",
+                "Kí hiệu: □ nam, ○ nữ, tô kín màu sáng: bị bệnh, chấm giữa: mang gene",
                 "Bố mẹ bình thường sinh con bệnh → bệnh do gene lặn",
                 "Gene lặn trên X: con trai bệnh nhận Xᵃ từ mẹ"
               ],

@@ -45,7 +45,7 @@ export default {
       draw(g, w, h, p, t) {
         const dU = n * Cv * (st.T - 300);
         const cx = 60, cy = 60, cw = 160, chMax = 330;
-        const gasH = clamp(chMax * st.V / 4.2, 30, chMax);
+        const gasH = clamp(chMax * st.V / 6.2, 30, chMax); // heating at constant pressure reaches 6 L
         const pistonY = cy + chMax - gasH;
         g.strokeStyle = COLORS.glass; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + chMax); g.lineTo(cx + cw, cy + chMax); g.lineTo(cx + cw, cy); g.stroke();
         const heat = clamp((st.T - 250) / 500, 0, 1);

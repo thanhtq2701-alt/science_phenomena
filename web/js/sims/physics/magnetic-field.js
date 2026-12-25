@@ -34,10 +34,10 @@ export default {
       update() {},
       draw(g, w, h, p, t) {
         const cx = w * 0.42, cy = h / 2 - 10;
-        const sgn = Math.sign(p.I) || 1, mag = Math.abs(p.I);
+        const sgn = Math.sign(p.I) || 1, mag = Math.abs(p.I), on = mag > 0; // no current: draw only the wire, no field and no direction
         if (p.src === 'wire') {
           // đường sức tròn
-          for (let i = 1; i <= 6; i++) {
+          if (on) for (let i = 1; i <= 6; i++) {
             const r = i * 32;
             g.strokeStyle = `rgba(56,189,248,${clamp(0.9 - i * 0.12, 0.1, 1) * clamp(mag / 10 + 0.2, 0.2, 1)})`; g.lineWidth = 1.5;
             g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
@@ -48,32 +48,34 @@ export default {
             }
           }
           circle(g, cx, cy, 14, '#fbbf24', '#0b1020');
-          if (sgn > 0) circle(g, cx, cy, 4, '#0b1020'); else { line(g, cx - 7, cy - 7, cx + 7, cy + 7, '#0b1020', 3); line(g, cx - 7, cy + 7, cx + 7, cy - 7, '#0b1020', 3); }
-          label(g, sgn > 0 ? 'I hướng ra khỏi màn hình (•)' : 'I hướng vào màn hình (×)', cx, cy + 215, { size: 11 });
+          if (!on) label(g, 'I = 0: không có từ trường', cx, cy + 215, { size: 11 });
+          else if (sgn > 0) circle(g, cx, cy, 4, '#0b1020'); else { line(g, cx - 7, cy - 7, cx + 7, cy + 7, '#0b1020', 3); line(g, cx - 7, cy + 7, cx + 7, cy - 7, '#0b1020', 3); }
+          if (on) label(g, sgn > 0 ? 'I hướng ra khỏi màn hình (•)' : 'I hướng vào màn hình (×)', cx, cy + 215, { size: 11 });
           // kim nam châm
-          for (let i = 0; i < 8; i++) { const a = i * TAU / 8; const r = 130; const nx = cx + Math.cos(a) * r, ny = cy + Math.sin(a) * r; const ang = a + (sgn > 0 ? 0 : Math.PI); compass(g, nx, ny, ang); }
+          if (on) for (let i = 0; i < 8; i++) { const a = i * TAU / 8; const r = 130; const nx = cx + Math.cos(a) * r, ny = cy + Math.sin(a) * r; const ang = a + (sgn > 0 ? 0 : Math.PI); compass(g, nx, ny, ang); }
           // điểm đo
           const rr = p.r * 10; circle(g, cx + rr, cy, 4, '#4ade80'); text(g, `B(r=${p.r} cm) = ${(2e-7 * mag / (p.r / 100) * 1e6).toFixed(1)} μT`, cx + rr + 8, cy - 8, { size: 11, color: '#4ade80' });
         } else if (p.src === 'loop') {
           // mặt cắt vòng dây: 2 điểm dòng điện ngược nhau, đường sức hình số 8
           const R = 70;
-          drawFieldLines(g, [[cx, cy - R, sgn], [cx, cy + R, -sgn]], cx, cy, t, mag);
+          if (on) drawFieldLines(g, [[cx, cy - R, sgn], [cx, cy + R, -sgn]], cx, cy, t, mag);
           circle(g, cx, cy - R, 10, '#fbbf24', '#0b1020'); circle(g, cx, cy + R, 10, '#fbbf24', '#0b1020');
-          if (sgn > 0) { circle(g, cx, cy - R, 3, '#0b1020'); crossMark(g, cx, cy + R); } else { crossMark(g, cx, cy - R); circle(g, cx, cy + R, 3, '#0b1020'); }
-          arrow(g, cx + sgn * 40, cy, cx + sgn * 120, cy, '#f87171', 3); text(g, 'B tại tâm', cx + sgn * 80, cy - 14, { size: 11, align: 'center', color: '#f87171' });
-          label(g, 'vòng dây nhìn từ cạnh (• ra, × vào)', cx, cy + 200, { size: 11 });
+          if (!on) label(g, 'I = 0: không có từ trường', cx, cy + 200, { size: 11 });
+          else if (sgn > 0) { circle(g, cx, cy - R, 3, '#0b1020'); crossMark(g, cx, cy + R); } else { crossMark(g, cx, cy - R); circle(g, cx, cy + R, 3, '#0b1020'); }
+          if (on) { arrow(g, cx + sgn * 40, cy, cx + sgn * 120, cy, '#f87171', 3); text(g, 'B tại tâm', cx + sgn * 80, cy - 14, { size: 11, align: 'center', color: '#f87171' }); }
+          if (on) label(g, 'vòng dây nhìn từ cạnh (• ra, × vào)', cx, cy + 200, { size: 11 });
         } else {
           // ống dây: 2 hàng dòng điện
           const n = 7, L = 220, R = 60;
           const srcs = []; for (let i = 0; i < n; i++) { const x = cx - L / 2 + i * L / (n - 1); srcs.push([x, cy - R, sgn], [x, cy + R, -sgn]); }
           // đường sức bên trong: thẳng
-          for (let k = -2; k <= 2; k++) { const y = cy + k * 20; const dir = sgn > 0 ? -1 : 1; line(g, cx - L / 2 - 10, y, cx + L / 2 + 10, y, 'rgba(56,189,248,0.8)', 1.5); const u = ((t * 0.5 * -dir) % 1 + 1) % 1; const ax = cx - L / 2 - 10 + u * (L + 20); arrow(g, ax, y, ax + 10 * -dir, y, '#38bdf8', 1.5, 7); }
+          if (on) for (let k = -2; k <= 2; k++) { const y = cy + k * 20; const dir = sgn > 0 ? -1 : 1; line(g, cx - L / 2 - 10, y, cx + L / 2 + 10, y, 'rgba(56,189,248,0.8)', 1.5); const u = ((t * 0.5 * -dir) % 1 + 1) % 1; const ax = cx - L / 2 - 10 + u * (L + 20); arrow(g, ax, y, ax + 10 * -dir, y, '#38bdf8', 1.5, 7); }
           // đường sức ngoài: cung lớn
-          for (let k = 1; k <= 3; k++) { g.strokeStyle = `rgba(56,189,248,${0.5 - k * 0.1})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx, cy, L / 2 + 10 + k * 25, R + k * 35, 0, 0, TAU); g.stroke(); }
-          for (const [x, y, s] of srcs) { circle(g, x, y, 8, '#fbbf24', '#0b1020'); if (s > 0) circle(g, x, y, 2.5, '#0b1020'); else crossMark(g, x, y, 4); }
+          if (on) for (let k = 1; k <= 3; k++) { g.strokeStyle = `rgba(56,189,248,${0.5 - k * 0.1})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx, cy, L / 2 + 10 + k * 25, R + k * 35, 0, 0, TAU); g.stroke(); }
+          for (const [x, y, s] of srcs) { circle(g, x, y, 8, '#fbbf24', '#0b1020'); if (on) { if (s > 0) circle(g, x, y, 2.5, '#0b1020'); else crossMark(g, x, y, 4); } }
           const dir = sgn > 0 ? -1 : 1;
-          label(g, 'N', cx + (L / 2 + 30) * -dir, cy, { size: 14, color: '#f87171' }); label(g, 'S', cx + (L / 2 + 30) * dir, cy, { size: 14, color: '#60a5fa' });
-          label(g, 'ống dây nhìn từ cạnh – từ trường đều bên trong', cx, cy + 190, { size: 11 });
+          if (on) { label(g, 'N', cx + (L / 2 + 30) * -dir, cy, { size: 14, color: '#f87171' }); label(g, 'S', cx + (L / 2 + 30) * dir, cy, { size: 14, color: '#60a5fa' }); }
+          label(g, on ? 'ống dây nhìn từ cạnh – từ trường đều bên trong' : 'I = 0: không có từ trường', cx, cy + 190, { size: 11 });
         }
         // bảng phải
         const rx = Math.max(w * 0.72, cx + 240);

@@ -16,7 +16,7 @@ export default {
   chapter: 'electrochem',
   title: 'Pin Galvani (pin điện hóa) Zn–Cu',
   summary: 'Electron chạy từ cực âm (Zn tan) qua dây dẫn sang cực dương (Cu2+ bám), ion qua cầu muối khép mạch. Đổi cặp kim loại để tính sức điện động chuẩn.',
-  equation: ['Anode (−): Zn → Zn2+ + 2e', 'Cathode (+): Cu2+ + 2e → Cu', 'Tổng: Zn + Cu2+ → Zn2+ + Cu', 'E°pin = E°(cathode) − E°(anode) = 0,34 − (−0,76) = 1,10 V'],
+  equation: ['Ví dụ với pin Zn–Cu:', 'Anode (−): Zn → Zn2+ + 2e', 'Cathode (+): Cu2+ + 2e → Cu', 'Tổng: Zn + Cu2+ → Zn2+ + Cu', 'E°pin = E°(cathode) − E°(anode) = 0,34 − (−0,76) = 1,10 V'],
   keywords: ['pin điện hóa', 'galvani', 'sức điện động', 'thế điện cực chuẩn', 'cầu muối', 'anode', 'cathode'],
   theory: [
     'Pin Galvani biến **năng lượng hóa học thành điện năng**. Kim loại có thế điện cực chuẩn **nhỏ hơn** là **anode (cực âm)**: bị oxi hóa, tan ra, nhường electron. Kim loại có E° **lớn hơn** là **cathode (cực dương)**: ion của nó nhận electron, bám lên điện cực.',
@@ -42,6 +42,7 @@ export default {
     for (let i = 0; i < 14; i++) st.electrons.push(i / 14);
     for (let i = 0; i < 8; i++) st.ions.push({ u: Math.random(), sign: i % 2 ? 1 : -1 });
     return {
+      onParam(k) { if (k === 'A' || k === 'B') st.q = 0; }, // other metals: a new cell
       update(dt, p) {
         const E = cellE(p);
         if (p.bridge && E > 0 && p.A !== p.B) {

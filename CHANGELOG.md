@@ -8,6 +8,14 @@ Các lượt soát kiến thức ghi dưới đây do AI tìm lỗi, Thanh duy�
 
 - Có bản tiếng Anh cho menu, nút bấm và sáu bài nổi bật ở trang chủ: bấm "English" trên menu. Các bài còn lại vẫn là tiếng Việt.
 - Điện thoại: menu trên cùng gọn hơn.
+- Chuẩn độ Fe2+ bằng KMnO4: hiện đúng điểm dừng "hồng nhạt bền" khi dư một giọt. Trước đây ở nồng độ mặc định không bao giờ thấy.
+- Nhận biết glucose: không còn ghi fructose có nhóm –CHO.
+- Pin Galvani: đổi kim loại thì điện lượng đếm lại từ 0.
+- Cân bằng nhiệt: nước tới 100 °C thì báo sôi thay vì nóng tiếp. Vật lạnh hơn nước thì mũi tên nhiệt đổi chiều.
+- Từ trường của dòng điện: I = 0 thì không còn vẽ đường sức.
+- Định luật I: pit-tông đi lên đúng theo thể tích khi đun đẳng áp.
+- Dịch mã: công thức ghi rõ số amino acid lúc vừa dịch xong và sau khi cắt Met mở đầu.
+- Hardy – Weinberg: sau thế hệ 60, trục đồ thị ghi đúng số thế hệ.
 
 ## 24/12/2026
 

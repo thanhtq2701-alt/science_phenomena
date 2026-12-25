@@ -4,7 +4,7 @@
 
 This file records a review of the science in all 81 simulations, done in December 2026. AI (Claude) looked for errors and the author approved the fixes. **No teacher has checked the result.**
 
-The first pass, on 17 December, questioned 18 simulations. After later passes, 53 of the 81 had been corrected. Five examples:
+The first pass, on 17 December, questioned 18 simulations. After later passes, 56 of the 81 had been corrected. Five examples:
 
 | Simulation | Error | Source or check | Fix |
 |---|---|---|---|
@@ -258,5 +258,20 @@ Mười lăm bài Hóa đã sửa, cùng các con số chưa có nguồn của b
 | 22 | chem-hard-water | Cột trao đổi ion vẫn có kết tủa trắng rơi | 2R–Na + Ca2+ → R2Ca + 2Na+, không tạo kết tủa | Không vẽ kết tủa |
 | 24 | chem-flame-test | Khoảng cách hai mức năng lượng như nhau ở mọi nguyên tố | ΔE = hc/λ | Vẽ tỉ lệ với ΔE |
 | 79 | bio-succession | Mới có địa y, rêu đã ghi khoảng 80 t/ha; năm 0 trên đá trần đã ghi 5 loài | Không tìm được nguồn cho các con số; lí thuyết của chính bài: đá trần chưa có sinh vật | Sinh khối, số loài, độ dày đất ghi bằng chữ theo giai đoạn. Các mốc năm ("~5 năm", "~20 năm"…) vẫn là số ước chừng, chưa có nguồn |
+
+## Soát lần cuối (25/12/2026)
+
+Lượt này do AI thực hiện, đọc lại cả trang như một người chưa biết dự án, rồi chạy lại từng lỗi trước khi sửa. Chưa có giáo viên xem lại. Mỗi bài có một test mới.
+
+| # | Bài | Lỗi | Căn cứ | Đã sửa thành |
+|---|---|---|---|---|
+| 4 | chem-glucose-tests | Đun fructose với Cu(OH)2, hình ghi "có nhóm –CHO" | Lí thuyết của chính bài: fructose không có –CHO, chuyển hóa thành glucose trong kiềm | Ghi đúng lí do này cho fructose |
+| 14 | chem-galvanic-cell | Đổi kim loại vẫn giữ điện lượng của pin cũ, nên khối lượng anode tan sai; phương trình luôn là Zn–Cu mà không ghi là ví dụ | Pin khác thì đếm điện lượng riêng | Đổi kim loại thì đếm lại từ 0; ghi "Ví dụ với pin Zn–Cu" |
+| 26 | chem-kmno4-titration | Ở nồng độ mặc định không bao giờ hiện "HỒNG NHẠT BỀN"; đúng điểm tương đương vẫn ghi "còn Fe²⁺" | n(Fe2+) = 5·n(MnO4−): 10 mL là vừa hết; lí thuyết của chính bài: ngay sau đó MnO4− dư cho màu hồng nhạt | Vừa hết Fe²⁺ thì báo thêm 1 giọt; dư tới 0,3 mL là hồng nhạt bền; thiếu acid thì không tính nồng độ |
+| 31 | physics-thermal-equilibrium | Nước lỏng lên tới 117,7 °C (0,5 kg nhôm 300 °C, 0,2 kg nước 20 °C); vật lạnh hơn nước thì Q ghi số âm | Nước sôi ở 100 °C ở áp suất thường | Nước tới 100 °C thì dừng và báo sôi; vật lạnh hơn nước thì mũi tên đổi chiều, có ghi chú |
+| 34 | physics-first-law | Đun đẳng áp: pit-tông đứng yên từ 4,2 L trong khi khí nở tới 6 L | Số liệu trên cùng màn hình | Cột khí tỉ lệ với thể tích tới 6 L |
+| 38 | physics-magnetic-field | I = 0 vẫn vẽ đường sức và chiều dòng điện | B tỉ lệ với I | Ghi "I = 0: không có từ trường", chỉ vẽ dây dẫn |
+| 53 | bio-translation | Hình ghi 7 amino acid, công thức ghi "số codon − 2" mà không nói tính lúc nào | 8 codon: 7 amino acid khi vừa dịch xong, 6 sau khi cắt Met | Công thức ghi cả hai lúc |
+| 67 | bio-hardy-weinberg | Sau thế hệ 60, trục đồ thị vẫn ghi 0 đến 59 | Số thế hệ hiện trên cùng màn hình | Trục chạy theo số thế hệ thật |
 
 Lỗi vẫn có thể còn: test đối chiếu kiến thức chưa phủ hết 81 bài.
