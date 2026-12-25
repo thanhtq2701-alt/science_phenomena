@@ -6,7 +6,9 @@
 
 Science Lab is a free website with 81 interactive chemistry, physics and biology simulations for Grade 12 students in Vietnam.
 
-**Open it: https://science-phenomenons.onrender.com** (the site is in Vietnamese; the menus and six simulations also have an [English version](https://science-phenomenons.onrender.com/?lang=en); no account needed)
+**Open it in English: https://science-phenomenons.onrender.com/?lang=en** (no account needed)
+
+The menus and six simulations are in English. The other 75 are in Vietnamese only, like the [main version of the site](https://science-phenomenons.onrender.com).
 
 ![Simulation of a ribosome moving along a strand of mRNA, with sliders and a prediction question on the right](docs/images/bio-translation.png)
 
@@ -14,11 +16,11 @@ Science Lab is a free website with 81 interactive chemistry, physics and biology
 
 ## Try this first
 
-You do not need to read Vietnamese for this one.
+1. Open the [zinc–copper cell in English](https://science-phenomenons.onrender.com/?lang=en#/sim/chem-galvanic-cell). A question covers the drawing: answer it, or press **Skip and watch**.
+2. On a phone, swipe the drawing sideways to see all of it. Electrons flow from zinc (Zn) to copper (Cu). The voltmeter at the top shows **1.10 V**.
+3. Under **Right electrode metal**, change **Cu** to **Ag** (silver). The voltage rises to **1.56 V**. On a phone, this control is below the drawing, so scroll back up to see the voltmeter.
 
-1. Open the [zinc–copper battery](https://science-phenomenons.onrender.com/#/sim/chem-galvanic-cell). A question covers the drawing; press the lower button, **"Bỏ qua, xem luôn"** (skip and watch).
-2. On a phone, swipe the drawing sideways to see all of it. Electrons flow from zinc (Zn) to copper (Cu). The voltmeter at the top shows **1,10 V**. Vietnamese uses a decimal comma, so this is 1.10 V.
-3. In the second dropdown, change **Cu** to **Ag** (silver). The voltage rises to **1,56 V**. On a phone, the dropdown is below the drawing, so scroll back up to see the voltmeter.
+The other five in English are [glucose tests](https://science-phenomenons.onrender.com/?lang=en#/sim/chem-glucose-tests), [electromagnetic induction](https://science-phenomenons.onrender.com/?lang=en#/sim/physics-faraday-induction), [radioactive decay](https://science-phenomenons.onrender.com/?lang=en#/sim/physics-radioactive-decay), [translation](https://science-phenomenons.onrender.com/?lang=en#/sim/bio-translation) and [Punnett squares](https://science-phenomenons.onrender.com/?lang=en#/sim/bio-punnett).
 
 ## What is inside
 
@@ -38,7 +40,7 @@ You do not need to read Vietnamese for this one.
 ## Worth a look
 
 - **Some results are tested against standard values**, for example 1.10 V for a zinc–copper cell: [`tests/science.test.js`](tests/science.test.js).
-- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 53 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) (in Vietnamese) lists each error and fix, and some sources. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
+- **The errors are public.** AI looked for mistakes and I approved the fixes; no teacher has checked them. The first pass of the December 2026 review questioned 18 simulations. After later passes, 53 had been corrected. [`docs/content-audit.md`](docs/content-audit.md) starts with an English summary of five errors; the full list is in Vietnamese. Earlier fixes, such as magnetic forces drawn in the wrong direction, are in [PR #5](https://github.com/thanhtq2701-alt/science_phenomena/pull/5) and [PR #7](https://github.com/thanhtq2701-alt/science_phenomena/pull/7).
 - **One file per simulation, one shared engine:** [`web/js/sims/`](web/js/sims) and [`web/js/core/engine.js`](web/js/core/engine.js). The site uses plain JavaScript and Canvas, with no framework.
 
 ## How it was built
@@ -48,6 +50,7 @@ It began in February 2026 as a small Streamlit app about vibration, kept in [`ol
 **What AI did**
 
 - Claude (through Claude Code) wrote most of the code and searched the content for errors. GitHub Copilot helped with small changes, such as [PR #10](https://github.com/thanhtq2701-alt/science_phenomena/pull/10).
+- Claude also wrote the English translation. I approved the list of science terms; no native speaker or teacher has reviewed it.
 - Gemini helped with the first version, the Streamlit app.
 - 12 commits from November 2026 name Claude as co-author. The commit of 22 November and all commits from December do not carry that line, although AI was used for them too.
 
@@ -71,6 +74,7 @@ The commit history does not record my part separately, so this list is my own ac
 
 - 72 tests check the science that students see: numbers, equations and directions. They cover 63 simulations. The other 18 are only checked for crashes and broken numbers, so they may still contain errors.
 - One test runs every simulation with each control at its lowest and highest value and looks for broken drawings or numbers.
+- 22 tests check the English version: no Vietnamese text left in the six simulations and the menus.
 - The rest check the simulation files, formula display, share links and the optional server.
 
 ## Limits
@@ -78,7 +82,7 @@ The commit history does not record my part separately, so this list is my own ac
 - Only the menus and six simulations are in English. The other 75 simulations are only in Vietnamese.
 - The simulations are simplified models for learning, not research tools.
 - The tests do not name the book or page behind each standard value.
-- Sliders and dropdowns have no names for screen readers yet.
+- Sliders and dropdowns have names for screen readers, but nobody has tried the site with a real screen reader.
 - The site sets no cookies and has no analytics. It loads one font from Google.
 
 ## Run it locally

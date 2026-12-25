@@ -1,6 +1,26 @@
 # Rà soát kiến thức – 81 bài mô phỏng
 
-Ngày rà: 17/12/2026, trên bản `main` sau PR #8. Các phần từ đầu tới hết "Bảng chi tiết" ghi nghi vấn đúng như lúc rà, chưa sửa gì. Kết quả sau khi người duyệt cho sửa (18/12/2026) nằm ở phần cuối, [Kết quả xử lí](#kết-quả-xử-lí-18122026).
+## English summary
+
+This file records a review of the science in all 81 simulations, done in December 2026. AI (Claude) looked for errors and the author approved the fixes. **No teacher has checked the result.**
+
+The first pass, on 17 December, questioned 18 simulations. After later passes, 53 of the 81 had been corrected. Five examples:
+
+| Simulation | Error | Source or check | Fix |
+|---|---|---|---|
+| Complex ions of copper (`chem-complex-ions`, #25) | Two equations were not balanced. One was Cu²⁺ + 2NH₃ + 2H₂O → Cu(OH)₂, with a charge of +2 on the left and 0 on the right. | Atoms and charge must be equal on both sides. | Added the missing 2NH₄⁺ to the first equation and 2OH⁻ to the second. |
+| Electromagnetic waves (`physics-em-wave`, #44) | At 2.4 GHz (12.5 cm), used by Wi-Fi and microwave ovens, the label said "radio waves". | Table 11.1 of the Vietnamese Physics 11 textbook (*Kết nối tri thức* series), read in an [online copy](https://vietjack.com/vat-li-11-kn/hoat-dong-trang-47-vat-li-11.jsp): microwaves are 1 mm to 1 m. | Moved the upper limit for microwaves from 10 cm to 1 m. |
+| Carbon cycle (`bio-carbon-cycle`, #80) | The start was labeled "year 2000" with 399 ppm of CO₂ and 1.53 °C of warming. | [NOAA](https://www.ncei.noaa.gov/news/reporting-state-climate-2015): 399.4 ppm was the global average of 2015. [World Meteorological Organization](https://news.un.org/en/story/2016/01/520822): about 1 °C of warming in 2015. [NOAA data](https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt) for 2000: 369 ppm. | The start is now 2015, with 399 ppm and 1.02 °C. |
+| Translation (`bio-translation`, #53) | Each tRNA landed on the codon after its own, so its anticodon did not match the codon below it. | Base pairing: A with U, G with C. | Each tRNA now lands on its own codon, and the drawing marks the P and A sites. |
+| Latent heat experiment (`physics-latent-heat-lab`, #33) | Changing the heater power during a run could make the measured latent heat about 24% too low. | Heat balance: the heat lost up to each reading depends on time, not on the power chosen later. | The loss is now subtracted at each reading. |
+
+The first three were wrong text or numbers and were found by reading the code and recalculating. The last two were found later, by checking the drawing and by changing controls during a run.
+
+The rest of this file is in Vietnamese. It lists every simulation, every question raised and every fix. Many rows rest on a calculation or on the simulation's own explanation, not on an outside source. Errors may remain: 18 simulations still have no science test.
+
+## Thông tin chung
+
+Ngày rà: 17/12/2026, trên bản `main` sau PR #8. Các phần từ đây tới hết "Bảng chi tiết" ghi nghi vấn đúng như lúc rà, chưa sửa gì. Kết quả sau khi người duyệt cho sửa (18/12/2026) nằm ở phần cuối, [Kết quả xử lí](#kết-quả-xử-lí-18122026).
 
 Người rà: AI (Claude) tìm lỗi, Thanh duyệt cách sửa. Chưa có giáo viên xem lại.
 
